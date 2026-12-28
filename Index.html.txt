@@ -1,0 +1,3219 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="מעקב משכורת" />
+  <meta name="theme-color" content="#f8fafc" id="metaThemeColor" />
+  <title>מעקב משכורת</title>
+
+  <style>
+    /* =========================
+       Design Tokens & Themes
+       ========================= */
+    :root {
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Hebrew", "SF Pro Text", "Segoe UI", Roboto, Arial, sans-serif;
+
+      /* Safe area insets for iPhone Notch / Dynamic Island */
+      --sat: env(safe-area-inset-top, 0px);
+      --sab: env(safe-area-inset-bottom, 0px);
+      --sal: env(safe-area-inset-left, 0px);
+      --sar: env(safe-area-inset-right, 0px);
+
+      /* Light theme */
+      --bg: #f8fafc;
+      --bg-elevated: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --bg-hover: #e2e8f0;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+
+      /* Global Day (Teal) */
+      --global: #0d9488;
+      --global-strong: #0f766e;
+      --global-soft: #ccfbf1;
+      --global-bg: rgba(13, 148, 136, 0.09);
+      --global-border: rgba(13, 148, 136, 0.35);
+
+      /* Hourly Day (Indigo) */
+      --hourly: #4f46e5;
+      --hourly-strong: #4338ca;
+      --hourly-soft: #e0e7ff;
+      --hourly-bg: rgba(79, 70, 229, 0.09);
+      --hourly-border: rgba(79, 70, 229, 0.35);
+
+      /* Primary & Status */
+      --primary: #0f172a;
+      --primary-text: #ffffff;
+      --accent: #0ea5e9;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --danger-border: #fca5a5;
+      --warning: #b45309;
+      --warning-soft: #fef3c7;
+      --warning-border: #fcd34d;
+      --success: #059669;
+      --success-soft: #d1fae5;
+
+      /* Radii & Shadows */
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 18px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 6px 20px -6px rgba(15, 23, 42, 0.08), 0 2px 6px -2px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 20px 50px -12px rgba(15, 23, 42, 0.22);
+
+      --transition: 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0f172a;
+      --bg-elevated: #1e293b;
+      --bg-subtle: #162032;
+      --bg-hover: #273549;
+      --border: #334155;
+      --border-strong: #475569;
+      --text: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+
+      --global: #2dd4bf;
+      --global-strong: #14b8a6;
+      --global-soft: rgba(45, 212, 191, 0.16);
+      --global-bg: rgba(45, 212, 191, 0.12);
+      --global-border: rgba(45, 212, 191, 0.42);
+
+      --hourly: #818cf8;
+      --hourly-strong: #6366f1;
+      --hourly-soft: rgba(129, 140, 248, 0.18);
+      --hourly-bg: rgba(129, 140, 248, 0.13);
+      --hourly-border: rgba(129, 140, 248, 0.44);
+
+      --primary: #f1f5f9;
+      --primary-text: #0f172a;
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.16);
+      --danger-border: rgba(248, 113, 113, 0.4);
+      --warning: #fbbf24;
+      --warning-soft: rgba(251, 191, 36, 0.14);
+      --warning-border: rgba(251, 191, 36, 0.35);
+      --success: #34d399;
+      --success-soft: rgba(52, 211, 153, 0.16);
+
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 8px 24px -8px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 24px 60px -12px rgba(0, 0, 0, 0.65);
+    }
+
+    /* =========================
+       Reset & Base
+       ========================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--text);
+      -webkit-tap-highlight-color: transparent;
+      -webkit-text-size-adjust: 100%;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: calc(48px + var(--sab));
+      padding-left: var(--sal);
+      padding-right: var(--sar);
+      transition: background-color var(--transition), color var(--transition);
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+    }
+
+    /* =========================
+       Layout Container
+       ========================= */
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 14px;
+    }
+
+    @media (min-width: 640px) {
+      .container { padding: 0 20px; }
+    }
+
+    /* =========================
+       Header (iOS Safe-Area Ready)
+       ========================= */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      padding-top: var(--sat);
+      background: rgba(248, 250, 252, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    [data-theme="dark"] .app-header {
+      background: rgba(15, 23, 42, 0.88);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      height: 60px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--global), var(--hourly));
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+      flex-shrink: 0;
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+
+    .brand-title {
+      font-size: 1.18rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: background-color var(--transition), border-color var(--transition), transform 100ms ease;
+    }
+
+    .icon-btn:hover {
+      background: var(--bg-subtle);
+      border-color: var(--border-strong);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.96);
+    }
+
+    .icon-btn .btn-label {
+      display: none;
+    }
+
+    @media (min-width: 520px) {
+      .icon-btn .btn-label {
+        display: inline;
+      }
+    }
+
+    /* =========================
+       iOS Install Banner
+       ========================= */
+    .install-banner {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--hourly-bg);
+      border: 1px solid var(--hourly-border);
+      color: var(--text);
+      font-size: 0.86rem;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .install-banner.visible {
+      display: flex;
+    }
+
+    .install-banner-content {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      line-height: 1.45;
+    }
+
+    .install-banner-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--hourly);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .install-banner-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .install-banner-close:hover {
+      background: var(--bg-hover);
+      color: var(--text);
+    }
+
+    /* =========================
+       Storage Warning Banner
+       ========================= */
+    .storage-banner {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--danger-soft);
+      border: 1px solid var(--danger-border);
+      color: var(--danger);
+      font-size: 0.88rem;
+      font-weight: 600;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .storage-banner.visible {
+      display: flex;
+    }
+
+    .storage-banner svg {
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* =========================
+       Card Surface
+       ========================= */
+    .card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      transition: background-color var(--transition), border-color var(--transition);
+    }
+
+    /* =========================
+       KPI Summary Grid
+       ========================= */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    @media (min-width: 900px) {
+      .kpi-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+        margin-top: 18px;
+      }
+    }
+
+    .kpi-card {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .kpi-card.kpi-total {
+      background: linear-gradient(135deg, var(--global-bg), var(--hourly-bg));
+      border-color: var(--hourly-border);
+    }
+
+    .kpi-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .kpi-value {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    @media (min-width: 640px) {
+      .kpi-value { font-size: 1.65rem; }
+    }
+
+    .kpi-sub {
+      font-size: 0.77rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+      min-height: 1.15em;
+    }
+
+    /* =========================
+       Main Workspace Grid
+       ========================= */
+    .workspace {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    @media (min-width: 900px) {
+      .workspace {
+        grid-template-columns: 1.12fr 0.88fr;
+        align-items: start;
+        gap: 20px;
+        margin-top: 20px;
+      }
+    }
+
+    /* =========================
+       Calendar Panel
+       ========================= */
+    .calendar-card {
+      padding: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .calendar-card { padding: 18px; }
+    }
+
+    .calendar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .month-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .month-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      min-width: 120px;
+      text-align: center;
+    }
+
+    @media (min-width: 640px) {
+      .month-title {
+        font-size: 1.2rem;
+        min-width: 140px;
+      }
+    }
+
+    .nav-arrow-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background-color var(--transition), transform 100ms ease;
+    }
+
+    .nav-arrow-btn:hover { background: var(--bg-hover); }
+    .nav-arrow-btn:active { transform: scale(0.95); }
+
+    .today-btn {
+      min-height: 40px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: background-color var(--transition), color var(--transition);
+    }
+
+    .today-btn:hover {
+      background: var(--bg-subtle);
+      color: var(--text);
+    }
+
+    .weekdays-row {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 4px;
+      margin-bottom: 6px;
+      text-align: center;
+    }
+
+    .weekday-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding: 6px 0;
+      border-radius: 8px;
+    }
+
+    .weekday-label.is-thursday {
+      color: var(--hourly);
+      background: var(--hourly-bg);
+    }
+
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 5px;
+    }
+
+    @media (min-width: 640px) {
+      .calendar-grid { gap: 7px; }
+    }
+
+    .day-cell {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 58px;
+      padding: 6px 2px 5px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      cursor: pointer;
+      text-align: center;
+      transition: border-color var(--transition), background-color var(--transition), transform 100ms ease, box-shadow var(--transition);
+    }
+
+    @media (min-width: 640px) {
+      .day-cell {
+        min-height: 68px;
+        padding: 7px 4px 6px;
+      }
+    }
+
+    .day-cell:hover {
+      background: var(--bg-subtle);
+      border-color: var(--border-strong);
+    }
+
+    .day-cell:active {
+      transform: scale(0.96);
+    }
+
+    .day-cell.empty {
+      border-color: transparent;
+      background: transparent;
+      cursor: default;
+      pointer-events: none;
+    }
+
+    .day-cell.type-global {
+      background: var(--global-bg);
+      border-color: var(--global-border);
+      box-shadow: inset 0 -3px 0 var(--global);
+    }
+
+    .day-cell.type-hourly {
+      background: var(--hourly-bg);
+      border-color: var(--hourly-border);
+      box-shadow: inset 0 -3px 0 var(--hourly);
+    }
+
+    .day-cell.is-today:not(.is-selected) {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    .day-cell.is-today.type-global:not(.is-selected) {
+      box-shadow: 0 0 0 1px var(--accent), inset 0 -3px 0 var(--global);
+    }
+
+    .day-cell.is-today.type-hourly:not(.is-selected) {
+      box-shadow: 0 0 0 1px var(--accent), inset 0 -3px 0 var(--hourly);
+    }
+
+    .day-cell.is-selected {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px var(--primary);
+      z-index: 2;
+    }
+
+    .day-cell.is-selected.type-global {
+      box-shadow: 0 0 0 2px var(--global), inset 0 -3px 0 var(--global);
+    }
+
+    .day-cell.is-selected.type-hourly {
+      box-shadow: 0 0 0 2px var(--hourly), inset 0 -3px 0 var(--hourly);
+    }
+
+    .day-num-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .day-num {
+      font-size: 0.85rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .day-cell.is-today .day-num {
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    .thu-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--text-muted);
+      opacity: 0.55;
+      margin-top: 4px;
+    }
+
+    .day-amount {
+      font-size: 0.66rem;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      padding: 2px 3px;
+      border-radius: 6px;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    @media (min-width: 420px) {
+      .day-amount { font-size: 0.72rem; }
+    }
+
+    .day-cell.type-global .day-amount { color: var(--global-strong); }
+    [data-theme="dark"] .day-cell.type-global .day-amount { color: var(--global); }
+    .day-cell.type-hourly .day-amount { color: var(--hourly-strong); }
+    [data-theme="dark"] .day-cell.type-hourly .day-amount { color: var(--hourly); }
+
+    .travel-dot {
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 0 1.5px var(--bg-elevated);
+    }
+
+    .calendar-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 16px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-swatch {
+      width: 11px;
+      height: 11px;
+      border-radius: 4px;
+    }
+
+    .legend-swatch.global { background: var(--global); }
+    .legend-swatch.hourly { background: var(--hourly); }
+    .legend-swatch.thu {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--text-muted);
+      opacity: 0.65;
+    }
+    .legend-swatch.travel {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    /* =========================
+       Day Editor Panel
+       ========================= */
+    .editor-card {
+      padding: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .editor-card { padding: 20px; }
+    }
+
+    .editor-date-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .editor-date-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .chip-today {
+      background: rgba(14, 165, 233, 0.16);
+      color: var(--accent);
+    }
+
+    .chip-global {
+      background: var(--global-soft);
+      color: var(--global-strong);
+    }
+
+    [data-theme="dark"] .chip-global { color: var(--global); }
+
+    .chip-hourly {
+      background: var(--hourly-soft);
+      color: var(--hourly-strong);
+    }
+
+    [data-theme="dark"] .chip-hourly { color: var(--hourly); }
+
+    .question-heading {
+      font-size: 1rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .type-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .type-card {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--border);
+      background: var(--bg-subtle);
+      text-align: right;
+      cursor: pointer;
+      min-height: 88px;
+      transition: border-color var(--transition), background-color var(--transition), transform 100ms ease;
+    }
+
+    .type-card:hover { border-color: var(--border-strong); }
+    .type-card:active { transform: scale(0.98); }
+
+    .type-card.selected-global {
+      border-color: var(--global);
+      background: var(--global-bg);
+    }
+
+    .type-card.selected-hourly {
+      border-color: var(--hourly);
+      background: var(--hourly-bg);
+    }
+
+    .type-card-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+    }
+
+    .type-card.selected-global .type-card-title { color: var(--global-strong); }
+    [data-theme="dark"] .type-card.selected-global .type-card-title { color: var(--global); }
+    .type-card.selected-hourly .type-card-title { color: var(--hourly-strong); }
+    [data-theme="dark"] .type-card.selected-hourly .type-card-title { color: var(--hourly); }
+
+    .type-card-sub {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+      line-height: 1.3;
+    }
+
+    .type-card-rate {
+      margin-top: auto;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .segmented {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      padding: 4px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+
+    .seg-btn {
+      min-height: 40px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--transition), color var(--transition), box-shadow var(--transition);
+    }
+
+    .seg-btn.active {
+      background: var(--bg-elevated);
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+
+    .field label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .input {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-size: 16px; /* Prevents iOS Safari zoom on focus */
+      font-weight: 600;
+      outline: none;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .input:focus {
+      border-color: var(--hourly);
+      box-shadow: 0 0 0 3px var(--hourly-soft);
+    }
+
+    .preset-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .preset-pill {
+      min-width: 44px;
+      min-height: 36px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .preset-pill:hover, .preset-pill.active {
+      border-color: var(--hourly);
+      background: var(--hourly-soft);
+      color: var(--hourly-strong);
+    }
+
+    [data-theme="dark"] .preset-pill.active { color: var(--hourly); }
+
+    .live-readout {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--hourly-strong);
+      margin-bottom: 10px;
+    }
+
+    [data-theme="dark"] .live-readout { color: var(--hourly); }
+
+    .inline-error {
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--danger-soft);
+      border: 1px solid var(--danger-border);
+      color: var(--danger);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      margin-bottom: 14px;
+      cursor: pointer;
+    }
+
+    .toggle-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .toggle-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .toggle-sub {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .switch {
+      position: relative;
+      width: 48px;
+      height: 28px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .switch-slider {
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      background: var(--border-strong);
+      transition: background-color var(--transition);
+    }
+
+    .switch-slider::before {
+      content: "";
+      position: absolute;
+      height: 22px;
+      width: 22px;
+      right: 3px;
+      top: 3px;
+      border-radius: 999px;
+      background: #ffffff;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.25);
+      transition: transform var(--transition);
+    }
+
+    .switch input:checked + .switch-slider {
+      background: var(--accent);
+    }
+
+    .switch input:checked + .switch-slider::before {
+      transform: translateX(-20px);
+    }
+
+    .breakdown-box {
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .breakdown-title {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .breakdown-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      padding: 3px 0;
+    }
+
+    .breakdown-line strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .breakdown-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 8px 0;
+    }
+
+    .breakdown-total {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .rate-notice {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--warning-soft);
+      border: 1px solid var(--warning-border);
+      color: var(--warning);
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--transition), border-color var(--transition), opacity var(--transition), transform 100ms ease;
+    }
+
+    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-text);
+      flex: 1;
+    }
+
+    .btn-primary:hover:not(:disabled) { opacity: 0.92; }
+
+    .btn-secondary {
+      background: var(--bg-subtle);
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover:not(:disabled) { background: var(--bg-hover); }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      border-color: var(--danger-border);
+      color: var(--danger);
+    }
+
+    .btn-danger-solid {
+      background: var(--danger);
+      color: #ffffff;
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: 0 10px;
+      font-size: 0.8rem;
+    }
+
+    .inline-confirm {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: var(--danger-soft);
+      border: 1px solid var(--danger-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .inline-confirm-text {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--danger);
+    }
+
+    .saved-summary {
+      padding: 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .saved-summary.type-global {
+      background: var(--global-bg);
+      border-color: var(--global-border);
+    }
+
+    .saved-summary.type-hourly {
+      background: var(--hourly-bg);
+      border-color: var(--hourly-border);
+    }
+
+    .saved-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .saved-total {
+      font-size: 1.65rem;
+      font-weight: 800;
+    }
+
+    .saved-details {
+      display: grid;
+      gap: 6px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .saved-detail-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .saved-detail-row strong { color: var(--text); }
+
+    /* =========================
+       Monthly Breakdown Section
+       ========================= */
+    .breakdown-section {
+      margin-top: 20px;
+      padding: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .breakdown-section { padding: 20px; }
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .count-badge {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 32px 16px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      font-weight: 500;
+      border: 1.5px dashed var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    .table-wrap {
+      display: none;
+      overflow-x: auto;
+    }
+
+    @media (min-width: 680px) {
+      .table-wrap { display: block; }
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    th {
+      text-align: right;
+      padding: 10px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      border-bottom: 1.5px solid var(--border);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 11px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    tbody tr {
+      cursor: pointer;
+      transition: background-color var(--transition);
+    }
+
+    tbody tr:hover { background: var(--bg-subtle); }
+    tbody tr.is-selected { background: rgba(14, 165, 233, 0.1); }
+
+    tfoot td {
+      font-weight: 800;
+      border-bottom: 0;
+      border-top: 2px solid var(--border-strong);
+      background: var(--bg-subtle);
+      padding: 12px 10px;
+    }
+
+    .row-actions {
+      display: flex;
+      gap: 4px;
+      justify-content: flex-end;
+    }
+
+    .tbl-icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .tbl-icon-btn:hover { background: var(--bg-hover); color: var(--text); }
+    .tbl-icon-btn.delete:hover { background: var(--danger-soft); color: var(--danger); }
+
+    .mobile-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    @media (min-width: 680px) {
+      .mobile-list { display: none; }
+    }
+
+    .mobile-entry-card {
+      padding: 12px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      background: var(--bg-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .mobile-entry-card.is-selected {
+      border-color: var(--accent);
+      background: var(--bg-elevated);
+    }
+
+    .mobile-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .mobile-card-date {
+      font-weight: 800;
+      font-size: 0.94rem;
+    }
+
+    .mobile-card-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 10px;
+      font-size: 0.82rem;
+    }
+
+    .mc-label {
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      display: block;
+    }
+
+    .mc-val {
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .mobile-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    .mobile-card-total {
+      font-size: 1.08rem;
+      font-weight: 800;
+    }
+
+    /* =========================
+       Modal (Settings)
+       ========================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    @media (min-width: 640px) {
+      .modal-backdrop {
+        align-items: center;
+        padding: 20px;
+      }
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 540px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 20px 20px 0 0;
+      box-shadow: var(--shadow-lg);
+      padding: 18px 18px calc(18px + var(--sab));
+      animation: slideUp 180ms ease-out;
+    }
+
+    @media (min-width: 640px) {
+      .modal-panel {
+        border-radius: 20px;
+        padding: 22px;
+      }
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(18px); opacity: 0.7; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .settings-group {
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+
+    .settings-group-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .settings-preview {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-top: 6px;
+    }
+
+    .backup-section {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* =========================
+       Toast Notifications
+       ========================= */
+    .toast-container {
+      position: fixed;
+      bottom: calc(20px + var(--sab));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 80;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: calc(100% - 28px);
+      max-width: 420px;
+      pointer-events: none;
+    }
+
+    .toast {
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      background: var(--text);
+      color: var(--bg);
+      font-size: 0.9rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-lg);
+      animation: toastIn 180ms ease-out;
+      pointer-events: auto;
+    }
+
+    .toast.error { background: var(--danger); color: #ffffff; }
+    .toast.success { background: var(--success); color: #ffffff; }
+
+    @keyframes toastIn {
+      from { transform: translateY(10px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="app-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">₪</div>
+        <h1 class="brand-title">מעקב משכורת</h1>
+      </div>
+
+      <div class="header-actions">
+        <button id="themeToggleBtn" class="icon-btn" type="button" aria-label="החלף מצב בהיר וכהה" title="מצב בהיר / כהה">
+          <span id="themeIcon" aria-hidden="true"></span>
+        </button>
+        <button id="openSettingsBtn" class="icon-btn" type="button" aria-label="פתח הגדרות תעריפים">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 .99-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+          <span class="btn-label">הגדרות</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Subtle iOS Add-to-Home-Screen Banner (Safari only, hidden in standalone) -->
+    <div id="installBanner" class="install-banner" role="region" aria-label="התקנה למסך הבית">
+      <div class="install-banner-content">
+        <div class="install-banner-icon" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
+            <polyline points="16 6 12 2 8 6"></polyline>
+            <line x1="12" y1="2" x2="12" y2="15"></line>
+          </svg>
+        </div>
+        <div>
+          <strong>לשמירה קבועה וחוויית אפליקציה:</strong> לחץ בתחתית Safari על כפתור השיתוף ובחר <strong>״הוסף למסך הבית״</strong>.
+        </div>
+      </div>
+      <button id="dismissInstallBannerBtn" class="install-banner-close" type="button" aria-label="סגור הודעה">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Persistent Storage Failure Banner -->
+    <div id="storageBanner" class="storage-banner" role="alert">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+        <line x1="12" y1="9" x2="12" y2="13"></line>
+        <line x1="12" y1="17" x2="12.01" y2="17"></line>
+      </svg>
+      <div id="storageBannerText">
+        שמירת הנתונים נכשלה! הנתונים מוצגים כרגע בזיכרון הדף בלבד ועלולים להיעלם בסגירה. ודא שאינך במצב גלישה בסתר ושיש מקום פנוי במכשיר.
+      </div>
+    </div>
+
+    <!-- Monthly KPI Summary -->
+    <section class="kpi-grid" aria-label="סיכום חודשי">
+      <div class="card kpi-card kpi-total">
+        <div class="kpi-label">סה״כ החודש</div>
+        <div id="kpiTotal" class="kpi-value tabular"><span class="ltr">0 ₪</span></div>
+        <div id="kpiTotalSub" class="kpi-sub">שכר + נסיעות</div>
+      </div>
+      <div class="card kpi-card">
+        <div class="kpi-label">ימי עבודה</div>
+        <div id="kpiDays" class="kpi-value tabular">0</div>
+        <div id="kpiDaysSub" class="kpi-sub">0 גלובלי · 0 שעתי</div>
+      </div>
+      <div class="card kpi-card">
+        <div class="kpi-label">שעות לתשלום</div>
+        <div id="kpiHours" class="kpi-value tabular">0</div>
+        <div id="kpiHoursSub" class="kpi-sub">שעות עבודה ותוספת</div>
+      </div>
+      <div class="card kpi-card">
+        <div class="kpi-label">נסיעות</div>
+        <div id="kpiTravel" class="kpi-value tabular"><span class="ltr">0 ₪</span></div>
+        <div id="kpiTravelSub" class="kpi-sub">0 ימי נסיעה</div>
+      </div>
+    </section>
+
+    <!-- Main Workspace -->
+    <div class="workspace">
+      <!-- Interactive Monthly Calendar -->
+      <section class="card calendar-card" aria-label="לוח שנה חודשי">
+        <div class="calendar-header">
+          <div class="month-nav">
+            <button id="prevMonthBtn" class="nav-arrow-btn" type="button" aria-label="חודש קודם">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+            <div id="monthTitle" class="month-title"></div>
+            <button id="nextMonthBtn" class="nav-arrow-btn" type="button" aria-label="חודש הבא">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
+          </div>
+          <button id="goTodayBtn" class="today-btn" type="button">היום</button>
+        </div>
+
+        <div class="weekdays-row" aria-hidden="true">
+          <div class="weekday-label">א׳</div>
+          <div class="weekday-label">ב׳</div>
+          <div class="weekday-label">ג׳</div>
+          <div class="weekday-label">ד׳</div>
+          <div class="weekday-label is-thursday">ה׳</div>
+          <div class="weekday-label">ו׳</div>
+          <div class="weekday-label">ש׳</div>
+        </div>
+
+        <div id="calendarGrid" class="calendar-grid" role="grid"></div>
+
+        <div class="calendar-legend" aria-label="מקרא צבעים">
+          <span class="legend-item"><span class="legend-swatch global"></span>גלובלי</span>
+          <span class="legend-item"><span class="legend-swatch hourly"></span>שעתי</span>
+          <span class="legend-item"><span class="legend-swatch thu"></span>יום חמישי</span>
+          <span class="legend-item"><span class="legend-swatch travel"></span>נסיעות</span>
+        </div>
+      </section>
+
+      <!-- Day Editor Panel -->
+      <section id="editorCard" class="card editor-card" aria-label="עריכת יום נבחר">
+        <div class="editor-date-header">
+          <h2 id="editorDateTitle" class="editor-date-title"></h2>
+          <span id="editorTodayChip" class="chip chip-today" style="display:none;">היום</span>
+        </div>
+        <div id="editorBody"></div>
+      </section>
+    </div>
+
+    <!-- Bottom Monthly Breakdown -->
+    <section class="card breakdown-section" aria-label="פירוט חודשי לפי ימים">
+      <div class="section-header">
+        <div class="section-title">
+          פירוט חודשי לפי ימים
+          <span id="breakdownCount" class="count-badge tabular">0</span>
+        </div>
+        <button id="copyReportBtn" class="btn btn-secondary btn-sm" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          העתק פירוט
+        </button>
+      </div>
+      <div id="breakdownContent"></div>
+    </section>
+  </main>
+
+  <!-- Settings Modal -->
+  <div id="settingsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 id="settingsModalTitle" class="modal-title">הגדרות תעריפים וגיבוי</h2>
+        <button id="closeSettingsBtn" class="nav-arrow-btn" type="button" aria-label="סגירה">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="rate-notice">
+        <span>שינוי תעריף חל רק על ימים שיישמרו מאותו רגע והלאה, ואינו משנה ימים שכבר נשמרו.</span>
+      </div>
+
+      <form id="settingsForm" novalidate>
+        <div class="settings-group">
+          <div class="settings-group-title" style="color:var(--global-strong);">יום גלובלי (מהבית / הרופא לא מגיע)</div>
+          <div class="field-row">
+            <div class="field" style="margin-bottom:0;">
+              <label for="setGlobalHours">שעות ליום גלובלי</label>
+              <input id="setGlobalHours" class="input tabular" type="number" step="0.25" min="0.25" max="24" inputmode="decimal" />
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label for="setGlobalRate">תעריף לשעה (₪)</label>
+              <input id="setGlobalRate" class="input tabular" type="number" step="0.5" min="0" inputmode="decimal" />
+            </div>
+          </div>
+          <div id="globalPreview" class="settings-preview tabular"></div>
+        </div>
+
+        <div class="settings-group">
+          <div class="settings-group-title" style="color:var(--hourly-strong);">יום שעתי (הרופא מגיע)</div>
+          <div class="field-row">
+            <div class="field" style="margin-bottom:0;">
+              <label for="setHourlyRate">תעריף לשעה (₪)</label>
+              <input id="setHourlyRate" class="input tabular" type="number" step="0.5" min="0" inputmode="decimal" />
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label for="setHourlyBonus">תוספת שעות קבועה</label>
+              <input id="setHourlyBonus" class="input tabular" type="number" step="0.25" min="0" max="12" inputmode="decimal" />
+            </div>
+          </div>
+          <div id="hourlyPreview" class="settings-preview tabular"></div>
+        </div>
+
+        <div class="settings-group">
+          <div class="settings-group-title">נסיעות</div>
+          <div class="field" style="margin-bottom:0;">
+            <label for="setTravelAmount">סכום נסיעות ליום (₪)</label>
+            <input id="setTravelAmount" class="input tabular" type="number" step="1" min="0" inputmode="decimal" />
+          </div>
+        </div>
+
+        <div id="settingsError" class="inline-error" style="display:none;"></div>
+
+        <div class="btn-row">
+          <button type="submit" class="btn btn-primary">שמור הגדרות</button>
+          <button type="button" id="resetDefaultsBtn" class="btn btn-secondary">איפוס לברירת מחדל</button>
+          <button type="button" id="cancelSettingsBtn" class="btn btn-secondary">סגירה</button>
+        </div>
+
+        <div id="resetDefaultsConfirm" class="inline-confirm" style="display:none;">
+          <span class="inline-confirm-text">לאפס את התעריפים לברירת המחדל?</span>
+          <div class="btn-row">
+            <button type="button" id="confirmResetDefaultsBtn" class="btn btn-danger-solid btn-sm">אישור</button>
+            <button type="button" id="cancelResetDefaultsBtn" class="btn btn-secondary btn-sm">ביטול</button>
+          </div>
+        </div>
+      </form>
+
+      <div class="backup-section">
+        <div class="settings-group-title" style="margin-bottom:8px;">גיבוי ושחזור (למעבר בין מכשירים)</div>
+        <div class="btn-row">
+          <button type="button" id="exportBackupBtn" class="btn btn-secondary btn-sm">ייצוא גיבוי (JSON)</button>
+          <button type="button" id="importBackupBtn" class="btn btn-secondary btn-sm">ייבוא גיבוי</button>
+          <input type="file" id="importFileInput" accept="application/json,.json" style="display:none;" />
+          <button type="button" id="wipeAllBtn" class="btn btn-danger btn-sm">מחיקת כל הנתונים</button>
+        </div>
+
+        <div id="importConfirm" class="inline-confirm" style="display:none;">
+          <span id="importConfirmText" class="inline-confirm-text">לשחזר נתונים מהגיבוי ולדרוס את הקיים?</span>
+          <div class="btn-row">
+            <button type="button" id="confirmImportBtn" class="btn btn-danger-solid btn-sm">אישור שחזור</button>
+            <button type="button" id="cancelImportBtn" class="btn btn-secondary btn-sm">ביטול</button>
+          </div>
+        </div>
+
+        <div id="wipeConfirm" class="inline-confirm" style="display:none;">
+          <span class="inline-confirm-text">למחוק לצמיתות את כל ימי העבודה השמורים?</span>
+          <div class="btn-row">
+            <button type="button" id="confirmWipeBtn" class="btn btn-danger-solid btn-sm">מחק הכל</button>
+            <button type="button" id="cancelWipeBtn" class="btn btn-secondary btn-sm">ביטול</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =========================
+         1. iOS Icon (180x180 PNG) & Dynamic Manifest
+         ========================= */
+      function setupIOSIconAndManifest() {
+        try {
+          const canvas = document.createElement('canvas');
+          canvas.width = 180;
+          canvas.height = 180;
+          const ctx = canvas.getContext('2d');
+          if (!ctx) return;
+
+          // Gradient background
+          const grad = ctx.createLinearGradient(0, 0, 180, 180);
+          grad.addColorStop(0, '#0d9488');
+          grad.addColorStop(1, '#4f46e5');
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, 180, 180);
+
+          // Subtle inner glow ring
+          ctx.strokeStyle = 'rgba(255,255,255,0.18)';
+          ctx.lineWidth = 6;
+          ctx.beginPath();
+          ctx.arc(90, 90, 68, 0, Math.PI * 2);
+          ctx.stroke();
+
+          // Shekel symbol
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '800 94px -apple-system, BlinkMacSystemFont, "SF Pro Hebrew", Arial, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('₪', 90, 96);
+
+          const iconDataUrl = canvas.toDataURL('image/png');
+
+          // Attach apple-touch-icon
+          const appleLink = document.createElement('link');
+          appleLink.rel = 'apple-touch-icon';
+          appleLink.sizes = '180x180';
+          appleLink.href = iconDataUrl;
+          document.head.appendChild(appleLink);
+
+          // Attach favicon
+          const favLink = document.createElement('link');
+          favLink.rel = 'icon';
+          favLink.type = 'image/png';
+          favLink.href = iconDataUrl;
+          document.head.appendChild(favLink);
+
+          // Dynamic Web App Manifest via Blob URL
+          const manifest = {
+            name: 'מעקב משכורת',
+            short_name: 'משכורת',
+            lang: 'he',
+            dir: 'rtl',
+            display: 'standalone',
+            background_color: '#0f172a',
+            theme_color: '#0f172a',
+            icons: [
+              { src: iconDataUrl, sizes: '180x180', type: 'image/png' }
+            ]
+          };
+          const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+          const manifestLink = document.createElement('link');
+          manifestLink.rel = 'manifest';
+          manifestLink.href = URL.createObjectURL(blob);
+          document.head.appendChild(manifestLink);
+        } catch (err) {
+          // Non-fatal
+        }
+      }
+
+      /* =========================
+         2. Constants & Defaults
+         ========================= */
+      const STORAGE_KEYS = {
+        entries: 'salaryTracker_v1_entries',
+        settings: 'salaryTracker_v1_settings',
+        theme: 'salaryTracker_v1_theme',
+        dismissInstall: 'salaryTracker_v1_dismissInstall'
+      };
+
+      const IDB_NAME = 'SalaryTrackerDB';
+      const IDB_STORE = 'kv';
+      const IDB_VERSION = 1;
+
+      const DEFAULT_SETTINGS = {
+        globalHours: 8,
+        globalHourlyRate: 70,
+        hourlyRate: 80,
+        hourlyBonusHours: 2,
+        travelAmount: 60
+      };
+
+      const HE_MONTHS = [
+        'ינואר', 'פברואר', 'מרץ', 'אפריל', 'מאי', 'יוני',
+        'יולי', 'אוגוסט', 'ספטמבר', 'אוקטובר', 'נובמבר', 'דצמבר'
+      ];
+
+      const HE_WEEKDAYS_FULL = [
+        'יום ראשון', 'יום שני', 'יום שלישי', 'יום רביעי', 'יום חמישי', 'יום שישי', 'יום שבת'
+      ];
+
+      const HE_WEEKDAYS_SHORT = ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'ש׳'];
+
+      /* =========================
+         3. State
+         ========================= */
+      let settings = { ...DEFAULT_SETTINGS };
+      let entries = {};
+      let pendingImportData = null;
+      let idbInstance = null;
+
+      const today = new Date();
+      const todayKey = formatDateKey(today.getFullYear(), today.getMonth(), today.getDate());
+
+      let viewYear = today.getFullYear();
+      let viewMonth = today.getMonth();
+      let selectedDateKey = todayKey;
+
+      let editorState = {
+        mode: 'view',
+        confirmDelete: false,
+        type: null,
+        inputMode: 'range',
+        startTime: '09:00',
+        endTime: '15:00',
+        totalHours: '',
+        includeTravel: false,
+        travelManuallyChanged: false,
+        useCurrentRates: false
+      };
+
+      /* =========================
+         4. Formatting & Date Helpers
+         ========================= */
+      function round2(n) {
+        return Math.round((Number(n) + Number.EPSILON) * 100) / 100;
+      }
+
+      function formatHours(h) {
+        const val = round2(h);
+        if (!Number.isFinite(val)) return '0';
+        return Number.isInteger(val) ? String(val) : String(val);
+      }
+
+      function formatCurrency(amount) {
+        const val = round2(amount);
+        if (!Number.isFinite(val)) return '0 ₪';
+        const isInt = Math.abs(val - Math.round(val)) < 1e-9;
+        const formatted = val.toLocaleString('en-US', {
+          minimumFractionDigits: isInt ? 0 : 2,
+          maximumFractionDigits: isInt ? 0 : 2
+        });
+        return `${formatted} ₪`;
+      }
+
+      function formatCompactCurrency(amount) {
+        const val = round2(amount);
+        const isInt = Math.abs(val - Math.round(val)) < 1e-9;
+        const formatted = isInt ? Math.round(val).toLocaleString('en-US') : val.toFixed(1);
+        return `₪${formatted}`;
+      }
+
+      function pad2(n) {
+        return String(n).padStart(2, '0');
+      }
+
+      function formatDateKey(year, monthIndex, day) {
+        return `${year}-${pad2(monthIndex + 1)}-${pad2(day)}`;
+      }
+
+      function parseDateKey(key) {
+        const [y, m, d] = key.split('-').map(Number);
+        return new Date(y, m - 1, d);
+      }
+
+      function formatFullHebrewDate(key) {
+        const d = parseDateKey(key);
+        return `${HE_WEEKDAYS_FULL[d.getDay()]}, ${d.getDate()} ב${HE_MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+      }
+
+      function parseTimeToMinutes(str) {
+        if (!str || !/^\d{2}:\d{2}$/.test(str)) return null;
+        const [hh, mm] = str.split(':').map(Number);
+        if (hh < 0 || hh > 23 || mm < 0 || mm > 59) return null;
+        return hh * 60 + mm;
+      }
+
+      function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, ch => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[ch]));
+      }
+
+      /* =========================
+         5. Dual Resilient Storage (localStorage + IndexedDB + persist)
+         ========================= */
+      function showStorageBanner(message) {
+        const banner = document.getElementById('storageBanner');
+        const textEl = document.getElementById('storageBannerText');
+        if (message) textEl.textContent = message;
+        banner.classList.add('visible');
+      }
+
+      function openIDB() {
+        return new Promise((resolve) => {
+          if (!('indexedDB' in window)) {
+            resolve(null);
+            return;
+          }
+          try {
+            const req = indexedDB.open(IDB_NAME, IDB_VERSION);
+            req.onupgradeneeded = (e) => {
+              const db = e.target.result;
+              if (!db.objectStoreNames.contains(IDB_STORE)) {
+                db.createObjectStore(IDB_STORE);
+              }
+            };
+            req.onsuccess = (e) => {
+              idbInstance = e.target.result;
+              resolve(idbInstance);
+            };
+            req.onerror = () => resolve(null);
+          } catch (err) {
+            resolve(null);
+          }
+        });
+      }
+
+      function idbGet(key) {
+        return new Promise((resolve) => {
+          if (!idbInstance) { resolve(null); return; }
+          try {
+            const tx = idbInstance.transaction(IDB_STORE, 'readonly');
+            const req = tx.objectStore(IDB_STORE).get(key);
+            req.onsuccess = () => resolve(req.result !== undefined ? req.result : null);
+            req.onerror = () => resolve(null);
+          } catch (err) {
+            resolve(null);
+          }
+        });
+      }
+
+      function idbSet(key, value) {
+        return new Promise((resolve) => {
+          if (!idbInstance) { resolve(false); return; }
+          try {
+            const tx = idbInstance.transaction(IDB_STORE, 'readwrite');
+            tx.objectStore(IDB_STORE).put(value, key);
+            tx.oncomplete = () => resolve(true);
+            tx.onerror = () => resolve(false);
+          } catch (err) {
+            resolve(false);
+          }
+        });
+      }
+
+      function lsGet(key) {
+        try {
+          const raw = localStorage.getItem(key);
+          if (raw === null) return null;
+          return JSON.parse(raw);
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function lsSet(key, value) {
+        try {
+          const str = JSON.stringify(value);
+          localStorage.setItem(key, str);
+          return localStorage.getItem(key) === str;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      async function saveDual(key, value) {
+        const lsOk = lsSet(key, value);
+        const idbOk = await idbSet(key, value);
+        if (!lsOk && !idbOk) {
+          showStorageBanner('שמירת הנתונים נכשלה! ייתכן שהדפדפן במצב גלישה בסתר או שהאחסון מלא.');
+          showToast('שמירת הנתונים נכשלה!', 'error');
+          return false;
+        }
+        return true;
+      }
+
+      async function loadDualWithRecovery(key, fallback) {
+        const lsVal = lsGet(key);
+        const idbVal = await idbGet(key);
+
+        if (lsVal !== null && idbVal === null) {
+          // Recover IndexedDB from localStorage
+          await idbSet(key, lsVal);
+          return lsVal;
+        }
+        if (lsVal === null && idbVal !== null) {
+          // Recover localStorage from IndexedDB
+          lsSet(key, idbVal);
+          return idbVal;
+        }
+        if (lsVal !== null) return lsVal;
+        return fallback;
+      }
+
+      async function initStorageAndLoad() {
+        // Request persistent storage if supported
+        if (navigator.storage && navigator.storage.persist) {
+          try { await navigator.storage.persist(); } catch (e) {}
+        }
+
+        await openIDB();
+
+        const loadedSettings = await loadDualWithRecovery(STORAGE_KEYS.settings, null);
+        if (loadedSettings && typeof loadedSettings === 'object') {
+          settings = {
+            globalHours: Number(loadedSettings.globalHours) > 0 ? Number(loadedSettings.globalHours) : DEFAULT_SETTINGS.globalHours,
+            globalHourlyRate: Number(loadedSettings.globalHourlyRate) >= 0 ? Number(loadedSettings.globalHourlyRate) : DEFAULT_SETTINGS.globalHourlyRate,
+            hourlyRate: Number(loadedSettings.hourlyRate) >= 0 ? Number(loadedSettings.hourlyRate) : DEFAULT_SETTINGS.hourlyRate,
+            hourlyBonusHours: Number(loadedSettings.hourlyBonusHours) >= 0 ? Number(loadedSettings.hourlyBonusHours) : DEFAULT_SETTINGS.hourlyBonusHours,
+            travelAmount: Number(loadedSettings.travelAmount) >= 0 ? Number(loadedSettings.travelAmount) : DEFAULT_SETTINGS.travelAmount
+          };
+        }
+
+        const loadedEntries = await loadDualWithRecovery(STORAGE_KEYS.entries, null);
+        if (loadedEntries && typeof loadedEntries === 'object' && !Array.isArray(loadedEntries)) {
+          entries = loadedEntries;
+        } else {
+          entries = {};
+        }
+
+        const loadedTheme = await loadDualWithRecovery(STORAGE_KEYS.theme, null);
+        if (loadedTheme === 'dark' || loadedTheme === 'light') {
+          applyTheme(loadedTheme);
+        }
+      }
+
+      /* =========================
+         6. iOS Install Banner
+         ========================= */
+      function initInstallBanner() {
+        const isStandalone = window.navigator.standalone === true ||
+          (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+        const dismissed = lsGet(STORAGE_KEYS.dismissInstall) === true;
+
+        if (!isStandalone && !dismissed) {
+          document.getElementById('installBanner').classList.add('visible');
+        }
+
+        document.getElementById('dismissInstallBannerBtn').addEventListener('click', () => {
+          document.getElementById('installBanner').classList.remove('visible');
+          lsSet(STORAGE_KEYS.dismissInstall, true);
+        });
+      }
+
+      /* =========================
+         7. Theme Management
+         ========================= */
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        const metaTheme = document.getElementById('metaThemeColor');
+        if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#0f172a' : '#f8fafc');
+
+        const iconEl = document.getElementById('themeIcon');
+        if (theme === 'dark') {
+          iconEl.innerHTML = `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>`;
+        } else {
+          iconEl.innerHTML = `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`;
+        }
+      }
+
+      function initThemeFast() {
+        let theme = lsGet(STORAGE_KEYS.theme);
+        if (theme !== 'dark' && theme !== 'light') {
+          theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        applyTheme(theme);
+      }
+
+      function toggleTheme() {
+        const current = document.documentElement.getAttribute('data-theme');
+        const next = current === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+        saveDual(STORAGE_KEYS.theme, next);
+      }
+
+      /* =========================
+         8. Toast Notifications
+         ========================= */
+      function showToast(message, type = 'info') {
+        const container = document.getElementById('toastContainer');
+        const el = document.createElement('div');
+        el.className = `toast ${type}`;
+        el.textContent = message;
+        container.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transform = 'translateY(8px)';
+          el.style.transition = 'opacity 180ms ease, transform 180ms ease';
+          setTimeout(() => el.remove(), 200);
+        }, 3000);
+      }
+
+      /* =========================
+         9. Month Queries & Rate Snapshots
+         ========================= */
+      function getMonthEntries(year, monthIndex) {
+        const prefix = `${year}-${pad2(monthIndex + 1)}-`;
+        return Object.keys(entries)
+          .filter(k => k.startsWith(prefix))
+          .sort()
+          .map(k => entries[k]);
+      }
+
+      function getEffectiveRatesForEditor() {
+        const existing = entries[selectedDateKey];
+        if (editorState.mode === 'edit' && existing && !editorState.useCurrentRates) {
+          return {
+            globalHours: existing.type === 'global' ? existing.workedHours : settings.globalHours,
+            globalHourlyRate: existing.type === 'global' ? existing.hourlyRate : settings.globalHourlyRate,
+            hourlyRate: existing.type === 'hourly' ? existing.hourlyRate : settings.hourlyRate,
+            hourlyBonusHours: existing.type === 'hourly' ? existing.bonusHours : settings.hourlyBonusHours,
+            travelAmount: existing.travelRateSnapshot
+          };
+        }
+        return { ...settings };
+      }
+
+      function ratesDifferFromSettings(entry) {
+        if (!entry) return false;
+        if (entry.type === 'global') {
+          return entry.workedHours !== settings.globalHours ||
+                 entry.hourlyRate !== settings.globalHourlyRate ||
+                 entry.travelRateSnapshot !== settings.travelAmount;
+        }
+        return entry.hourlyRate !== settings.hourlyRate ||
+               entry.bonusHours !== settings.hourlyBonusHours ||
+               entry.travelRateSnapshot !== settings.travelAmount;
+      }
+
+      /* =========================
+         10. Editor State & Calculations
+         ========================= */
+      function loadEditorForDate(dateKey) {
+        selectedDateKey = dateKey;
+        const existing = entries[dateKey];
+        editorState.confirmDelete = false;
+        editorState.travelManuallyChanged = false;
+        editorState.useCurrentRates = false;
+
+        if (existing) {
+          editorState.mode = 'view';
+          editorState.type = existing.type;
+          editorState.inputMode = existing.inputMode || 'range';
+          editorState.startTime = existing.startTime || '09:00';
+          editorState.endTime = existing.endTime || '15:00';
+          editorState.totalHours = existing.type === 'hourly' ? formatHours(existing.workedHours) : '';
+          editorState.includeTravel = Boolean(existing.includeTravel);
+        } else {
+          editorState.mode = 'new';
+          editorState.type = null;
+          editorState.inputMode = 'range';
+          editorState.startTime = '09:00';
+          editorState.endTime = '15:00';
+          editorState.totalHours = '';
+          editorState.includeTravel = false;
+        }
+      }
+
+      function computeDraftCalculation() {
+        if (!editorState.type) return { valid: false, error: null, calc: null };
+        const rates = getEffectiveRatesForEditor();
+        const travelSnapshot = round2(rates.travelAmount);
+
+        if (editorState.type === 'global') {
+          const workedHours = round2(rates.globalHours);
+          const bonusHours = 0;
+          const payableHours = workedHours;
+          const hourlyRate = round2(rates.globalHourlyRate);
+          const basePay = round2(payableHours * hourlyRate);
+          const travelAmount = editorState.includeTravel ? travelSnapshot : 0;
+          const totalPay = round2(basePay + travelAmount);
+          return {
+            valid: true,
+            error: null,
+            calc: {
+              type: 'global',
+              inputMode: null,
+              startTime: null,
+              endTime: null,
+              workedHours,
+              bonusHours,
+              payableHours,
+              hourlyRate,
+              basePay,
+              includeTravel: editorState.includeTravel,
+              travelRateSnapshot: travelSnapshot,
+              travelAmount,
+              totalPay
+            }
+          };
+        }
+
+        let workedHours = 0;
+        let startTime = null;
+        let endTime = null;
+
+        if (editorState.inputMode === 'range') {
+          startTime = editorState.startTime;
+          endTime = editorState.endTime;
+          const sMin = parseTimeToMinutes(startTime);
+          const eMin = parseTimeToMinutes(endTime);
+          if (sMin === null || eMin === null) {
+            return { valid: false, error: 'יש להזין שעת כניסה ושעת יציאה תקינות.', calc: null };
+          }
+          if (eMin <= sMin) {
+            return { valid: false, error: 'שעת היציאה חייבת להיות מאוחרת משעת הכניסה.', calc: null };
+          }
+          workedHours = round2((eMin - sMin) / 60);
+        } else {
+          const parsed = Number(editorState.totalHours);
+          if (!editorState.totalHours || !Number.isFinite(parsed) || parsed <= 0 || parsed > 24) {
+            return { valid: false, error: 'יש להזין סה״כ שעות עבודה בין 0.25 ל-24.', calc: null };
+          }
+          workedHours = round2(parsed);
+        }
+
+        const bonusHours = round2(rates.hourlyBonusHours);
+        const payableHours = round2(workedHours + bonusHours);
+        const hourlyRate = round2(rates.hourlyRate);
+        const basePay = round2(payableHours * hourlyRate);
+        const travelAmount = editorState.includeTravel ? travelSnapshot : 0;
+        const totalPay = round2(basePay + travelAmount);
+
+        return {
+          valid: true,
+          error: null,
+          calc: {
+            type: 'hourly',
+            inputMode: editorState.inputMode,
+            startTime,
+            endTime,
+            workedHours,
+            bonusHours,
+            payableHours,
+            hourlyRate,
+            basePay,
+            includeTravel: editorState.includeTravel,
+            travelRateSnapshot: travelSnapshot,
+            travelAmount,
+            totalPay
+          }
+        };
+      }
+
+      /* =========================
+         11. Render Functions
+         ========================= */
+      function renderKPIs() {
+        const list = getMonthEntries(viewYear, viewMonth);
+        let totalPay = 0;
+        let globalCount = 0;
+        let hourlyCount = 0;
+        let totalPayableHours = 0;
+        let totalBonusHours = 0;
+        let totalTravel = 0;
+        let travelDays = 0;
+
+        for (const e of list) {
+          totalPay += Number(e.totalPay) || 0;
+          if (e.type === 'global') globalCount++;
+          else hourlyCount++;
+          totalPayableHours += Number(e.payableHours) || 0;
+          totalBonusHours += Number(e.bonusHours) || 0;
+          totalTravel += Number(e.travelAmount) || 0;
+          if (e.includeTravel && e.travelAmount > 0) travelDays++;
+        }
+
+        document.getElementById('kpiTotal').innerHTML = `<span class="ltr">${formatCurrency(totalPay)}</span>`;
+        document.getElementById('kpiTotalSub').textContent = list.length > 0 ? 'שכר + נסיעות' : 'אין ימים שמורים';
+        document.getElementById('kpiDays').textContent = String(list.length);
+        document.getElementById('kpiDaysSub').textContent = `${globalCount} גלובלי · ${hourlyCount} שעתי`;
+        document.getElementById('kpiHours').textContent = formatHours(totalPayableHours);
+        document.getElementById('kpiHoursSub').textContent =
+          totalBonusHours > 0 ? `כולל ${formatHours(totalBonusHours)} ש׳ תוספת` : 'שעות לתשלום';
+        document.getElementById('kpiTravel').innerHTML = `<span class="ltr">${formatCurrency(totalTravel)}</span>`;
+        document.getElementById('kpiTravelSub').textContent = `${travelDays} ימי נסיעה`;
+      }
+
+      function renderCalendar() {
+        document.getElementById('monthTitle').textContent = `${HE_MONTHS[viewMonth]} ${viewYear}`;
+        const grid = document.getElementById('calendarGrid');
+        grid.innerHTML = '';
+
+        const firstDay = new Date(viewYear, viewMonth, 1).getDay();
+        const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+
+        for (let i = 0; i < firstDay; i++) {
+          const empty = document.createElement('div');
+          empty.className = 'day-cell empty';
+          empty.setAttribute('aria-hidden', 'true');
+          grid.appendChild(empty);
+        }
+
+        for (let day = 1; day <= daysInMonth; day++) {
+          const key = formatDateKey(viewYear, viewMonth, day);
+          const d = new Date(viewYear, viewMonth, day);
+          const isThu = d.getDay() === 4;
+          const isToday = key === todayKey;
+          const isSelected = key === selectedDateKey;
+          const entry = entries[key];
+
+          const cell = document.createElement('button');
+          cell.type = 'button';
+          cell.className = 'day-cell';
+          if (entry) cell.classList.add(entry.type === 'global' ? 'type-global' : 'type-hourly');
+          if (isToday) cell.classList.add('is-today');
+          if (isSelected) cell.classList.add('is-selected');
+
+          let html = `<div class="day-num-wrap"><span class="day-num tabular">${day}</span></div>`;
+          if (entry) {
+            if (entry.includeTravel && entry.travelAmount > 0) {
+              html += `<span class="travel-dot" title="כולל נסיעות"></span>`;
+            }
+            html += `<span class="day-amount tabular ltr">${formatCompactCurrency(entry.totalPay)}</span>`;
+          } else if (isThu) {
+            html += `<span class="thu-dot" title="יום חמישי"></span>`;
+          }
+
+          cell.innerHTML = html;
+          cell.addEventListener('click', () => {
+            loadEditorForDate(key);
+            renderCalendar();
+            renderEditor();
+            renderBreakdown();
+            if (window.innerWidth < 900) {
+              const ed = document.getElementById('editorCard');
+              const rect = ed.getBoundingClientRect();
+              if (rect.top > window.innerHeight - 120 || rect.top < 0) {
+                ed.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }
+            }
+          });
+          grid.appendChild(cell);
+        }
+      }
+
+      function renderBreakdownBoxHTML(calc) {
+        if (!calc) {
+          return `
+            <div class="breakdown-box">
+              <div class="breakdown-title">פירוט החישוב</div>
+              <div style="font-size:0.84rem;color:var(--text-muted);">השלם את נתוני השעות כדי לראות את החישוב.</div>
+            </div>
+          `;
+        }
+        const workLabel = calc.type === 'global'
+          ? `שכר עבודה (${formatHours(calc.workedHours)} ש׳ × ${formatCurrency(calc.hourlyRate)})`
+          : `שכר עבודה ((${formatHours(calc.workedHours)} + ${formatHours(calc.bonusHours)}) ש׳ × ${formatCurrency(calc.hourlyRate)})`;
+        return `
+          <div class="breakdown-box">
+            <div class="breakdown-title">פירוט החישוב</div>
+            <div class="breakdown-line">
+              <span>${workLabel}</span>
+              <strong class="tabular ltr">${formatCurrency(calc.basePay)}</strong>
+            </div>
+            <div class="breakdown-line">
+              <span>${calc.includeTravel ? 'נסיעות' : 'ללא נסיעות'}</span>
+              <strong class="tabular ltr">${formatCurrency(calc.travelAmount)}</strong>
+            </div>
+            <div class="breakdown-divider"></div>
+            <div class="breakdown-total">
+              <span>סה״כ לתשלום</span>
+              <span class="tabular ltr">${formatCurrency(calc.totalPay)}</span>
+            </div>
+          </div>
+        `;
+      }
+
+      function updateLiveCalcOnly() {
+        const draft = computeDraftCalculation();
+        const errSlot = document.getElementById('editorErrorSlot');
+        const brkSlot = document.getElementById('editorBreakdownSlot');
+        const readout = document.getElementById('liveWorkedReadout');
+        const saveBtn = document.getElementById('saveDayBtn');
+
+        if (readout) {
+          readout.textContent = draft.valid ? `שעות שעבדתי: ${formatHours(draft.calc.workedHours)} ש׳` : '';
+        }
+        if (errSlot) {
+          errSlot.innerHTML = draft.error ? `<div class="inline-error">${escapeHtml(draft.error)}</div>` : '';
+        }
+        if (brkSlot) {
+          brkSlot.innerHTML = renderBreakdownBoxHTML(draft.calc);
+        }
+        if (saveBtn) {
+          saveBtn.disabled = !draft.valid;
+        }
+      }
+
+      function renderEditor() {
+        document.getElementById('editorDateTitle').textContent = formatFullHebrewDate(selectedDateKey);
+        document.getElementById('editorTodayChip').style.display = selectedDateKey === todayKey ? 'inline-flex' : 'none';
+        const body = document.getElementById('editorBody');
+        const existing = entries[selectedDateKey];
+
+        if (editorState.mode === 'view' && existing) {
+          const isGlobal = existing.type === 'global';
+          const badgeClass = isGlobal ? 'chip-global' : 'chip-hourly';
+          const typeLabel = isGlobal ? 'יום גלובלי' : 'יום שעתי';
+          const formulaText = isGlobal
+            ? `${formatHours(existing.workedHours)} ש׳ × ${formatCurrency(existing.hourlyRate)}`
+            : `(${formatHours(existing.workedHours)} + ${formatHours(existing.bonusHours)}) ש׳ × ${formatCurrency(existing.hourlyRate)}`;
+          const differs = ratesDifferFromSettings(existing);
+
+          body.innerHTML = `
+            <div class="saved-summary ${isGlobal ? 'type-global' : 'type-hourly'}">
+              <div class="saved-top">
+                <span class="chip ${badgeClass}">${typeLabel}</span>
+                <span class="saved-total tabular ltr">${formatCurrency(existing.totalPay)}</span>
+              </div>
+              <div class="saved-details">
+                <div class="saved-detail-row">
+                  <span>חישוב שכר</span>
+                  <strong class="tabular"><span class="ltr">${formulaText}</span> = <span class="ltr">${formatCurrency(existing.basePay)}</span></strong>
+                </div>
+                ${existing.inputMode === 'range' && existing.startTime && existing.endTime ? `
+                <div class="saved-detail-row">
+                  <span>כניסה ויציאה</span>
+                  <strong class="tabular ltr">${escapeHtml(existing.startTime)}–${escapeHtml(existing.endTime)}</strong>
+                </div>` : ''}
+                <div class="saved-detail-row">
+                  <span>שעות לתשלום</span>
+                  <strong class="tabular">${formatHours(existing.payableHours)} ש׳${existing.bonusHours > 0 ? ` (${formatHours(existing.workedHours)} + ${formatHours(existing.bonusHours)})` : ''}</strong>
+                </div>
+                <div class="saved-detail-row">
+                  <span>נסיעות</span>
+                  <strong class="tabular">${existing.includeTravel ? `<span class="ltr">${formatCurrency(existing.travelAmount)}</span>` : 'ללא נסיעות'}</strong>
+                </div>
+              </div>
+            </div>
+            ${differs ? `<div class="rate-notice"><span>נשמר לפי התעריף שהיה בתוקף בעת השמירה</span></div>` : ''}
+            <div class="btn-row">
+              <button type="button" id="editDayBtn" class="btn btn-primary">עריכה</button>
+              <button type="button" id="deleteDayBtn" class="btn btn-danger">מחיקה</button>
+            </div>
+            ${editorState.confirmDelete ? `
+            <div class="inline-confirm">
+              <span class="inline-confirm-text">למחוק את היום?</span>
+              <div class="btn-row">
+                <button type="button" id="confirmDeleteBtn" class="btn btn-danger-solid btn-sm">אישור מחיקה</button>
+                <button type="button" id="cancelDeleteBtn" class="btn btn-secondary btn-sm">ביטול</button>
+              </div>
+            </div>` : ''}
+          `;
+
+          document.getElementById('editDayBtn').addEventListener('click', () => {
+            editorState.mode = 'edit';
+            editorState.confirmDelete = false;
+            editorState.useCurrentRates = false;
+            renderEditor();
+          });
+          document.getElementById('deleteDayBtn').addEventListener('click', () => {
+            editorState.confirmDelete = true;
+            renderEditor();
+          });
+          if (editorState.confirmDelete) {
+            document.getElementById('confirmDeleteBtn').addEventListener('click', async () => {
+              delete entries[selectedDateKey];
+              await saveDual(STORAGE_KEYS.entries, entries);
+              loadEditorForDate(selectedDateKey);
+              renderAll();
+              showToast('היום נמחק בהצלחה.', 'success');
+            });
+            document.getElementById('cancelDeleteBtn').addEventListener('click', () => {
+              editorState.confirmDelete = false;
+              renderEditor();
+            });
+          }
+          return;
+        }
+
+        const rates = getEffectiveRatesForEditor();
+        const isEditing = editorState.mode === 'edit' && Boolean(existing);
+        const differs = isEditing && ratesDifferFromSettings(existing);
+        const draft = computeDraftCalculation();
+        const globalTotalPreview = round2(rates.globalHours * rates.globalHourlyRate);
+
+        let html = `
+          <div class="question-heading">איך עובדים היום?</div>
+          ${differs ? `
+          <label class="rate-notice" style="cursor:pointer;">
+            <span>היום נשמר לפי תעריף קודם. להחיל את התעריף העדכני מהגדרות?</span>
+            <input type="checkbox" id="useCurrentRatesChk" ${editorState.useCurrentRates ? 'checked' : ''} />
+          </label>` : ''}
+          <div class="type-grid">
+            <button type="button" id="chooseGlobalBtn" class="type-card ${editorState.type === 'global' ? 'selected-global' : ''}">
+              <span class="type-card-title">גלובלי</span>
+              <span class="type-card-sub">מהבית / הרופא לא מגיע</span>
+              <span class="type-card-rate tabular"><span class="ltr">${formatHours(rates.globalHours)} × ${formatCurrency(rates.globalHourlyRate)} = ${formatCurrency(globalTotalPreview)}</span></span>
+            </button>
+            <button type="button" id="chooseHourlyBtn" class="type-card ${editorState.type === 'hourly' ? 'selected-hourly' : ''}">
+              <span class="type-card-title">שעתי</span>
+              <span class="type-card-sub">הרופא מגיע</span>
+              <span class="type-card-rate tabular"><span class="ltr">(שעות + ${formatHours(rates.hourlyBonusHours)}) × ${formatCurrency(rates.hourlyRate)}</span></span>
+            </button>
+          </div>
+        `;
+
+        if (editorState.type === 'hourly') {
+          html += `
+            <div class="segmented" role="tablist">
+              <button type="button" id="segRangeBtn" class="seg-btn ${editorState.inputMode === 'range' ? 'active' : ''}">שעת כניסה ויציאה</button>
+              <button type="button" id="segTotalBtn" class="seg-btn ${editorState.inputMode === 'total' ? 'active' : ''}">סה״כ שעות</button>
+            </div>
+          `;
+
+          if (editorState.inputMode === 'range') {
+            html += `
+              <div class="field-row">
+                <div class="field" style="margin-bottom:4px;">
+                  <label for="startTimeInput">שעת כניסה</label>
+                  <input id="startTimeInput" class="input tabular" type="time" value="${escapeHtml(editorState.startTime)}" />
+                </div>
+                <div class="field" style="margin-bottom:4px;">
+                  <label for="endTimeInput">שעת יציאה</label>
+                  <input id="endTimeInput" class="input tabular" type="time" value="${escapeHtml(editorState.endTime)}" />
+                </div>
+              </div>
+              <div id="liveWorkedReadout" class="live-readout tabular">
+                ${draft.valid ? `שעות שעבדתי: ${formatHours(draft.calc.workedHours)} ש׳` : ''}
+              </div>
+            `;
+          } else {
+            html += `
+              <div class="field">
+                <label for="totalHoursInput">שעות שעבדתי</label>
+                <input id="totalHoursInput" class="input tabular" type="number" step="0.25" min="0.25" max="24" inputmode="decimal" placeholder="לדוגמה: 6" value="${escapeHtml(editorState.totalHours)}" />
+                <div class="preset-pills">
+                  ${[4, 5, 6, 7, 8].map(h => `<button type="button" class="preset-pill tabular ${Number(editorState.totalHours) === h ? 'active' : ''}" data-preset="${h}">${h} ש׳</button>`).join('')}
+                </div>
+              </div>
+            `;
+          }
+        }
+
+        if (editorState.type) {
+          html += `
+            <label class="toggle-row" for="travelToggle">
+              <div class="toggle-info">
+                <span class="toggle-title">נסיעות <span class="tabular ltr" style="color:var(--accent);">(${formatCurrency(rates.travelAmount)})</span></span>
+                <span class="toggle-sub">${editorState.type === 'hourly' && !isEditing && !editorState.travelManuallyChanged ? 'מסומן אוטומטית ביום שעתי' : 'מוסיף סכום נסיעות ליום שבו הגעת לעבודה'}</span>
+              </div>
+              <span class="switch">
+                <input type="checkbox" id="travelToggle" ${editorState.includeTravel ? 'checked' : ''} />
+                <span class="switch-slider"></span>
+              </span>
+            </label>
+          `;
+
+          html += `<div id="editorErrorSlot">${draft.error ? `<div class="inline-error">${escapeHtml(draft.error)}</div>` : ''}</div>`;
+          html += `<div id="editorBreakdownSlot">${renderBreakdownBoxHTML(draft.calc)}</div>`;
+
+          html += `
+            <div class="btn-row">
+              <button type="button" id="saveDayBtn" class="btn btn-primary" ${draft.valid ? '' : 'disabled'}>${isEditing ? 'עדכן יום' : 'שמור יום'}</button>
+              ${isEditing ? `<button type="button" id="cancelEditBtn" class="btn btn-secondary">ביטול</button>` : ''}
+            </div>
+          `;
+        }
+
+        body.innerHTML = html;
+
+        const useCurrentChk = document.getElementById('useCurrentRatesChk');
+        if (useCurrentChk) {
+          useCurrentChk.addEventListener('change', e => {
+            editorState.useCurrentRates = e.target.checked;
+            renderEditor();
+          });
+        }
+
+        document.getElementById('chooseGlobalBtn').addEventListener('click', () => {
+          editorState.type = 'global';
+          if (!isEditing && !editorState.travelManuallyChanged) {
+            editorState.includeTravel = false;
+          }
+          renderEditor();
+        });
+
+        document.getElementById('chooseHourlyBtn').addEventListener('click', () => {
+          editorState.type = 'hourly';
+          if (!isEditing && !editorState.travelManuallyChanged) {
+            editorState.includeTravel = true;
+          }
+          renderEditor();
+        });
+
+        if (editorState.type === 'hourly') {
+          document.getElementById('segRangeBtn').addEventListener('click', () => {
+            editorState.inputMode = 'range';
+            renderEditor();
+          });
+          document.getElementById('segTotalBtn').addEventListener('click', () => {
+            editorState.inputMode = 'total';
+            renderEditor();
+          });
+
+          const startInput = document.getElementById('startTimeInput');
+          const endInput = document.getElementById('endTimeInput');
+          if (startInput && endInput) {
+            const onTimeChange = () => {
+              editorState.startTime = startInput.value;
+              editorState.endTime = endInput.value;
+              updateLiveCalcOnly();
+            };
+            startInput.addEventListener('input', onTimeChange);
+            endInput.addEventListener('input', onTimeChange);
+          }
+
+          const totalInput = document.getElementById('totalHoursInput');
+          if (totalInput) {
+            totalInput.addEventListener('input', () => {
+              editorState.totalHours = totalInput.value;
+              document.querySelectorAll('.preset-pill').forEach(p => {
+                p.classList.toggle('active', Number(editorState.totalHours) === Number(p.dataset.preset));
+              });
+              updateLiveCalcOnly();
+            });
+            document.querySelectorAll('.preset-pill').forEach(btn => {
+              btn.addEventListener('click', () => {
+                editorState.totalHours = btn.dataset.preset;
+                totalInput.value = btn.dataset.preset;
+                document.querySelectorAll('.preset-pill').forEach(p => p.classList.remove('active'));
+                btn.classList.add('active');
+                updateLiveCalcOnly();
+              });
+            });
+          }
+        }
+
+        const travelToggle = document.getElementById('travelToggle');
+        if (travelToggle) {
+          travelToggle.addEventListener('change', () => {
+            editorState.includeTravel = travelToggle.checked;
+            editorState.travelManuallyChanged = true;
+            updateLiveCalcOnly();
+          });
+        }
+
+        const saveBtn = document.getElementById('saveDayBtn');
+        if (saveBtn) {
+          saveBtn.addEventListener('click', async () => {
+            const res = computeDraftCalculation();
+            if (!res.valid) return;
+            entries[selectedDateKey] = {
+              date: selectedDateKey,
+              ...res.calc,
+              savedAt: new Date().toISOString()
+            };
+            const ok = await saveDual(STORAGE_KEYS.entries, entries);
+            loadEditorForDate(selectedDateKey);
+            renderAll();
+            if (ok) showToast(isEditing ? 'היום עודכן בהצלחה!' : 'היום נשמר בהצלחה!', 'success');
+          });
+        }
+
+        const cancelBtn = document.getElementById('cancelEditBtn');
+        if (cancelBtn) {
+          cancelBtn.addEventListener('click', () => {
+            loadEditorForDate(selectedDateKey);
+            renderEditor();
+          });
+        }
+      }
+
+      function renderBreakdown() {
+        const list = getMonthEntries(viewYear, viewMonth);
+        document.getElementById('breakdownCount').textContent = String(list.length);
+        const container = document.getElementById('breakdownContent');
+
+        if (list.length === 0) {
+          container.innerHTML = `<div class="empty-state">עדיין לא הוזנו ימי עבודה בחודש זה. לחץ על תאריך בלוח כדי להתחיל.</div>`;
+          return;
+        }
+
+        let sumHours = 0;
+        let sumTravel = 0;
+        let sumTotal = 0;
+
+        const tableRows = list.map(e => {
+          sumHours += Number(e.payableHours) || 0;
+          sumTravel += Number(e.travelAmount) || 0;
+          sumTotal += Number(e.totalPay) || 0;
+
+          const d = parseDateKey(e.date);
+          const dateLabel = `${d.getDate()}/${d.getMonth() + 1} (${HE_WEEKDAYS_SHORT[d.getDay()]})`;
+          const typeChip = e.type === 'global'
+            ? `<span class="chip chip-global">גלובלי</span>`
+            : `<span class="chip chip-hourly">שעתי</span>`;
+          const hoursText = e.type === 'hourly'
+            ? `${formatHours(e.workedHours)}+${formatHours(e.bonusHours)}=${formatHours(e.payableHours)} ש׳`
+            : `${formatHours(e.payableHours)} ש׳`;
+          const rangeText = e.inputMode === 'range' && e.startTime && e.endTime
+            ? `<span class="ltr">${escapeHtml(e.startTime)}–${escapeHtml(e.endTime)}</span>`
+            : '—';
+          const travelText = e.includeTravel ? `<span class="ltr">${formatCurrency(e.travelAmount)}</span>` : 'ללא';
+
+          return `
+            <tr data-date="${e.date}" class="${e.date === selectedDateKey ? 'is-selected' : ''}">
+              <td class="tabular" style="font-weight:700;white-space:nowrap;">${dateLabel}</td>
+              <td>${typeChip}</td>
+              <td class="tabular">${hoursText}</td>
+              <td class="tabular">${rangeText}</td>
+              <td class="tabular">${travelText}</td>
+              <td class="tabular" style="font-weight:800;"><span class="ltr">${formatCurrency(e.totalPay)}</span></td>
+              <td>
+                <div class="row-actions">
+                  <button type="button" class="tbl-icon-btn" data-action="edit" data-date="${e.date}" aria-label="ערוך יום">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+                  </button>
+                  <button type="button" class="tbl-icon-btn delete" data-action="delete" data-date="${e.date}" aria-label="מחק יום">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14H6L5 6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path></svg>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        const mobileCards = list.map(e => {
+          const d = parseDateKey(e.date);
+          const dateLabel = `${HE_WEEKDAYS_FULL[d.getDay()]}, ${d.getDate()}/${d.getMonth() + 1}`;
+          const typeChip = e.type === 'global'
+            ? `<span class="chip chip-global">גלובלי</span>`
+            : `<span class="chip chip-hourly">שעתי</span>`;
+          const hoursText = e.type === 'hourly'
+            ? `${formatHours(e.workedHours)}+${formatHours(e.bonusHours)}=${formatHours(e.payableHours)} ש׳`
+            : `${formatHours(e.payableHours)} ש׳`;
+          const rangeText = e.inputMode === 'range' && e.startTime && e.endTime
+            ? `<span class="ltr">${escapeHtml(e.startTime)}–${escapeHtml(e.endTime)}</span>`
+            : '—';
+
+          return `
+            <div class="mobile-entry-card ${e.date === selectedDateKey ? 'is-selected' : ''}" data-date="${e.date}">
+              <div class="mobile-card-top">
+                <span class="mobile-card-date">${dateLabel}</span>
+                ${typeChip}
+              </div>
+              <div class="mobile-card-grid">
+                <div><span class="mc-label">שעות לתשלום</span><span class="mc-val tabular">${hoursText}</span></div>
+                <div><span class="mc-label">כניסה ויציאה</span><span class="mc-val tabular">${rangeText}</span></div>
+                <div><span class="mc-label">נסיעות</span><span class="mc-val tabular">${e.includeTravel ? `<span class="ltr">${formatCurrency(e.travelAmount)}</span>` : 'ללא נסיעות'}</span></div>
+                <div><span class="mc-label">שכר עבודה</span><span class="mc-val tabular"><span class="ltr">${formatCurrency(e.basePay)}</span></span></div>
+              </div>
+              <div class="mobile-card-footer">
+                <span class="mobile-card-total tabular ltr">${formatCurrency(e.totalPay)}</span>
+                <div class="row-actions">
+                  <button type="button" class="tbl-icon-btn" data-action="edit" data-date="${e.date}" aria-label="ערוך יום">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+                  </button>
+                  <button type="button" class="tbl-icon-btn delete" data-action="delete" data-date="${e.date}" aria-label="מחק יום">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14H6L5 6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        container.innerHTML = `
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>תאריך</th>
+                  <th>סוג</th>
+                  <th>שעות</th>
+                  <th>כניסה ויציאה</th>
+                  <th>נסיעות</th>
+                  <th>סכום</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>${tableRows}</tbody>
+              <tfoot>
+                <tr>
+                  <td colspan="2">סה״כ חודשי</td>
+                  <td class="tabular">${formatHours(sumHours)} ש׳</td>
+                  <td></td>
+                  <td class="tabular"><span class="ltr">${formatCurrency(sumTravel)}</span></td>
+                  <td class="tabular"><span class="ltr">${formatCurrency(sumTotal)}</span></td>
+                  <td></td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+          <div class="mobile-list">${mobileCards}</div>
+        `;
+
+        container.querySelectorAll('[data-date]').forEach(el => {
+          el.addEventListener('click', ev => {
+            const actionBtn = ev.target.closest('[data-action]');
+            const dateKey = el.dataset.date;
+            if (actionBtn) {
+              ev.stopPropagation();
+              loadEditorForDate(dateKey);
+              if (actionBtn.dataset.action === 'edit') {
+                editorState.mode = 'edit';
+              } else if (actionBtn.dataset.action === 'delete') {
+                editorState.mode = 'view';
+                editorState.confirmDelete = true;
+              }
+              renderAll();
+              document.getElementById('editorCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+              return;
+            }
+            if (el.tagName === 'TR' || el.classList.contains('mobile-entry-card')) {
+              loadEditorForDate(dateKey);
+              renderCalendar();
+              renderEditor();
+              renderBreakdown();
+            }
+          });
+        });
+      }
+
+      function renderAll() {
+        renderKPIs();
+        renderCalendar();
+        renderEditor();
+        renderBreakdown();
+      }
+
+      /* =========================
+         12. Copy Monthly Report (iOS Compatible)
+         ========================= */
+      function buildMonthlyReportText() {
+        const list = getMonthEntries(viewYear, viewMonth);
+        const lines = [`פירוט משכורת - ${HE_MONTHS[viewMonth]} ${viewYear}`, ''];
+        let totalHours = 0;
+        let totalTravel = 0;
+        let totalPay = 0;
+
+        for (const e of list) {
+          const d = parseDateKey(e.date);
+          const dateStr = `${pad2(d.getDate())}/${pad2(d.getMonth() + 1)} (${HE_WEEKDAYS_SHORT[d.getDay()]})`;
+          const typeStr = e.type === 'global' ? 'גלובלי' : 'שעתי';
+          const hoursStr = e.type === 'hourly'
+            ? `${formatHours(e.workedHours)}+${formatHours(e.bonusHours)}=${formatHours(e.payableHours)} ש׳`
+            : `${formatHours(e.payableHours)} ש׳`;
+          const rangeStr = e.inputMode === 'range' && e.startTime && e.endTime ? `${e.startTime}-${e.endTime}` : '-';
+          const travelStr = e.includeTravel ? `נסיעות ${formatCurrency(e.travelAmount)}` : 'ללא נסיעות';
+          lines.push(`${dateStr} | ${typeStr} | ${hoursStr} | ${rangeStr} | ${travelStr} | ${formatCurrency(e.totalPay)}`);
+          totalHours += Number(e.payableHours) || 0;
+          totalTravel += Number(e.travelAmount) || 0;
+          totalPay += Number(e.totalPay) || 0;
+        }
+
+        lines.push('');
+        lines.push(`סה״כ ימי עבודה: ${list.length}`);
+        lines.push(`סה״כ שעות לתשלום: ${formatHours(totalHours)} ש׳`);
+        lines.push(`סה״כ נסיעות: ${formatCurrency(totalTravel)}`);
+        lines.push(`סה״כ החודש: ${formatCurrency(totalPay)}`);
+        return lines.join('\n');
+      }
+
+      function copyMonthlyReport() {
+        const list = getMonthEntries(viewYear, viewMonth);
+        if (list.length === 0) {
+          showToast('אין נתונים להעתקה בחודש זה.', 'error');
+          return;
+        }
+        const text = buildMonthlyReportText();
+
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '0';
+        ta.style.left = '0';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+
+        let copied = false;
+        try {
+          copied = document.execCommand('copy');
+        } catch (err) {
+          copied = false;
+        }
+        document.body.removeChild(ta);
+
+        if (copied) {
+          showToast('הפירוט הועתק ללוח!', 'success');
+        } else if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text)
+            .then(() => showToast('הפירוט הועתק ללוח!', 'success'))
+            .catch(() => showToast('ההעתקה נכשלה.', 'error'));
+        } else {
+          showToast('ההעתקה נכשלה.', 'error');
+        }
+      }
+
+      /* =========================
+         13. Settings Modal & Events
+         ========================= */
+      function openSettings() {
+        document.getElementById('setGlobalHours').value = settings.globalHours;
+        document.getElementById('setGlobalRate').value = settings.globalHourlyRate;
+        document.getElementById('setHourlyRate').value = settings.hourlyRate;
+        document.getElementById('setHourlyBonus').value = settings.hourlyBonusHours;
+        document.getElementById('setTravelAmount').value = settings.travelAmount;
+        document.getElementById('settingsError').style.display = 'none';
+        document.getElementById('resetDefaultsConfirm').style.display = 'none';
+        document.getElementById('importConfirm').style.display = 'none';
+        document.getElementById('wipeConfirm').style.display = 'none';
+        updateSettingsPreview();
+        document.getElementById('settingsModal').classList.add('open');
+      }
+
+      function closeSettings() {
+        document.getElementById('settingsModal').classList.remove('open');
+      }
+
+      function updateSettingsPreview() {
+        const gh = Number(document.getElementById('setGlobalHours').value) || 0;
+        const gr = Number(document.getElementById('setGlobalRate').value) || 0;
+        const hr = Number(document.getElementById('setHourlyRate').value) || 0;
+        const hb = Number(document.getElementById('setHourlyBonus').value) || 0;
+
+        document.getElementById('globalPreview').textContent =
+          `סה״כ ליום גלובלי: ${formatHours(gh)} × ${formatCurrency(gr)} = ${formatCurrency(gh * gr)}`;
+        document.getElementById('hourlyPreview').textContent =
+          `דוגמה ל-6 שעות: (6 + ${formatHours(hb)}) × ${formatCurrency(hr)} = ${formatCurrency((6 + hb) * hr)}`;
+      }
+
+      function initEvents() {
+        document.getElementById('themeToggleBtn').addEventListener('click', toggleTheme);
+        document.getElementById('openSettingsBtn').addEventListener('click', openSettings);
+        document.getElementById('closeSettingsBtn').addEventListener('click', closeSettings);
+        document.getElementById('cancelSettingsBtn').addEventListener('click', closeSettings);
+
+        document.getElementById('settingsModal').addEventListener('click', e => {
+          if (e.target.id === 'settingsModal') closeSettings();
+        });
+
+        document.getElementById('prevMonthBtn').addEventListener('click', () => {
+          viewMonth--;
+          if (viewMonth < 0) { viewMonth = 11; viewYear--; }
+          renderKPIs();
+          renderCalendar();
+          renderBreakdown();
+        });
+
+        document.getElementById('nextMonthBtn').addEventListener('click', () => {
+          viewMonth++;
+          if (viewMonth > 11) { viewMonth = 0; viewYear++; }
+          renderKPIs();
+          renderCalendar();
+          renderBreakdown();
+        });
+
+        document.getElementById('goTodayBtn').addEventListener('click', () => {
+          viewYear = today.getFullYear();
+          viewMonth = today.getMonth();
+          loadEditorForDate(todayKey);
+          renderAll();
+        });
+
+        document.getElementById('copyReportBtn').addEventListener('click', copyMonthlyReport);
+
+        ['setGlobalHours', 'setGlobalRate', 'setHourlyRate', 'setHourlyBonus'].forEach(id => {
+          document.getElementById(id).addEventListener('input', updateSettingsPreview);
+        });
+
+        document.getElementById('settingsForm').addEventListener('submit', async e => {
+          e.preventDefault();
+          const gh = Number(document.getElementById('setGlobalHours').value);
+          const gr = Number(document.getElementById('setGlobalRate').value);
+          const hr = Number(document.getElementById('setHourlyRate').value);
+          const hb = Number(document.getElementById('setHourlyBonus').value);
+          const tr = Number(document.getElementById('setTravelAmount').value);
+          const errEl = document.getElementById('settingsError');
+
+          if (!Number.isFinite(gh) || gh <= 0 || gh > 24) {
+            errEl.textContent = 'שעות ליום גלובלי חייבות להיות בין 0.25 ל-24.';
+            errEl.style.display = 'block';
+            return;
+          }
+          if (!Number.isFinite(gr) || gr < 0 || !Number.isFinite(hr) || hr < 0 || !Number.isFinite(tr) || tr < 0) {
+            errEl.textContent = 'התעריפים וסכום הנסיעות חייבים להיות מספרים לא שליליים.';
+            errEl.style.display = 'block';
+            return;
+          }
+          if (!Number.isFinite(hb) || hb < 0 || hb > 12) {
+            errEl.textContent = 'תוספת השעות חייבת להיות בין 0 ל-12.';
+            errEl.style.display = 'block';
+            return;
+          }
+
+          settings = {
+            globalHours: round2(gh),
+            globalHourlyRate: round2(gr),
+            hourlyRate: round2(hr),
+            hourlyBonusHours: round2(hb),
+            travelAmount: round2(tr)
+          };
+          const ok = await saveDual(STORAGE_KEYS.settings, settings);
+          closeSettings();
+          renderEditor();
+          if (ok) showToast('ההגדרות נשמרו בהצלחה!', 'success');
+        });
+
+        document.getElementById('resetDefaultsBtn').addEventListener('click', () => {
+          document.getElementById('resetDefaultsConfirm').style.display = 'flex';
+        });
+        document.getElementById('cancelResetDefaultsBtn').addEventListener('click', () => {
+          document.getElementById('resetDefaultsConfirm').style.display = 'none';
+        });
+        document.getElementById('confirmResetDefaultsBtn').addEventListener('click', () => {
+          document.getElementById('setGlobalHours').value = DEFAULT_SETTINGS.globalHours;
+          document.getElementById('setGlobalRate').value = DEFAULT_SETTINGS.globalHourlyRate;
+          document.getElementById('setHourlyRate').value = DEFAULT_SETTINGS.hourlyRate;
+          document.getElementById('setHourlyBonus').value = DEFAULT_SETTINGS.hourlyBonusHours;
+          document.getElementById('setTravelAmount').value = DEFAULT_SETTINGS.travelAmount;
+          document.getElementById('resetDefaultsConfirm').style.display = 'none';
+          updateSettingsPreview();
+          showToast('הערכים הוחזרו לברירת מחדל. לחץ "שמור הגדרות" לאישור.', 'info');
+        });
+
+        // Backup export
+        document.getElementById('exportBackupBtn').addEventListener('click', () => {
+          const payload = { version: 1, exportedAt: new Date().toISOString(), settings, entries };
+          const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `salary-backup-${todayKey}.json`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          showToast('קובץ הגיבוי הורד בהצלחה!', 'success');
+        });
+
+        // Backup import
+        document.getElementById('importBackupBtn').addEventListener('click', () => {
+          document.getElementById('importFileInput').click();
+        });
+        document.getElementById('importFileInput').addEventListener('change', e => {
+          const file = e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const parsed = JSON.parse(String(reader.result));
+              if (!parsed || typeof parsed !== 'object' || typeof parsed.entries !== 'object') {
+                throw new Error('Invalid format');
+              }
+              pendingImportData = parsed;
+              document.getElementById('importConfirmText').textContent =
+                `נמצאו ${Object.keys(parsed.entries).length} ימים בגיבוי. לשחזר ולדרוס את הנתונים הקיימים?`;
+              document.getElementById('importConfirm').style.display = 'flex';
+            } catch (err) {
+              showToast('קובץ הגיבוי אינו תקין.', 'error');
+            }
+          };
+          reader.readAsText(file);
+          e.target.value = '';
+        });
+        document.getElementById('cancelImportBtn').addEventListener('click', () => {
+          pendingImportData = null;
+          document.getElementById('importConfirm').style.display = 'none';
+        });
+        document.getElementById('confirmImportBtn').addEventListener('click', async () => {
+          if (!pendingImportData) return;
+          entries = pendingImportData.entries || {};
+          if (pendingImportData.settings) {
+            settings = { ...DEFAULT_SETTINGS, ...pendingImportData.settings };
+          }
+          await saveDual(STORAGE_KEYS.entries, entries);
+          await saveDual(STORAGE_KEYS.settings, settings);
+          pendingImportData = null;
+          document.getElementById('importConfirm').style.display = 'none';
+          closeSettings();
+          loadEditorForDate(selectedDateKey);
+          renderAll();
+          showToast('הנתונים שוחזרו בהצלחה!', 'success');
+        });
+
+        // Wipe all
+        document.getElementById('wipeAllBtn').addEventListener('click', () => {
+          document.getElementById('wipeConfirm').style.display = 'flex';
+        });
+        document.getElementById('cancelWipeBtn').addEventListener('click', () => {
+          document.getElementById('wipeConfirm').style.display = 'none';
+        });
+        document.getElementById('confirmWipeBtn').addEventListener('click', async () => {
+          entries = {};
+          await saveDual(STORAGE_KEYS.entries, entries);
+          document.getElementById('wipeConfirm').style.display = 'none';
+          closeSettings();
+          loadEditorForDate(selectedDateKey);
+          renderAll();
+          showToast('כל ימי העבודה נמחקו.', 'success');
+        });
+      }
+
+      /* =========================
+         14. Bootstrap
+         ========================= */
+      async function boot() {
+        setupIOSIconAndManifest();
+        initThemeFast();
+        initInstallBanner();
+        initEvents();
+        await initStorageAndLoad();
+        loadEditorForDate(todayKey);
+        renderAll();
+      }
+
+      boot();
+    })();
+  </script>
+</body>
+</html>
