@@ -33,19 +33,26 @@
       --text-secondary: #475569;
       --text-muted: #64748b;
 
-      /* Global Day (Teal) */
+      /* Global Day - Ilan (Teal) */
       --global: #0d9488;
       --global-strong: #0f766e;
       --global-soft: #ccfbf1;
       --global-bg: rgba(13, 148, 136, 0.09);
       --global-border: rgba(13, 148, 136, 0.35);
 
-      /* Hourly Day (Indigo) */
+      /* Hourly Day - Ilan (Indigo) */
       --hourly: #4f46e5;
       --hourly-strong: #4338ca;
       --hourly-soft: #e0e7ff;
       --hourly-bg: rgba(79, 70, 229, 0.09);
       --hourly-border: rgba(79, 70, 229, 0.35);
+
+      /* Regular / Casual Job (Orange) */
+      --regular: #ea580c;
+      --regular-strong: #c2410c;
+      --regular-soft: #ffedd5;
+      --regular-bg: rgba(234, 88, 12, 0.09);
+      --regular-border: rgba(234, 88, 12, 0.35);
 
       /* Primary & Status */
       --primary: #0f172a;
@@ -94,6 +101,12 @@
       --hourly-bg: rgba(129, 140, 248, 0.13);
       --hourly-border: rgba(129, 140, 248, 0.44);
 
+      --regular: #fb923c;
+      --regular-strong: #f97316;
+      --regular-soft: rgba(251, 146, 60, 0.18);
+      --regular-bg: rgba(251, 146, 60, 0.13);
+      --regular-border: rgba(251, 146, 60, 0.44);
+
       --primary: #f1f5f9;
       --primary-text: #0f172a;
       --danger: #f87171;
@@ -133,7 +146,7 @@
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.5;
-      padding-bottom: calc(48px + var(--sab));
+      padding-bottom: calc(56px + var(--sab));
       padding-left: var(--sal);
       padding-right: var(--sar);
       transition: background-color var(--transition), color var(--transition);
@@ -144,22 +157,15 @@
       color: inherit;
     }
 
-    .tabular {
-      font-variant-numeric: tabular-nums;
-    }
-
-    .ltr {
-      direction: ltr;
-      unicode-bidi: isolate;
-      display: inline-block;
-    }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
 
     /* =========================
        Layout Container
        ========================= */
     .container {
       width: 100%;
-      max-width: 1200px;
+      max-width: 1220px;
       margin: 0 auto;
       padding: 0 14px;
     }
@@ -246,27 +252,13 @@
       transition: background-color var(--transition), border-color var(--transition), transform 100ms ease;
     }
 
-    .icon-btn:hover {
-      background: var(--bg-subtle);
-      border-color: var(--border-strong);
-    }
-
-    .icon-btn:active {
-      transform: scale(0.96);
-    }
-
-    .icon-btn .btn-label {
-      display: none;
-    }
-
-    @media (min-width: 520px) {
-      .icon-btn .btn-label {
-        display: inline;
-      }
-    }
+    .icon-btn:hover { background: var(--bg-subtle); border-color: var(--border-strong); }
+    .icon-btn:active { transform: scale(0.96); }
+    .icon-btn .btn-label { display: none; }
+    @media (min-width: 520px) { .icon-btn .btn-label { display: inline; } }
 
     /* =========================
-       iOS Install Banner
+       Banners
        ========================= */
     .install-banner {
       display: none;
@@ -281,73 +273,36 @@
       justify-content: space-between;
       gap: 10px;
     }
-
-    .install-banner.visible {
-      display: flex;
-    }
-
-    .install-banner-content {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      line-height: 1.45;
-    }
-
+    .install-banner.visible { display: flex; }
+    .install-banner-content { display: flex; align-items: flex-start; gap: 10px; line-height: 1.45; }
     .install-banner-icon {
-      width: 32px;
-      height: 32px;
-      border-radius: 9px;
-      background: var(--hourly);
-      color: #ffffff;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      margin-top: 2px;
+      width: 32px; height: 32px; border-radius: 9px;
+      background: var(--hourly); color: #ffffff;
+      display: grid; place-items: center; flex-shrink: 0; margin-top: 2px;
     }
-
-    .install-banner-close {
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-      border: 0;
-      background: transparent;
-      color: var(--text-muted);
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      flex-shrink: 0;
+    .banner-close-btn {
+      width: 34px; height: 34px; border-radius: 8px;
+      border: 0; background: transparent; color: var(--text-muted);
+      display: grid; place-items: center; cursor: pointer; flex-shrink: 0;
     }
+    .banner-close-btn:hover { background: var(--bg-hover); color: var(--text); }
 
-    .install-banner-close:hover {
-      background: var(--bg-hover);
-      color: var(--text);
-    }
-
-    /* =========================
-       Storage Warning Banner
-       ========================= */
     .storage-banner {
       display: none;
       margin-top: 12px;
-      padding: 12px 14px;
+      padding: 10px 14px;
       border-radius: var(--radius-md);
-      background: var(--danger-soft);
-      border: 1px solid var(--danger-border);
-      color: var(--danger);
-      font-size: 0.88rem;
+      background: var(--warning-soft);
+      border: 1px solid var(--warning-border);
+      color: var(--warning);
+      font-size: 0.85rem;
       font-weight: 600;
       gap: 10px;
-      align-items: flex-start;
+      align-items: center;
+      justify-content: space-between;
     }
-
-    .storage-banner.visible {
-      display: flex;
-    }
-
-    .storage-banner svg {
-      flex-shrink: 0;
-      margin-top: 2px;
-    }
+    .storage-banner.visible { display: flex; }
+    .storage-banner-left { display: flex; align-items: center; gap: 8px; }
 
     /* =========================
        Card Surface
@@ -369,49 +324,227 @@
       gap: 10px;
       margin-top: 14px;
     }
-
     @media (min-width: 900px) {
-      .kpi-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 14px;
-        margin-top: 18px;
-      }
+      .kpi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
     }
-
-    .kpi-card {
-      padding: 14px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
+    .kpi-card { padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; }
     .kpi-card.kpi-total {
       background: linear-gradient(135deg, var(--global-bg), var(--hourly-bg));
       border-color: var(--hourly-border);
     }
+    .kpi-label { font-size: 0.8rem; font-weight: 600; color: var(--text-muted); display: flex; align-items: center; gap: 6px; }
+    .kpi-value { font-size: 1.4rem; font-weight: 800; color: var(--text); line-height: 1.2; }
+    @media (min-width: 640px) { .kpi-value { font-size: 1.65rem; } }
+    .kpi-sub { font-size: 0.77rem; color: var(--text-secondary); font-weight: 500; min-height: 1.15em; }
 
-    .kpi-label {
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--text-muted);
+    /* =========================
+       Jobs Summary & Filter Section
+       ========================= */
+    .jobs-section {
+      margin-top: 14px;
+      padding: 14px 16px;
     }
-
-    .kpi-value {
-      font-size: 1.4rem;
-      font-weight: 800;
-      color: var(--text);
-      line-height: 1.2;
-    }
-
     @media (min-width: 640px) {
-      .kpi-value { font-size: 1.65rem; }
+      .jobs-section { margin-top: 16px; padding: 16px 18px; }
     }
 
-    .kpi-sub {
-      font-size: 0.77rem;
+    .jobs-section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .jobs-section-title {
+      font-size: 1rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-pill-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .filter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 36px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-subtle);
       color: var(--text-secondary);
-      font-weight: 500;
-      min-height: 1.15em;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .filter-pill:hover { border-color: var(--border-strong); color: var(--text); }
+    .filter-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-text);
+    }
+    .filter-pill.active-ilan {
+      background: var(--hourly);
+      border-color: var(--hourly);
+      color: #ffffff;
+    }
+    .filter-pill.active-regular {
+      background: var(--regular);
+      border-color: var(--regular);
+      color: #ffffff;
+    }
+
+    .jobs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 10px;
+    }
+
+    .job-summary-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      background: var(--bg-subtle);
+      cursor: pointer;
+      transition: border-color var(--transition), background-color var(--transition), transform 100ms ease, box-shadow var(--transition);
+    }
+    .job-summary-card:hover { border-color: var(--border-strong); background: var(--bg-elevated); }
+    .job-summary-card.is-ilan {
+      background: linear-gradient(135deg, var(--global-bg), var(--hourly-bg));
+      border-color: var(--hourly-border);
+    }
+    .job-summary-card.is-regular {
+      background: var(--regular-bg);
+      border-color: var(--regular-border);
+    }
+    .job-summary-card.is-active {
+      box-shadow: 0 0 0 2px var(--primary);
+      border-color: var(--primary);
+    }
+    .job-summary-card.is-ilan.is-active {
+      box-shadow: 0 0 0 2px var(--hourly);
+      border-color: var(--hourly);
+    }
+    .job-summary-card.is-regular.is-active {
+      box-shadow: 0 0 0 2px var(--regular);
+      border-color: var(--regular);
+    }
+
+    .job-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .job-card-name-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .job-card-name {
+      font-size: 0.96rem;
+      font-weight: 800;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .job-rename-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .job-rename-btn:hover { background: var(--bg-elevated); color: var(--text); border-color: var(--border); }
+
+    .job-card-amount {
+      font-size: 1.25rem;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .job-card-meta {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .job-progress-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.25);
+      overflow: hidden;
+      margin-top: 2px;
+    }
+    .job-progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 260ms ease;
+    }
+    .job-progress-fill.ilan {
+      background: linear-gradient(90deg, var(--global), var(--hourly));
+    }
+    .job-progress-fill.regular {
+      background: var(--regular);
+    }
+
+    .inline-rename-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      width: 100%;
+    }
+    .inline-rename-input {
+      flex: 1;
+      min-width: 0;
+      min-height: 36px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      border: 1.5px solid var(--regular);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 700;
+      outline: none;
+    }
+
+    .filter-active-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(14, 165, 233, 0.14);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 700;
     }
 
     /* =========================
@@ -423,10 +556,9 @@
       gap: 16px;
       margin-top: 16px;
     }
-
     @media (min-width: 900px) {
       .workspace {
-        grid-template-columns: 1.12fr 0.88fr;
+        grid-template-columns: 1.08fr 0.92fr;
         align-items: start;
         gap: 20px;
         margin-top: 20px;
@@ -436,13 +568,8 @@
     /* =========================
        Calendar Panel
        ========================= */
-    .calendar-card {
-      padding: 14px;
-    }
-
-    @media (min-width: 640px) {
-      .calendar-card { padding: 18px; }
-    }
+    .calendar-card { padding: 14px; }
+    @media (min-width: 640px) { .calendar-card { padding: 18px; } }
 
     .calendar-header {
       display: flex;
@@ -451,60 +578,34 @@
       gap: 8px;
       margin-bottom: 14px;
     }
-
-    .month-nav {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .month-title {
-      font-size: 1.1rem;
-      font-weight: 800;
-      min-width: 120px;
-      text-align: center;
-    }
-
-    @media (min-width: 640px) {
-      .month-title {
-        font-size: 1.2rem;
-        min-width: 140px;
-      }
-    }
+    .month-nav { display: flex; align-items: center; gap: 6px; }
+    .month-title { font-size: 1.1rem; font-weight: 800; min-width: 120px; text-align: center; }
+    @media (min-width: 640px) { .month-title { font-size: 1.2rem; min-width: 140px; } }
 
     .nav-arrow-btn {
-      width: 40px;
-      height: 40px;
+      width: 40px; height: 40px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border);
       background: var(--bg-subtle);
       color: var(--text);
-      display: grid;
-      place-items: center;
+      display: grid; place-items: center;
       cursor: pointer;
       transition: background-color var(--transition), transform 100ms ease;
     }
-
     .nav-arrow-btn:hover { background: var(--bg-hover); }
     .nav-arrow-btn:active { transform: scale(0.95); }
 
     .today-btn {
-      min-height: 40px;
-      padding: 0 12px;
+      min-height: 40px; padding: 0 12px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border);
       background: var(--bg-elevated);
-      font-size: 0.85rem;
-      font-weight: 700;
+      font-size: 0.85rem; font-weight: 700;
       color: var(--text-secondary);
       cursor: pointer;
       transition: background-color var(--transition), color var(--transition);
     }
-
-    .today-btn:hover {
-      background: var(--bg-subtle);
-      color: var(--text);
-    }
+    .today-btn:hover { background: var(--bg-subtle); color: var(--text); }
 
     .weekdays-row {
       display: grid;
@@ -513,29 +614,19 @@
       margin-bottom: 6px;
       text-align: center;
     }
-
     .weekday-label {
-      font-size: 0.8rem;
-      font-weight: 700;
+      font-size: 0.8rem; font-weight: 700;
       color: var(--text-muted);
-      padding: 6px 0;
-      border-radius: 8px;
+      padding: 6px 0; border-radius: 8px;
     }
-
-    .weekday-label.is-thursday {
-      color: var(--hourly);
-      background: var(--hourly-bg);
-    }
+    .weekday-label.is-thursday { color: var(--hourly); background: var(--hourly-bg); }
 
     .calendar-grid {
       display: grid;
       grid-template-columns: repeat(7, minmax(0, 1fr));
       gap: 5px;
     }
-
-    @media (min-width: 640px) {
-      .calendar-grid { gap: 7px; }
-    }
+    @media (min-width: 640px) { .calendar-grid { gap: 7px; } }
 
     .day-cell {
       position: relative;
@@ -543,256 +634,169 @@
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      min-height: 58px;
-      padding: 6px 2px 5px;
+      min-height: 60px;
+      padding: 6px 2px 6px;
       border-radius: 12px;
       border: 1.5px solid var(--border);
       background: var(--bg-elevated);
       color: var(--text);
       cursor: pointer;
       text-align: center;
-      transition: border-color var(--transition), background-color var(--transition), transform 100ms ease, box-shadow var(--transition);
+      overflow: hidden;
+      transition: border-color var(--transition), background-color var(--transition), transform 100ms ease, box-shadow var(--transition), opacity var(--transition);
     }
+    @media (min-width: 640px) { .day-cell { min-height: 70px; padding: 7px 4px 7px; } }
+    .day-cell:hover { background: var(--bg-subtle); border-color: var(--border-strong); }
+    .day-cell:active { transform: scale(0.96); }
+    .day-cell.empty { border-color: transparent; background: transparent; cursor: default; pointer-events: none; }
+    .day-cell.is-dimmed { opacity: 0.35; }
 
-    @media (min-width: 640px) {
-      .day-cell {
-        min-height: 68px;
-        padding: 7px 4px 6px;
-      }
-    }
+    .day-cell.type-global { background: var(--global-bg); border-color: var(--global-border); }
+    .day-cell.type-hourly { background: var(--hourly-bg); border-color: var(--hourly-border); }
+    .day-cell.type-regular { background: var(--regular-bg); border-color: var(--regular-border); }
+    .day-cell.type-multi { background: var(--bg-subtle); border-color: var(--border-strong); }
 
-    .day-cell:hover {
-      background: var(--bg-subtle);
-      border-color: var(--border-strong);
-    }
-
-    .day-cell:active {
-      transform: scale(0.96);
-    }
-
-    .day-cell.empty {
-      border-color: transparent;
-      background: transparent;
-      cursor: default;
-      pointer-events: none;
-    }
-
-    .day-cell.type-global {
-      background: var(--global-bg);
-      border-color: var(--global-border);
-      box-shadow: inset 0 -3px 0 var(--global);
-    }
-
-    .day-cell.type-hourly {
-      background: var(--hourly-bg);
-      border-color: var(--hourly-border);
-      box-shadow: inset 0 -3px 0 var(--hourly);
+    .day-bar {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 3.5px;
     }
 
     .day-cell.is-today:not(.is-selected) {
       border-color: var(--accent);
       box-shadow: 0 0 0 1px var(--accent);
     }
-
-    .day-cell.is-today.type-global:not(.is-selected) {
-      box-shadow: 0 0 0 1px var(--accent), inset 0 -3px 0 var(--global);
-    }
-
-    .day-cell.is-today.type-hourly:not(.is-selected) {
-      box-shadow: 0 0 0 1px var(--accent), inset 0 -3px 0 var(--hourly);
-    }
-
     .day-cell.is-selected {
       border-color: var(--primary);
       box-shadow: 0 0 0 2px var(--primary);
       z-index: 2;
     }
+    .day-cell.is-selected.type-global { box-shadow: 0 0 0 2px var(--global); }
+    .day-cell.is-selected.type-hourly { box-shadow: 0 0 0 2px var(--hourly); }
+    .day-cell.is-selected.type-regular { box-shadow: 0 0 0 2px var(--regular); }
 
-    .day-cell.is-selected.type-global {
-      box-shadow: 0 0 0 2px var(--global), inset 0 -3px 0 var(--global);
-    }
+    .day-num-wrap { display: flex; align-items: center; justify-content: center; width: 100%; }
+    .day-num { font-size: 0.85rem; font-weight: 700; line-height: 1; }
+    .day-cell.is-today .day-num { color: var(--accent); font-weight: 800; }
 
-    .day-cell.is-selected.type-hourly {
-      box-shadow: 0 0 0 2px var(--hourly), inset 0 -3px 0 var(--hourly);
-    }
-
-    .day-num-wrap {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-    }
-
-    .day-num {
-      font-size: 0.85rem;
-      font-weight: 700;
+    .shift-count-badge {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: var(--primary-text);
+      font-size: 0.62rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
       line-height: 1;
     }
 
-    .day-cell.is-today .day-num {
-      color: var(--accent);
-      font-weight: 800;
-    }
-
     .thu-dot {
-      width: 5px;
-      height: 5px;
-      border-radius: 999px;
-      background: var(--text-muted);
-      opacity: 0.55;
-      margin-top: 4px;
+      width: 5px; height: 5px; border-radius: 999px;
+      background: var(--text-muted); opacity: 0.55; margin-top: 4px;
     }
 
     .day-amount {
-      font-size: 0.66rem;
+      font-size: 0.65rem;
       font-weight: 800;
       line-height: 1.1;
       letter-spacing: -0.02em;
       white-space: nowrap;
-      padding: 2px 3px;
-      border-radius: 6px;
+      padding: 2px 2px;
       max-width: 100%;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-
-    @media (min-width: 420px) {
-      .day-amount { font-size: 0.72rem; }
-    }
-
+    @media (min-width: 420px) { .day-amount { font-size: 0.72rem; } }
     .day-cell.type-global .day-amount { color: var(--global-strong); }
     [data-theme="dark"] .day-cell.type-global .day-amount { color: var(--global); }
     .day-cell.type-hourly .day-amount { color: var(--hourly-strong); }
     [data-theme="dark"] .day-cell.type-hourly .day-amount { color: var(--hourly); }
+    .day-cell.type-regular .day-amount { color: var(--regular-strong); }
+    [data-theme="dark"] .day-cell.type-regular .day-amount { color: var(--regular); }
 
     .travel-dot {
       position: absolute;
-      top: 5px;
-      left: 5px;
-      width: 6px;
-      height: 6px;
+      top: 5px; left: 5px;
+      width: 6px; height: 6px;
       border-radius: 999px;
       background: var(--accent);
       box-shadow: 0 0 0 1.5px var(--bg-elevated);
     }
 
     .calendar-legend {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 12px 16px;
-      margin-top: 14px;
-      padding-top: 12px;
+      display: flex; flex-wrap: wrap; align-items: center;
+      gap: 10px 14px;
+      margin-top: 14px; padding-top: 12px;
       border-top: 1px solid var(--border);
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--text-secondary);
+      font-size: 0.78rem; font-weight: 600; color: var(--text-secondary);
     }
-
-    .legend-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .legend-swatch {
-      width: 11px;
-      height: 11px;
-      border-radius: 4px;
-    }
-
+    .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+    .legend-swatch { width: 11px; height: 11px; border-radius: 4px; }
     .legend-swatch.global { background: var(--global); }
     .legend-swatch.hourly { background: var(--hourly); }
-    .legend-swatch.thu {
-      width: 7px;
-      height: 7px;
-      border-radius: 999px;
-      background: var(--text-muted);
-      opacity: 0.65;
-    }
-    .legend-swatch.travel {
-      width: 7px;
-      height: 7px;
-      border-radius: 999px;
-      background: var(--accent);
-    }
+    .legend-swatch.regular { background: var(--regular); }
+    .legend-swatch.thu { width: 7px; height: 7px; border-radius: 999px; background: var(--text-muted); opacity: 0.65; }
+    .legend-swatch.travel { width: 7px; height: 7px; border-radius: 999px; background: var(--accent); }
 
     /* =========================
        Day Editor Panel
        ========================= */
-    .editor-card {
-      padding: 16px;
-    }
-
-    @media (min-width: 640px) {
-      .editor-card { padding: 20px; }
-    }
+    .editor-card { padding: 16px; }
+    @media (min-width: 640px) { .editor-card { padding: 20px; } }
 
     .editor-date-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding-bottom: 12px;
-      margin-bottom: 14px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; padding-bottom: 12px; margin-bottom: 14px;
       border-bottom: 1px solid var(--border);
     }
-
-    .editor-date-title {
-      font-size: 1.05rem;
-      font-weight: 800;
-      line-height: 1.25;
-    }
+    .editor-date-title { font-size: 1.05rem; font-weight: 800; line-height: 1.25; }
 
     .chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 3px 9px; border-radius: 999px;
+      font-size: 0.74rem; font-weight: 700; white-space: nowrap;
     }
-
-    .chip-today {
-      background: rgba(14, 165, 233, 0.16);
-      color: var(--accent);
-    }
-
-    .chip-global {
-      background: var(--global-soft);
-      color: var(--global-strong);
-    }
-
+    .chip-today { background: rgba(14, 165, 233, 0.16); color: var(--accent); }
+    .chip-global { background: var(--global-soft); color: var(--global-strong); }
     [data-theme="dark"] .chip-global { color: var(--global); }
-
-    .chip-hourly {
-      background: var(--hourly-soft);
-      color: var(--hourly-strong);
-    }
-
+    .chip-hourly { background: var(--hourly-soft); color: var(--hourly-strong); }
     [data-theme="dark"] .chip-hourly { color: var(--hourly); }
-
-    .question-heading {
-      font-size: 1rem;
-      font-weight: 800;
-      margin-bottom: 10px;
+    .chip-regular { background: var(--regular-soft); color: var(--regular-strong); }
+    [data-theme="dark"] .chip-regular { color: var(--regular); }
+    .chip-job {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
     }
+
+    .question-heading { font-size: 0.98rem; font-weight: 800; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 
     .type-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      gap: 8px;
       margin-bottom: 14px;
+    }
+    .type-card.span-2 {
+      grid-column: 1 / -1;
+      min-height: 70px;
+    }
+    @media (min-width: 1100px) {
+      .type-grid { grid-template-columns: repeat(3, 1fr); }
+      .type-card.span-2 { grid-column: auto; min-height: 92px; }
     }
 
     .type-card {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 4px;
-      padding: 12px;
+      display: flex; flex-direction: column; align-items: flex-start; gap: 3px;
+      padding: 11px 12px;
       border-radius: var(--radius-md);
       border: 2px solid var(--border);
       background: var(--bg-subtle);
@@ -801,730 +805,346 @@
       min-height: 88px;
       transition: border-color var(--transition), background-color var(--transition), transform 100ms ease;
     }
-
     .type-card:hover { border-color: var(--border-strong); }
     .type-card:active { transform: scale(0.98); }
+    .type-card.selected-global { border-color: var(--global); background: var(--global-bg); }
+    .type-card.selected-hourly { border-color: var(--hourly); background: var(--hourly-bg); }
+    .type-card.selected-regular { border-color: var(--regular); background: var(--regular-bg); }
 
-    .type-card.selected-global {
-      border-color: var(--global);
-      background: var(--global-bg);
-    }
-
-    .type-card.selected-hourly {
-      border-color: var(--hourly);
-      background: var(--hourly-bg);
-    }
-
-    .type-card-title {
-      font-size: 0.98rem;
-      font-weight: 800;
-    }
-
+    .type-card-title { font-size: 0.96rem; font-weight: 800; }
     .type-card.selected-global .type-card-title { color: var(--global-strong); }
     [data-theme="dark"] .type-card.selected-global .type-card-title { color: var(--global); }
     .type-card.selected-hourly .type-card-title { color: var(--hourly-strong); }
     [data-theme="dark"] .type-card.selected-hourly .type-card-title { color: var(--hourly); }
+    .type-card.selected-regular .type-card-title { color: var(--regular-strong); }
+    [data-theme="dark"] .type-card.selected-regular .type-card-title { color: var(--regular); }
 
-    .type-card-sub {
-      font-size: 0.78rem;
-      color: var(--text-secondary);
-      font-weight: 500;
-      line-height: 1.3;
-    }
+    .type-card-sub { font-size: 0.76rem; color: var(--text-secondary); font-weight: 500; line-height: 1.3; }
+    .type-card-rate { margin-top: auto; font-size: 0.71rem; font-weight: 700; color: var(--text-muted); }
 
-    .type-card-rate {
-      margin-top: auto;
-      font-size: 0.74rem;
+    .auto-ilan-banner {
+      display: flex; align-items: center; gap: 6px;
+      padding: 8px 11px;
+      border-radius: var(--radius-sm);
+      background: var(--hourly-bg);
+      border: 1px solid var(--hourly-border);
+      color: var(--hourly-strong);
+      font-size: 0.8rem;
       font-weight: 700;
-      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+    [data-theme="dark"] .auto-ilan-banner { color: var(--hourly); }
+
+    .job-picker-box {
+      padding: 11px 12px;
+      border-radius: var(--radius-md);
+      background: var(--regular-bg);
+      border: 1px solid var(--regular-border);
+      margin-bottom: 12px;
+    }
+    .job-picker-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      margin-top: 6px;
     }
 
     .segmented {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4px;
-      padding: 4px;
-      border-radius: var(--radius-sm);
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
+      padding: 4px; border-radius: var(--radius-sm);
+      background: var(--bg-subtle); border: 1px solid var(--border);
       margin-bottom: 12px;
     }
-
     .seg-btn {
-      min-height: 40px;
-      border: 0;
-      border-radius: 8px;
-      background: transparent;
-      color: var(--text-secondary);
-      font-size: 0.85rem;
-      font-weight: 700;
-      cursor: pointer;
+      min-height: 40px; border: 0; border-radius: 8px;
+      background: transparent; color: var(--text-secondary);
+      font-size: 0.85rem; font-weight: 700; cursor: pointer;
       transition: background-color var(--transition), color var(--transition), box-shadow var(--transition);
     }
+    .seg-btn.active { background: var(--bg-elevated); color: var(--text); box-shadow: var(--shadow-sm); }
 
-    .seg-btn.active {
-      background: var(--bg-elevated);
-      color: var(--text);
-      box-shadow: var(--shadow-sm);
-    }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+    .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px; }
+    .field label { font-size: 0.82rem; font-weight: 700; color: var(--text-secondary); }
 
-    .field-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      margin-bottom: 10px;
-    }
-
-    .field label {
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--text-secondary);
-    }
-
-    .input {
-      width: 100%;
-      min-height: 44px;
-      padding: 8px 12px;
+    .input, .select {
+      width: 100%; min-height: 44px; padding: 8px 12px;
       border-radius: var(--radius-sm);
       border: 1.5px solid var(--border);
-      background: var(--bg-elevated);
-      color: var(--text);
-      font-size: 16px; /* Prevents iOS Safari zoom on focus */
-      font-weight: 600;
-      outline: none;
+      background: var(--bg-elevated); color: var(--text);
+      font-size: 16px; font-weight: 600; outline: none;
       transition: border-color var(--transition), box-shadow var(--transition);
     }
+    .input:focus, .select:focus { border-color: var(--hourly); box-shadow: 0 0 0 3px var(--hourly-soft); }
 
-    .input:focus {
-      border-color: var(--hourly);
-      box-shadow: 0 0 0 3px var(--hourly-soft);
+    .overnight-row {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 0.82rem; font-weight: 600; color: var(--text-secondary);
+      margin: 4px 0 8px; cursor: pointer;
     }
+    .overnight-row input { width: 18px; height: 18px; accent-color: var(--regular); cursor: pointer; }
 
-    .preset-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 4px;
-    }
-
+    .preset-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
     .preset-pill {
-      min-width: 44px;
-      min-height: 36px;
-      padding: 0 10px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--bg-subtle);
-      color: var(--text-secondary);
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
+      min-width: 44px; min-height: 36px; padding: 0 10px;
+      border-radius: 999px; border: 1px solid var(--border);
+      background: var(--bg-subtle); color: var(--text-secondary);
+      font-size: 0.82rem; font-weight: 700; cursor: pointer;
       transition: all var(--transition);
     }
-
     .preset-pill:hover, .preset-pill.active {
-      border-color: var(--hourly);
-      background: var(--hourly-soft);
-      color: var(--hourly-strong);
+      border-color: var(--hourly); background: var(--hourly-soft); color: var(--hourly-strong);
     }
-
     [data-theme="dark"] .preset-pill.active { color: var(--hourly); }
-
-    .live-readout {
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--hourly-strong);
-      margin-bottom: 10px;
+    .preset-pill.travel-pill:hover, .preset-pill.travel-pill.active {
+      border-color: var(--accent); background: rgba(14, 165, 233, 0.16); color: var(--accent);
     }
 
+    .live-readout { font-size: 0.84rem; font-weight: 700; color: var(--hourly-strong); margin-bottom: 10px; }
     [data-theme="dark"] .live-readout { color: var(--hourly); }
+    .live-readout.is-regular { color: var(--regular-strong); }
+    [data-theme="dark"] .live-readout.is-regular { color: var(--regular); }
 
     .inline-error {
-      padding: 8px 12px;
-      border-radius: var(--radius-sm);
-      background: var(--danger-soft);
-      border: 1px solid var(--danger-border);
-      color: var(--danger);
-      font-size: 0.82rem;
-      font-weight: 600;
-      margin-bottom: 10px;
+      padding: 8px 12px; border-radius: var(--radius-sm);
+      background: var(--danger-soft); border: 1px solid var(--danger-border);
+      color: var(--danger); font-size: 0.82rem; font-weight: 600; margin-bottom: 10px;
     }
 
-    .toggle-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 12px;
+    .travel-box {
       border-radius: var(--radius-md);
       border: 1px solid var(--border);
       background: var(--bg-subtle);
       margin-bottom: 14px;
-      cursor: pointer;
+      overflow: hidden;
+    }
+    .toggle-row {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 12px; cursor: pointer;
+    }
+    .toggle-info { display: flex; flex-direction: column; gap: 2px; }
+    .toggle-title { font-size: 0.92rem; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+    .toggle-sub { font-size: 0.76rem; color: var(--text-muted); font-weight: 500; }
+
+    .travel-dynamic-body {
+      padding: 0 12px 12px;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
     }
 
-    .toggle-info {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .toggle-title {
-      font-size: 0.92rem;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .toggle-sub {
-      font-size: 0.76rem;
-      color: var(--text-muted);
-      font-weight: 500;
-    }
-
-    .switch {
-      position: relative;
-      width: 48px;
-      height: 28px;
-      flex-shrink: 0;
-    }
-
-    .switch input {
-      opacity: 0;
-      width: 0;
-      height: 0;
-    }
-
+    .switch { position: relative; width: 48px; height: 28px; flex-shrink: 0; }
+    .switch input { opacity: 0; width: 0; height: 0; }
     .switch-slider {
-      position: absolute;
-      inset: 0;
-      border-radius: 999px;
-      background: var(--border-strong);
-      transition: background-color var(--transition);
+      position: absolute; inset: 0; border-radius: 999px;
+      background: var(--border-strong); transition: background-color var(--transition);
     }
-
     .switch-slider::before {
-      content: "";
-      position: absolute;
-      height: 22px;
-      width: 22px;
-      right: 3px;
-      top: 3px;
-      border-radius: 999px;
-      background: #ffffff;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.25);
-      transition: transform var(--transition);
+      content: ""; position: absolute; height: 22px; width: 22px;
+      right: 3px; top: 3px; border-radius: 999px; background: #ffffff;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.25); transition: transform var(--transition);
     }
-
-    .switch input:checked + .switch-slider {
-      background: var(--accent);
-    }
-
-    .switch input:checked + .switch-slider::before {
-      transform: translateX(-20px);
-    }
+    .switch input:checked + .switch-slider { background: var(--accent); }
+    .switch input:checked + .switch-slider::before { transform: translateX(-20px); }
 
     .breakdown-box {
-      padding: 12px 14px;
-      border-radius: var(--radius-md);
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
+      padding: 12px 14px; border-radius: var(--radius-md);
+      background: var(--bg-subtle); border: 1px solid var(--border);
       margin-bottom: 14px;
     }
-
-    .breakdown-title {
-      font-size: 0.8rem;
-      font-weight: 800;
-      color: var(--text-muted);
-      margin-bottom: 8px;
-    }
-
-    .breakdown-line {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 0.88rem;
-      color: var(--text-secondary);
-      padding: 3px 0;
-    }
-
-    .breakdown-line strong {
-      color: var(--text);
-      font-weight: 700;
-    }
-
-    .breakdown-divider {
-      height: 1px;
-      background: var(--border);
-      margin: 8px 0;
-    }
-
-    .breakdown-total {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 1.08rem;
-      font-weight: 800;
-      color: var(--text);
-    }
+    .breakdown-title { font-size: 0.8rem; font-weight: 800; color: var(--text-muted); margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+    .breakdown-line { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 0.88rem; color: var(--text-secondary); padding: 3px 0; }
+    .breakdown-line strong { color: var(--text); font-weight: 700; }
+    .breakdown-divider { height: 1px; background: var(--border); margin: 8px 0; }
+    .breakdown-total { display: flex; align-items: center; justify-content: space-between; font-size: 1.08rem; font-weight: 800; color: var(--text); }
 
     .rate-notice {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-      padding: 8px 10px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; flex-wrap: wrap; padding: 8px 10px;
       border-radius: var(--radius-sm);
-      background: var(--warning-soft);
-      border: 1px solid var(--warning-border);
-      color: var(--warning);
-      font-size: 0.78rem;
-      font-weight: 600;
-      margin-bottom: 12px;
+      background: var(--warning-soft); border: 1px solid var(--warning-border);
+      color: var(--warning); font-size: 0.78rem; font-weight: 600; margin-bottom: 12px;
     }
 
-    .btn-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      min-height: 44px;
-      padding: 0 16px;
-      border-radius: var(--radius-sm);
-      border: 1px solid transparent;
-      font-size: 0.92rem;
-      font-weight: 700;
-      cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      min-height: 44px; padding: 0 15px; border-radius: var(--radius-sm);
+      border: 1px solid transparent; font-size: 0.9rem; font-weight: 700; cursor: pointer;
       transition: background-color var(--transition), border-color var(--transition), opacity var(--transition), transform 100ms ease;
     }
-
     .btn:active:not(:disabled) { transform: scale(0.98); }
     .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-
-    .btn-primary {
-      background: var(--primary);
-      color: var(--primary-text);
-      flex: 1;
-    }
-
+    .btn-primary { background: var(--primary); color: var(--primary-text); flex: 1; }
     .btn-primary:hover:not(:disabled) { opacity: 0.92; }
-
-    .btn-secondary {
-      background: var(--bg-subtle);
-      border-color: var(--border);
-      color: var(--text);
-    }
-
+    .btn-secondary { background: var(--bg-subtle); border-color: var(--border); color: var(--text); }
     .btn-secondary:hover:not(:disabled) { background: var(--bg-hover); }
-
-    .btn-danger {
-      background: var(--danger-soft);
-      border-color: var(--danger-border);
-      color: var(--danger);
-    }
-
-    .btn-danger-solid {
-      background: var(--danger);
-      color: #ffffff;
-    }
-
-    .btn-sm {
-      min-height: 36px;
-      padding: 0 10px;
-      font-size: 0.8rem;
-    }
+    .btn-danger { background: var(--danger-soft); border-color: var(--danger-border); color: var(--danger); }
+    .btn-danger-solid { background: var(--danger); color: #ffffff; }
+    .btn-sm { min-height: 36px; padding: 0 10px; font-size: 0.8rem; }
+    .btn-icon-sq { min-width: 44px; min-height: 44px; padding: 0; }
 
     .inline-confirm {
-      margin-top: 12px;
-      padding: 12px;
+      margin-top: 10px; padding: 11px 12px;
       border-radius: var(--radius-md);
-      background: var(--danger-soft);
-      border: 1px solid var(--danger-border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
+      background: var(--danger-soft); border: 1px solid var(--danger-border);
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; flex-wrap: wrap;
     }
+    .inline-confirm-text { font-size: 0.84rem; font-weight: 700; color: var(--danger); }
 
-    .inline-confirm-text {
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--danger);
-    }
-
+    /* Saved Shifts List inside Day Editor */
+    .shifts-list { display: grid; gap: 10px; margin-bottom: 12px; }
     .saved-summary {
-      padding: 14px;
-      border-radius: var(--radius-md);
+      padding: 13px; border-radius: var(--radius-md);
       border: 1.5px solid var(--border);
-      margin-bottom: 14px;
     }
-
-    .saved-summary.type-global {
-      background: var(--global-bg);
-      border-color: var(--global-border);
-    }
-
-    .saved-summary.type-hourly {
-      background: var(--hourly-bg);
-      border-color: var(--hourly-border);
-    }
-
-    .saved-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 10px;
-    }
-
-    .saved-total {
-      font-size: 1.65rem;
-      font-weight: 800;
-    }
-
-    .saved-details {
-      display: grid;
-      gap: 6px;
-      font-size: 0.88rem;
-      color: var(--text-secondary);
-    }
-
-    .saved-detail-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
+    .saved-summary.type-global { background: var(--global-bg); border-color: var(--global-border); }
+    .saved-summary.type-hourly { background: var(--hourly-bg); border-color: var(--hourly-border); }
+    .saved-summary.type-regular { background: var(--regular-bg); border-color: var(--regular-border); }
+    .saved-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+    .saved-badges { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .saved-total { font-size: 1.4rem; font-weight: 800; }
+    .saved-details { display: grid; gap: 4px; font-size: 0.84rem; color: var(--text-secondary); margin-bottom: 10px; }
+    .saved-detail-row { display: flex; justify-content: space-between; gap: 8px; }
     .saved-detail-row strong { color: var(--text); }
+    .day-total-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 9px 12px; border-radius: var(--radius-sm);
+      background: var(--bg-subtle); border: 1px solid var(--border);
+      font-size: 0.9rem; font-weight: 800; margin-bottom: 12px;
+    }
 
     /* =========================
        Monthly Breakdown Section
        ========================= */
-    .breakdown-section {
-      margin-top: 20px;
-      padding: 16px;
-    }
-
-    @media (min-width: 640px) {
-      .breakdown-section { padding: 20px; }
-    }
-
+    .breakdown-section { margin-top: 20px; padding: 16px; }
+    @media (min-width: 640px) { .breakdown-section { padding: 20px; } }
     .section-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; flex-wrap: wrap; margin-bottom: 14px;
     }
-
-    .section-title {
-      font-size: 1.08rem;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
+    .section-title { font-size: 1.08rem; font-weight: 800; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .count-badge {
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--text-secondary);
+      padding: 2px 8px; border-radius: 999px;
+      background: var(--bg-subtle); border: 1px solid var(--border);
+      font-size: 0.78rem; font-weight: 700; color: var(--text-secondary);
     }
-
     .empty-state {
-      text-align: center;
-      padding: 32px 16px;
-      color: var(--text-muted);
-      font-size: 0.92rem;
-      font-weight: 500;
-      border: 1.5px dashed var(--border);
-      border-radius: var(--radius-md);
+      text-align: center; padding: 30px 16px; color: var(--text-muted);
+      font-size: 0.92rem; font-weight: 500;
+      border: 1.5px dashed var(--border); border-radius: var(--radius-md);
     }
 
-    .table-wrap {
-      display: none;
-      overflow-x: auto;
-    }
-
-    @media (min-width: 680px) {
-      .table-wrap { display: block; }
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.88rem;
-    }
-
+    .table-wrap { display: none; overflow-x: auto; }
+    @media (min-width: 760px) { .table-wrap { display: block; } }
+    table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
     th {
-      text-align: right;
-      padding: 10px 10px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      border-bottom: 1.5px solid var(--border);
-      white-space: nowrap;
+      text-align: right; padding: 10px 8px; font-size: 0.77rem; font-weight: 700;
+      color: var(--text-muted); border-bottom: 1.5px solid var(--border); white-space: nowrap;
     }
-
-    td {
-      padding: 11px 10px;
-      border-bottom: 1px solid var(--border);
-      vertical-align: middle;
-    }
-
-    tbody tr {
-      cursor: pointer;
-      transition: background-color var(--transition);
-    }
-
+    td { padding: 10px 8px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    tbody tr { cursor: pointer; transition: background-color var(--transition); }
     tbody tr:hover { background: var(--bg-subtle); }
     tbody tr.is-selected { background: rgba(14, 165, 233, 0.1); }
-
     tfoot td {
-      font-weight: 800;
-      border-bottom: 0;
-      border-top: 2px solid var(--border-strong);
-      background: var(--bg-subtle);
-      padding: 12px 10px;
+      font-weight: 800; border-bottom: 0; border-top: 2px solid var(--border-strong);
+      background: var(--bg-subtle); padding: 12px 8px;
     }
+    .note-preview { display: block; font-size: 0.74rem; color: var(--text-muted); max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-    .row-actions {
-      display: flex;
-      gap: 4px;
-      justify-content: flex-end;
-    }
-
+    .row-actions { display: flex; gap: 4px; justify-content: flex-end; }
     .tbl-icon-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--text-muted);
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      transition: all var(--transition);
+      width: 34px; height: 34px; border-radius: 8px; border: 1px solid transparent;
+      background: transparent; color: var(--text-muted);
+      display: grid; place-items: center; cursor: pointer; transition: all var(--transition);
     }
-
     .tbl-icon-btn:hover { background: var(--bg-hover); color: var(--text); }
     .tbl-icon-btn.delete:hover { background: var(--danger-soft); color: var(--danger); }
 
-    .mobile-list {
-      display: grid;
-      gap: 10px;
-    }
-
-    @media (min-width: 680px) {
-      .mobile-list { display: none; }
-    }
-
+    .mobile-list { display: grid; gap: 10px; }
+    @media (min-width: 760px) { .mobile-list { display: none; } }
     .mobile-entry-card {
-      padding: 12px;
-      border-radius: var(--radius-md);
-      border: 1.5px solid var(--border);
-      background: var(--bg-subtle);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      cursor: pointer;
+      padding: 12px; border-radius: var(--radius-md);
+      border: 1.5px solid var(--border); background: var(--bg-subtle);
+      display: flex; flex-direction: column; gap: 8px; cursor: pointer;
     }
-
-    .mobile-entry-card.is-selected {
-      border-color: var(--accent);
-      background: var(--bg-elevated);
-    }
-
-    .mobile-card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .mobile-card-date {
-      font-weight: 800;
-      font-size: 0.94rem;
-    }
-
-    .mobile-card-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px 10px;
-      font-size: 0.82rem;
-    }
-
-    .mc-label {
-      color: var(--text-muted);
-      font-size: 0.75rem;
-      display: block;
-    }
-
-    .mc-val {
-      font-weight: 700;
-      color: var(--text);
-    }
-
+    .mobile-entry-card.is-selected { border-color: var(--accent); background: var(--bg-elevated); }
+    .mobile-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .mobile-card-date { font-weight: 800; font-size: 0.94rem; }
+    .mobile-card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; font-size: 0.82rem; }
+    .mc-label { color: var(--text-muted); font-size: 0.74rem; display: block; }
+    .mc-val { font-weight: 700; color: var(--text); }
     .mobile-card-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-top: 8px;
-      border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding-top: 8px; border-top: 1px solid var(--border);
     }
-
-    .mobile-card-total {
-      font-size: 1.08rem;
-      font-weight: 800;
-    }
+    .mobile-card-total { font-size: 1.08rem; font-weight: 800; }
 
     /* =========================
        Modal (Settings)
        ========================= */
     .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 60;
+      position: fixed; inset: 0; z-index: 60;
       background: rgba(15, 23, 42, 0.55);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-      padding: 0;
+      backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+      display: none; align-items: flex-end; justify-content: center;
     }
-
     .modal-backdrop.open { display: flex; }
-
-    @media (min-width: 640px) {
-      .modal-backdrop {
-        align-items: center;
-        padding: 20px;
-      }
-    }
+    @media (min-width: 640px) { .modal-backdrop { align-items: center; padding: 20px; } }
 
     .modal-panel {
-      width: 100%;
-      max-width: 540px;
-      max-height: 92vh;
-      overflow-y: auto;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: 20px 20px 0 0;
-      box-shadow: var(--shadow-lg);
+      width: 100%; max-width: 560px; max-height: 92vh; overflow-y: auto;
+      background: var(--bg-elevated); border: 1px solid var(--border);
+      border-radius: 20px 20px 0 0; box-shadow: var(--shadow-lg);
       padding: 18px 18px calc(18px + var(--sab));
       animation: slideUp 180ms ease-out;
     }
-
-    @media (min-width: 640px) {
-      .modal-panel {
-        border-radius: 20px;
-        padding: 22px;
-      }
-    }
-
-    @keyframes slideUp {
-      from { transform: translateY(18px); opacity: 0.7; }
-      to { transform: translateY(0); opacity: 1; }
-    }
+    @media (min-width: 640px) { .modal-panel { border-radius: 20px; padding: 22px; } }
+    @keyframes slideUp { from { transform: translateY(18px); opacity: 0.7; } to { transform: translateY(0); opacity: 1; } }
 
     .modal-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-bottom: 12px;
-      margin-bottom: 14px;
-      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--border);
     }
-
-    .modal-title {
-      font-size: 1.15rem;
-      font-weight: 800;
-    }
+    .modal-title { font-size: 1.15rem; font-weight: 800; }
 
     .settings-group {
-      padding: 12px;
-      border-radius: var(--radius-md);
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
-      margin-bottom: 12px;
+      padding: 12px; border-radius: var(--radius-md);
+      background: var(--bg-subtle); border: 1px solid var(--border); margin-bottom: 12px;
     }
+    .settings-group-title { font-size: 0.9rem; font-weight: 800; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .settings-preview { font-size: 0.8rem; font-weight: 700; color: var(--text-secondary); margin-top: 6px; }
 
-    .settings-group-title {
-      font-size: 0.9rem;
-      font-weight: 800;
-      margin-bottom: 10px;
+    .manage-job-row {
+      display: grid;
+      grid-template-columns: 1fr 90px auto;
+      gap: 6px;
+      align-items: center;
+      padding: 6px 0;
+      border-bottom: 1px solid var(--border);
     }
+    .manage-job-row:last-child { border-bottom: 0; }
+    .manage-job-row .input { min-height: 38px; padding: 4px 10px; font-size: 15px; }
 
-    .settings-preview {
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--text-secondary);
-      margin-top: 6px;
-    }
-
-    .backup-section {
-      margin-top: 16px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
-    }
+    .backup-section { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); }
 
     /* =========================
        Toast Notifications
        ========================= */
     .toast-container {
-      position: fixed;
-      bottom: calc(20px + var(--sab));
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 80;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      width: calc(100% - 28px);
-      max-width: 420px;
-      pointer-events: none;
+      position: fixed; bottom: calc(20px + var(--sab)); left: 50%; transform: translateX(-50%);
+      z-index: 80; display: flex; flex-direction: column; gap: 8px;
+      width: calc(100% - 28px); max-width: 420px; pointer-events: none;
     }
-
     .toast {
-      padding: 12px 16px;
-      border-radius: var(--radius-md);
-      background: var(--text);
-      color: var(--bg);
-      font-size: 0.9rem;
-      font-weight: 700;
-      box-shadow: var(--shadow-lg);
-      animation: toastIn 180ms ease-out;
-      pointer-events: auto;
+      padding: 12px 16px; border-radius: var(--radius-md);
+      background: var(--text); color: var(--bg);
+      font-size: 0.9rem; font-weight: 700; box-shadow: var(--shadow-lg);
+      animation: toastIn 180ms ease-out; pointer-events: auto;
     }
-
     .toast.error { background: var(--danger); color: #ffffff; }
     .toast.success { background: var(--success); color: #ffffff; }
-
-    @keyframes toastIn {
-      from { transform: translateY(10px); opacity: 0; }
-      to { transform: translateY(0); opacity: 1; }
-    }
+    @keyframes toastIn { from { transform: translateY(10px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
   </style>
 </head>
 <body>
@@ -1540,7 +1160,7 @@
         <button id="themeToggleBtn" class="icon-btn" type="button" aria-label="החלף מצב בהיר וכהה" title="מצב בהיר / כהה">
           <span id="themeIcon" aria-hidden="true"></span>
         </button>
-        <button id="openSettingsBtn" class="icon-btn" type="button" aria-label="פתח הגדרות תעריפים">
+        <button id="openSettingsBtn" class="icon-btn" type="button" aria-label="פתח הגדרות תעריפים ועבודות">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="3"></circle>
             <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 .99-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
@@ -1552,7 +1172,7 @@
   </header>
 
   <main class="container">
-    <!-- Subtle iOS Add-to-Home-Screen Banner (Safari only, hidden in standalone) -->
+    <!-- Subtle iOS Add-to-Home-Screen Banner -->
     <div id="installBanner" class="install-banner" role="region" aria-label="התקנה למסך הבית">
       <div class="install-banner-content">
         <div class="install-banner-icon" aria-hidden="true">
@@ -1566,7 +1186,7 @@
           <strong>לשמירה קבועה וחוויית אפליקציה:</strong> לחץ בתחתית Safari על כפתור השיתוף ובחר <strong>״הוסף למסך הבית״</strong>.
         </div>
       </div>
-      <button id="dismissInstallBannerBtn" class="install-banner-close" type="button" aria-label="סגור הודעה">
+      <button id="dismissInstallBannerBtn" class="banner-close-btn" type="button" aria-label="סגור הודעה">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
           <line x1="18" y1="6" x2="6" y2="18"></line>
           <line x1="6" y1="6" x2="18" y2="18"></line>
@@ -1574,29 +1194,35 @@
       </button>
     </div>
 
-    <!-- Persistent Storage Failure Banner -->
-    <div id="storageBanner" class="storage-banner" role="alert">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
-        <line x1="12" y1="9" x2="12" y2="13"></line>
-        <line x1="12" y1="17" x2="12.01" y2="17"></line>
-      </svg>
-      <div id="storageBannerText">
-        שמירת הנתונים נכשלה! הנתונים מוצגים כרגע בזיכרון הדף בלבד ועלולים להיעלם בסגירה. ודא שאינך במצב גלישה בסתר ושיש מקום פנוי במכשיר.
+    <!-- Dismissible Storage Notice (only if storage actually fails) -->
+    <div id="storageBanner" class="storage-banner" role="status">
+      <div class="storage-banner-left">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="8" x2="12" y2="12"></line>
+          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </svg>
+        <span id="storageBannerText">שמירה מקומית מוגבלת בסביבה זו — הנתונים זמינים כרגע במהלך הפעלת הדף.</span>
       </div>
+      <button id="dismissStorageBannerBtn" class="banner-close-btn" type="button" aria-label="סגור הודעה">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
     </div>
 
     <!-- Monthly KPI Summary -->
     <section class="kpi-grid" aria-label="סיכום חודשי">
       <div class="card kpi-card kpi-total">
-        <div class="kpi-label">סה״כ החודש</div>
+        <div class="kpi-label">
+          <span>סה״כ החודש</span>
+          <span id="kpiFilterTag" class="filter-active-badge" style="display:none;padding:1px 7px;font-size:0.68rem;"></span>
+        </div>
         <div id="kpiTotal" class="kpi-value tabular"><span class="ltr">0 ₪</span></div>
         <div id="kpiTotalSub" class="kpi-sub">שכר + נסיעות</div>
       </div>
       <div class="card kpi-card">
-        <div class="kpi-label">ימי עבודה</div>
+        <div class="kpi-label">משמרות עבודה</div>
         <div id="kpiDays" class="kpi-value tabular">0</div>
-        <div id="kpiDaysSub" class="kpi-sub">0 גלובלי · 0 שעתי</div>
+        <div id="kpiDaysSub" class="kpi-sub">0 ימים · 0 גלובלי · 0 שעתי</div>
       </div>
       <div class="card kpi-card">
         <div class="kpi-label">שעות לתשלום</div>
@@ -1606,8 +1232,27 @@
       <div class="card kpi-card">
         <div class="kpi-label">נסיעות</div>
         <div id="kpiTravel" class="kpi-value tabular"><span class="ltr">0 ₪</span></div>
-        <div id="kpiTravelSub" class="kpi-sub">0 ימי נסיעה</div>
+        <div id="kpiTravelSub" class="kpi-sub">0 משמרות עם נסיעה</div>
       </div>
+    </section>
+
+    <!-- Monthly Jobs Breakdown & Filter -->
+    <section class="card jobs-section" aria-label="סיכום חודשי לפי עבודות">
+      <div class="jobs-section-header">
+        <div class="jobs-section-title">
+          <span>סיכום חודשי לפי עבודות</span>
+          <span id="activeFilterBanner" style="display:none;" class="filter-active-badge">
+            <span id="activeFilterText"></span>
+            <button type="button" id="clearFilterBtn" style="border:0;background:transparent;color:inherit;font-weight:800;cursor:pointer;padding:0 2px;" title="הצג הכל">× הצג הכל</button>
+          </span>
+        </div>
+        <button type="button" id="addJobTopBtn" class="btn btn-secondary btn-sm">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+          הוסף עבודה
+        </button>
+      </div>
+      <div id="filterPillBar" class="filter-pill-bar"></div>
+      <div id="jobsSummaryGrid" class="jobs-grid"></div>
     </section>
 
     <!-- Main Workspace -->
@@ -1644,9 +1289,10 @@
         <div id="calendarGrid" class="calendar-grid" role="grid"></div>
 
         <div class="calendar-legend" aria-label="מקרא צבעים">
-          <span class="legend-item"><span class="legend-swatch global"></span>גלובלי</span>
-          <span class="legend-item"><span class="legend-swatch hourly"></span>שעתי</span>
-          <span class="legend-item"><span class="legend-swatch thu"></span>יום חמישי</span>
+          <span class="legend-item"><span class="legend-swatch global"></span>גלובלי (אילן)</span>
+          <span class="legend-item"><span class="legend-swatch hourly"></span>שעתי (אילן)</span>
+          <span class="legend-item"><span class="legend-swatch regular"></span>עבודה רגילה</span>
+          <span class="legend-item"><span class="legend-swatch thu"></span>חמישי</span>
           <span class="legend-item"><span class="legend-swatch travel"></span>נסיעות</span>
         </div>
       </section>
@@ -1662,10 +1308,10 @@
     </div>
 
     <!-- Bottom Monthly Breakdown -->
-    <section class="card breakdown-section" aria-label="פירוט חודשי לפי ימים">
+    <section class="card breakdown-section" aria-label="פירוט חודשי לפי משמרות">
       <div class="section-header">
         <div class="section-title">
-          פירוט חודשי לפי ימים
+          פירוט חודשי לפי משמרות
           <span id="breakdownCount" class="count-badge tabular">0</span>
         </div>
         <button id="copyReportBtn" class="btn btn-secondary btn-sm" type="button">
@@ -1673,7 +1319,7 @@
             <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
             <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
           </svg>
-          העתק פירוט
+          <span id="copyReportBtnLabel">העתק פירוט</span>
         </button>
       </div>
       <div id="breakdownContent"></div>
@@ -1684,7 +1330,7 @@
   <div id="settingsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
     <div class="modal-panel">
       <div class="modal-header">
-        <h2 id="settingsModalTitle" class="modal-title">הגדרות תעריפים וגיבוי</h2>
+        <h2 id="settingsModalTitle" class="modal-title">הגדרות, עבודות וגיבוי</h2>
         <button id="closeSettingsBtn" class="nav-arrow-btn" type="button" aria-label="סגירה">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -1693,13 +1339,26 @@
         </button>
       </div>
 
+      <!-- Manage Casual Jobs inside Settings -->
+      <div class="settings-group">
+        <div class="settings-group-title">
+          <span style="color:var(--regular-strong);">ניהול עבודות מזדמנות</span>
+          <button type="button" id="settingsAddJobBtn" class="btn btn-secondary btn-sm">+ הוסף עבודה</button>
+        </div>
+        <div style="font-size:0.78rem;color:var(--text-muted);margin-bottom:8px;">
+          ״אילן״ היא קטגוריה מובנית קבועה לכל העבודות הגלובליות והשעתיות. ניתן לשנות שמות ולהוסיף עבודות מזדמנות כאן.
+        </div>
+        <div id="settingsJobsList"></div>
+        <div id="settingsDeleteJobConfirm" class="inline-confirm" style="display:none;"></div>
+      </div>
+
       <div class="rate-notice">
-        <span>שינוי תעריף חל רק על ימים שיישמרו מאותו רגע והלאה, ואינו משנה ימים שכבר נשמרו.</span>
+        <span>שינוי תעריפי ״אילן״ חל רק על משמרות שיישמרו מאותו רגע והלאה, ואינו משנה רשומות שכבר נשמרו.</span>
       </div>
 
       <form id="settingsForm" novalidate>
         <div class="settings-group">
-          <div class="settings-group-title" style="color:var(--global-strong);">יום גלובלי (מהבית / הרופא לא מגיע)</div>
+          <div class="settings-group-title" style="color:var(--global-strong);">יום גלובלי — אילן (מהבית / הרופא לא מגיע)</div>
           <div class="field-row">
             <div class="field" style="margin-bottom:0;">
               <label for="setGlobalHours">שעות ליום גלובלי</label>
@@ -1714,7 +1373,7 @@
         </div>
 
         <div class="settings-group">
-          <div class="settings-group-title" style="color:var(--hourly-strong);">יום שעתי (הרופא מגיע)</div>
+          <div class="settings-group-title" style="color:var(--hourly-strong);">יום שעתי — אילן (הרופא מגיע)</div>
           <div class="field-row">
             <div class="field" style="margin-bottom:0;">
               <label for="setHourlyRate">תעריף לשעה (₪)</label>
@@ -1729,7 +1388,7 @@
         </div>
 
         <div class="settings-group">
-          <div class="settings-group-title">נסיעות</div>
+          <div class="settings-group-title">נסיעות ברירת מחדל — אילן</div>
           <div class="field" style="margin-bottom:0;">
             <label for="setTravelAmount">סכום נסיעות ליום (₪)</label>
             <input id="setTravelAmount" class="input tabular" type="number" step="1" min="0" inputmode="decimal" />
@@ -1754,7 +1413,7 @@
       </form>
 
       <div class="backup-section">
-        <div class="settings-group-title" style="margin-bottom:8px;">גיבוי ושחזור (למעבר בין מכשירים)</div>
+        <div class="settings-group-title" style="margin-bottom:8px;">גיבוי ושחזור (תומך בגיבוי v1 ו-v2)</div>
         <div class="btn-row">
           <button type="button" id="exportBackupBtn" class="btn btn-secondary btn-sm">ייצוא גיבוי (JSON)</button>
           <button type="button" id="importBackupBtn" class="btn btn-secondary btn-sm">ייבוא גיבוי</button>
@@ -1771,7 +1430,7 @@
         </div>
 
         <div id="wipeConfirm" class="inline-confirm" style="display:none;">
-          <span class="inline-confirm-text">למחוק לצמיתות את כל ימי העבודה השמורים?</span>
+          <span class="inline-confirm-text">למחוק לצמיתות את כל המשמרות השמורות?</span>
           <div class="btn-row">
             <button type="button" id="confirmWipeBtn" class="btn btn-danger-solid btn-sm">מחק הכל</button>
             <button type="button" id="cancelWipeBtn" class="btn btn-secondary btn-sm">ביטול</button>
@@ -1789,7 +1448,7 @@
       'use strict';
 
       /* =========================
-         1. iOS Icon (180x180 PNG) & Dynamic Manifest
+         1. iOS Icon & Manifest (Safe)
          ========================= */
       function setupIOSIconAndManifest() {
         try {
@@ -1799,21 +1458,18 @@
           const ctx = canvas.getContext('2d');
           if (!ctx) return;
 
-          // Gradient background
           const grad = ctx.createLinearGradient(0, 0, 180, 180);
           grad.addColorStop(0, '#0d9488');
           grad.addColorStop(1, '#4f46e5');
           ctx.fillStyle = grad;
           ctx.fillRect(0, 0, 180, 180);
 
-          // Subtle inner glow ring
           ctx.strokeStyle = 'rgba(255,255,255,0.18)';
           ctx.lineWidth = 6;
           ctx.beginPath();
           ctx.arc(90, 90, 68, 0, Math.PI * 2);
           ctx.stroke();
 
-          // Shekel symbol
           ctx.fillStyle = '#ffffff';
           ctx.font = '800 94px -apple-system, BlinkMacSystemFont, "SF Pro Hebrew", Arial, sans-serif';
           ctx.textAlign = 'center';
@@ -1821,22 +1477,18 @@
           ctx.fillText('₪', 90, 96);
 
           const iconDataUrl = canvas.toDataURL('image/png');
-
-          // Attach apple-touch-icon
           const appleLink = document.createElement('link');
           appleLink.rel = 'apple-touch-icon';
           appleLink.sizes = '180x180';
           appleLink.href = iconDataUrl;
           document.head.appendChild(appleLink);
 
-          // Attach favicon
           const favLink = document.createElement('link');
           favLink.rel = 'icon';
           favLink.type = 'image/png';
           favLink.href = iconDataUrl;
           document.head.appendChild(favLink);
 
-          // Dynamic Web App Manifest via Blob URL
           const manifest = {
             name: 'מעקב משכורת',
             short_name: 'משכורת',
@@ -1845,9 +1497,7 @@
             display: 'standalone',
             background_color: '#0f172a',
             theme_color: '#0f172a',
-            icons: [
-              { src: iconDataUrl, sizes: '180x180', type: 'image/png' }
-            ]
+            icons: [{ src: iconDataUrl, sizes: '180x180', type: 'image/png' }]
           };
           const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
           const manifestLink = document.createElement('link');
@@ -1855,7 +1505,7 @@
           manifestLink.href = URL.createObjectURL(blob);
           document.head.appendChild(manifestLink);
         } catch (err) {
-          // Non-fatal
+          // Non-fatal in sandboxed iframes
         }
       }
 
@@ -1863,15 +1513,20 @@
          2. Constants & Defaults
          ========================= */
       const STORAGE_KEYS = {
-        entries: 'salaryTracker_v1_entries',
-        settings: 'salaryTracker_v1_settings',
+        entries: 'salaryTracker_v2_entries',
+        jobs: 'salaryTracker_v2_jobs',
+        settings: 'salaryTracker_v2_settings',
         theme: 'salaryTracker_v1_theme',
-        dismissInstall: 'salaryTracker_v1_dismissInstall'
+        dismissInstall: 'salaryTracker_v1_dismissInstall',
+        v1Entries: 'salaryTracker_v1_entries',
+        v1Settings: 'salaryTracker_v1_settings'
       };
 
       const IDB_NAME = 'SalaryTrackerDB';
       const IDB_STORE = 'kv';
       const IDB_VERSION = 1;
+
+      const ILAN_JOB_ID = 'ilan';
 
       const DEFAULT_SETTINGS = {
         globalHours: 8,
@@ -1881,24 +1536,34 @@
         travelAmount: 60
       };
 
+      const DEFAULT_JOBS = [
+        { id: ILAN_JOB_ID, name: 'אילן', builtIn: true, lastHourlyRate: null },
+        { id: 'job_1', name: 'עבודה 1', builtIn: false, lastHourlyRate: null }
+      ];
+
+      const TRAVEL_PRESETS = [15, 25, 30, 40, 60];
+
       const HE_MONTHS = [
         'ינואר', 'פברואר', 'מרץ', 'אפריל', 'מאי', 'יוני',
         'יולי', 'אוגוסט', 'ספטמבר', 'אוקטובר', 'נובמבר', 'דצמבר'
       ];
-
       const HE_WEEKDAYS_FULL = [
         'יום ראשון', 'יום שני', 'יום שלישי', 'יום רביעי', 'יום חמישי', 'יום שישי', 'יום שבת'
       ];
-
       const HE_WEEKDAYS_SHORT = ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'ש׳'];
 
       /* =========================
          3. State
          ========================= */
       let settings = { ...DEFAULT_SETTINGS };
-      let entries = {};
+      let jobs = DEFAULT_JOBS.map(j => ({ ...j }));
+      let entries = []; // Array of shift objects
+      let activeFilterJobId = 'all'; // 'all' | 'ilan' | custom jobId
+      let renamingJobId = null; // For inline rename in summary card
+      let pendingDeleteJobId = null; // For settings delete confirmation
       let pendingImportData = null;
       let idbInstance = null;
+      let storageWarningShown = false;
 
       const today = new Date();
       const todayKey = formatDateKey(today.getFullYear(), today.getMonth(), today.getDate());
@@ -1908,16 +1573,23 @@
       let selectedDateKey = todayKey;
 
       let editorState = {
-        mode: 'view',
-        confirmDelete: false,
-        type: null,
-        inputMode: 'range',
+        mode: 'new', // 'list' | 'new' | 'edit'
+        editingId: null,
+        confirmDeleteId: null,
+        type: null, // 'global' | 'hourly' | 'regular'
+        jobId: 'job_1',
+        inputMode: 'range', // 'range' | 'total'
         startTime: '09:00',
         endTime: '15:00',
+        overnight: false,
         totalHours: '',
+        customHourlyRate: '',
         includeTravel: false,
+        customTravelAmount: '',
         travelManuallyChanged: false,
-        useCurrentRates: false
+        note: '',
+        useCurrentRates: false,
+        inlineRenameInEditor: false
       };
 
       /* =========================
@@ -1927,10 +1599,14 @@
         return Math.round((Number(n) + Number.EPSILON) * 100) / 100;
       }
 
+      function uid(prefix = 's') {
+        return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
+      }
+
       function formatHours(h) {
         const val = round2(h);
         if (!Number.isFinite(val)) return '0';
-        return Number.isInteger(val) ? String(val) : String(val);
+        return String(val);
       }
 
       function formatCurrency(amount) {
@@ -1951,66 +1627,114 @@
         return `₪${formatted}`;
       }
 
-      function pad2(n) {
-        return String(n).padStart(2, '0');
-      }
-
-      function formatDateKey(year, monthIndex, day) {
-        return `${year}-${pad2(monthIndex + 1)}-${pad2(day)}`;
-      }
-
+      function pad2(n) { return String(n).padStart(2, '0'); }
+      function formatDateKey(year, monthIndex, day) { return `${year}-${pad2(monthIndex + 1)}-${pad2(day)}`; }
       function parseDateKey(key) {
         const [y, m, d] = key.split('-').map(Number);
         return new Date(y, m - 1, d);
       }
-
       function formatFullHebrewDate(key) {
         const d = parseDateKey(key);
         return `${HE_WEEKDAYS_FULL[d.getDay()]}, ${d.getDate()} ב${HE_MONTHS[d.getMonth()]} ${d.getFullYear()}`;
       }
-
       function parseTimeToMinutes(str) {
         if (!str || !/^\d{2}:\d{2}$/.test(str)) return null;
         const [hh, mm] = str.split(':').map(Number);
         if (hh < 0 || hh > 23 || mm < 0 || mm > 59) return null;
         return hh * 60 + mm;
       }
-
       function escapeHtml(str) {
-        return String(str).replace(/[&<>"']/g, ch => ({
+        return String(str == null ? '' : str).replace(/[&<>"']/g, ch => ({
           '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
         }[ch]));
       }
 
       /* =========================
-         5. Dual Resilient Storage (localStorage + IndexedDB + persist)
+         5. Jobs Helpers
          ========================= */
-      function showStorageBanner(message) {
+      function ensureIlanJob() {
+        if (!jobs.some(j => j.id === ILAN_JOB_ID)) {
+          jobs.unshift({ id: ILAN_JOB_ID, name: 'אילן', builtIn: true, lastHourlyRate: null });
+        }
+      }
+
+      function getJobById(id) {
+        return jobs.find(j => j.id === id) || null;
+      }
+
+      function getJobName(id) {
+        const j = getJobById(id);
+        return j ? j.name : 'עבודה שנמחקה';
+      }
+
+      function getCasualJobs() {
+        return jobs.filter(j => !j.builtIn);
+      }
+
+      function getNextCasualJobName() {
+        const existingNames = new Set(jobs.map(j => j.name.trim()));
+        let n = 1;
+        while (existingNames.has(`עבודה ${n}`)) n++;
+        return `עבודה ${n}`;
+      }
+
+      function createNewCasualJob(customName) {
+        const name = (customName && customName.trim()) ? customName.trim() : getNextCasualJobName();
+        const newJob = {
+          id: uid('job'),
+          name,
+          builtIn: false,
+          lastHourlyRate: null
+        };
+        jobs.push(newJob);
+        saveDual(STORAGE_KEYS.jobs, jobs);
+        return newJob;
+      }
+
+      function renameJob(jobId, newName) {
+        const j = getJobById(jobId);
+        if (!j || j.builtIn) return false;
+        const trimmed = (newName || '').trim();
+        if (!trimmed) return false;
+        j.name = trimmed;
+        saveDual(STORAGE_KEYS.jobs, jobs);
+        return true;
+      }
+
+      function getTypeLabel(type) {
+        if (type === 'global') return 'גלובלי';
+        if (type === 'hourly') return 'שעתי';
+        return 'רגילה';
+      }
+
+      function getTypeChipClass(type) {
+        if (type === 'global') return 'chip-global';
+        if (type === 'hourly') return 'chip-hourly';
+        return 'chip-regular';
+      }
+
+      /* =========================
+         6. Resilient Dual Storage
+         ========================= */
+      function showStorageNoticeOnce() {
+        if (storageWarningShown) return;
+        storageWarningShown = true;
         const banner = document.getElementById('storageBanner');
-        const textEl = document.getElementById('storageBannerText');
-        if (message) textEl.textContent = message;
-        banner.classList.add('visible');
+        if (banner) banner.classList.add('visible');
       }
 
       function openIDB() {
         return new Promise((resolve) => {
-          if (!('indexedDB' in window)) {
-            resolve(null);
-            return;
-          }
           try {
+            if (!('indexedDB' in window) || !window.indexedDB) { resolve(null); return; }
             const req = indexedDB.open(IDB_NAME, IDB_VERSION);
             req.onupgradeneeded = (e) => {
               const db = e.target.result;
-              if (!db.objectStoreNames.contains(IDB_STORE)) {
-                db.createObjectStore(IDB_STORE);
-              }
+              if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE);
             };
-            req.onsuccess = (e) => {
-              idbInstance = e.target.result;
-              resolve(idbInstance);
-            };
+            req.onsuccess = (e) => { idbInstance = e.target.result; resolve(idbInstance); };
             req.onerror = () => resolve(null);
+            req.onblocked = () => resolve(null);
           } catch (err) {
             resolve(null);
           }
@@ -2025,9 +1749,7 @@
             const req = tx.objectStore(IDB_STORE).get(key);
             req.onsuccess = () => resolve(req.result !== undefined ? req.result : null);
             req.onerror = () => resolve(null);
-          } catch (err) {
-            resolve(null);
-          }
+          } catch (err) { resolve(null); }
         });
       }
 
@@ -2039,20 +1761,15 @@
             tx.objectStore(IDB_STORE).put(value, key);
             tx.oncomplete = () => resolve(true);
             tx.onerror = () => resolve(false);
-          } catch (err) {
-            resolve(false);
-          }
+          } catch (err) { resolve(false); }
         });
       }
 
       function lsGet(key) {
         try {
           const raw = localStorage.getItem(key);
-          if (raw === null) return null;
-          return JSON.parse(raw);
-        } catch (err) {
-          return null;
-        }
+          return raw === null ? null : JSON.parse(raw);
+        } catch (err) { return null; }
       }
 
       function lsSet(key, value) {
@@ -2060,49 +1777,75 @@
           const str = JSON.stringify(value);
           localStorage.setItem(key, str);
           return localStorage.getItem(key) === str;
-        } catch (err) {
-          return false;
-        }
+        } catch (err) { return false; }
       }
 
       async function saveDual(key, value) {
-        const lsOk = lsSet(key, value);
-        const idbOk = await idbSet(key, value);
-        if (!lsOk && !idbOk) {
-          showStorageBanner('שמירת הנתונים נכשלה! ייתכן שהדפדפן במצב גלישה בסתר או שהאחסון מלא.');
-          showToast('שמירת הנתונים נכשלה!', 'error');
-          return false;
-        }
-        return true;
+        let lsOk = false;
+        let idbOk = false;
+        try { lsOk = lsSet(key, value); } catch (e) {}
+        try { idbOk = await idbSet(key, value); } catch (e) {}
+        if (!lsOk && !idbOk) showStorageNoticeOnce();
+        return lsOk || idbOk;
       }
 
       async function loadDualWithRecovery(key, fallback) {
         const lsVal = lsGet(key);
         const idbVal = await idbGet(key);
-
         if (lsVal !== null && idbVal === null) {
-          // Recover IndexedDB from localStorage
           await idbSet(key, lsVal);
           return lsVal;
         }
         if (lsVal === null && idbVal !== null) {
-          // Recover localStorage from IndexedDB
           lsSet(key, idbVal);
           return idbVal;
         }
-        if (lsVal !== null) return lsVal;
-        return fallback;
+        return lsVal !== null ? lsVal : fallback;
+      }
+
+      function convertV1EntriesObjectToArray(v1Obj) {
+        const result = [];
+        if (!v1Obj || typeof v1Obj !== 'object') return result;
+        Object.keys(v1Obj).forEach(dateKey => {
+          const e = v1Obj[dateKey];
+          if (!e || typeof e !== 'object') return;
+          result.push({
+            id: uid('mig'),
+            date: e.date || dateKey,
+            jobId: ILAN_JOB_ID,
+            type: e.type === 'global' ? 'global' : 'hourly',
+            inputMode: e.inputMode || null,
+            startTime: e.startTime || null,
+            endTime: e.endTime || null,
+            overnight: false,
+            workedHours: Number(e.workedHours) || 0,
+            bonusHours: Number(e.bonusHours) || 0,
+            payableHours: Number(e.payableHours) || 0,
+            hourlyRate: Number(e.hourlyRate) || 0,
+            basePay: Number(e.basePay) || 0,
+            includeTravel: Boolean(e.includeTravel),
+            travelRateSnapshot: Number(e.travelRateSnapshot) || 0,
+            travelAmount: Number(e.travelAmount) || 0,
+            note: e.note || '',
+            totalPay: Number(e.totalPay) || 0,
+            savedAt: e.savedAt || new Date().toISOString()
+          });
+        });
+        return result;
       }
 
       async function initStorageAndLoad() {
-        // Request persistent storage if supported
-        if (navigator.storage && navigator.storage.persist) {
-          try { await navigator.storage.persist(); } catch (e) {}
-        }
+        try {
+          if (navigator.storage && navigator.storage.persist) {
+            navigator.storage.persist().catch(() => {});
+          }
+        } catch (e) {}
 
         await openIDB();
 
-        const loadedSettings = await loadDualWithRecovery(STORAGE_KEYS.settings, null);
+        // Settings (v2 or migrate v1)
+        let loadedSettings = await loadDualWithRecovery(STORAGE_KEYS.settings, null);
+        if (!loadedSettings) loadedSettings = await loadDualWithRecovery(STORAGE_KEYS.v1Settings, null);
         if (loadedSettings && typeof loadedSettings === 'object') {
           settings = {
             globalHours: Number(loadedSettings.globalHours) > 0 ? Number(loadedSettings.globalHours) : DEFAULT_SETTINGS.globalHours,
@@ -2113,11 +1856,28 @@
           };
         }
 
+        // Jobs
+        const loadedJobs = await loadDualWithRecovery(STORAGE_KEYS.jobs, null);
+        if (Array.isArray(loadedJobs) && loadedJobs.length > 0) {
+          jobs = loadedJobs;
+          ensureIlanJob();
+        } else {
+          jobs = DEFAULT_JOBS.map(j => ({ ...j }));
+        }
+
+        // Entries (v2 or migrate v1)
         const loadedEntries = await loadDualWithRecovery(STORAGE_KEYS.entries, null);
-        if (loadedEntries && typeof loadedEntries === 'object' && !Array.isArray(loadedEntries)) {
+        if (Array.isArray(loadedEntries)) {
           entries = loadedEntries;
         } else {
-          entries = {};
+          const v1Entries = await loadDualWithRecovery(STORAGE_KEYS.v1Entries, null);
+          if (v1Entries && typeof v1Entries === 'object' && !Array.isArray(v1Entries)) {
+            entries = convertV1EntriesObjectToArray(v1Entries);
+            await saveDual(STORAGE_KEYS.entries, entries);
+            await saveDual(STORAGE_KEYS.jobs, jobs);
+          } else {
+            entries = [];
+          }
         }
 
         const loadedTheme = await loadDualWithRecovery(STORAGE_KEYS.theme, null);
@@ -2127,32 +1887,14 @@
       }
 
       /* =========================
-         6. iOS Install Banner
-         ========================= */
-      function initInstallBanner() {
-        const isStandalone = window.navigator.standalone === true ||
-          (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
-        const dismissed = lsGet(STORAGE_KEYS.dismissInstall) === true;
-
-        if (!isStandalone && !dismissed) {
-          document.getElementById('installBanner').classList.add('visible');
-        }
-
-        document.getElementById('dismissInstallBannerBtn').addEventListener('click', () => {
-          document.getElementById('installBanner').classList.remove('visible');
-          lsSet(STORAGE_KEYS.dismissInstall, true);
-        });
-      }
-
-      /* =========================
-         7. Theme Management
+         7. Theme & Install Banner
          ========================= */
       function applyTheme(theme) {
         document.documentElement.setAttribute('data-theme', theme);
         const metaTheme = document.getElementById('metaThemeColor');
         if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#0f172a' : '#f8fafc');
-
         const iconEl = document.getElementById('themeIcon');
+        if (!iconEl) return;
         if (theme === 'dark') {
           iconEl.innerHTML = `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>`;
         } else {
@@ -2169,10 +1911,26 @@
       }
 
       function toggleTheme() {
-        const current = document.documentElement.getAttribute('data-theme');
-        const next = current === 'dark' ? 'light' : 'dark';
+        const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
         applyTheme(next);
         saveDual(STORAGE_KEYS.theme, next);
+      }
+
+      function initInstallBanner() {
+        const isStandalone = window.navigator.standalone === true ||
+          (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+        const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent);
+        const dismissed = lsGet(STORAGE_KEYS.dismissInstall) === true;
+        if (isIOS && !isStandalone && !dismissed) {
+          document.getElementById('installBanner').classList.add('visible');
+        }
+        document.getElementById('dismissInstallBannerBtn').addEventListener('click', () => {
+          document.getElementById('installBanner').classList.remove('visible');
+          lsSet(STORAGE_KEYS.dismissInstall, true);
+        });
+        document.getElementById('dismissStorageBannerBtn').addEventListener('click', () => {
+          document.getElementById('storageBanner').classList.remove('visible');
+        });
       }
 
       /* =========================
@@ -2180,6 +1938,7 @@
          ========================= */
       function showToast(message, type = 'info') {
         const container = document.getElementById('toastContainer');
+        if (!container) return;
         const el = document.createElement('div');
         el.className = `toast ${type}`;
         el.textContent = message;
@@ -2189,23 +1948,34 @@
           el.style.transform = 'translateY(8px)';
           el.style.transition = 'opacity 180ms ease, transform 180ms ease';
           setTimeout(() => el.remove(), 200);
-        }, 3000);
+        }, 2800);
       }
 
       /* =========================
-         9. Month Queries & Rate Snapshots
+         9. Queries & Calculations
          ========================= */
-      function getMonthEntries(year, monthIndex) {
+      function getMonthEntries(year, monthIndex, applyFilter = false) {
         const prefix = `${year}-${pad2(monthIndex + 1)}-`;
-        return Object.keys(entries)
-          .filter(k => k.startsWith(prefix))
-          .sort()
-          .map(k => entries[k]);
+        return entries
+          .filter(e => e.date && e.date.startsWith(prefix))
+          .filter(e => !applyFilter || activeFilterJobId === 'all' || e.jobId === activeFilterJobId)
+          .sort((a, b) => a.date.localeCompare(b.date) || (a.savedAt || '').localeCompare(b.savedAt || ''));
       }
 
-      function getEffectiveRatesForEditor() {
-        const existing = entries[selectedDateKey];
-        if (editorState.mode === 'edit' && existing && !editorState.useCurrentRates) {
+      function getEntriesForDate(dateKey) {
+        return entries
+          .filter(e => e.date === dateKey)
+          .sort((a, b) => (a.savedAt || '').localeCompare(b.savedAt || ''));
+      }
+
+      function getEditingEntry() {
+        if (!editorState.editingId) return null;
+        return entries.find(e => e.id === editorState.editingId) || null;
+      }
+
+      function getEffectiveIlanRates() {
+        const existing = getEditingEntry();
+        if (editorState.mode === 'edit' && existing && existing.jobId === ILAN_JOB_ID && !editorState.useCurrentRates) {
           return {
             globalHours: existing.type === 'global' ? existing.workedHours : settings.globalHours,
             globalHourlyRate: existing.type === 'global' ? existing.hourlyRate : settings.globalHourlyRate,
@@ -2217,8 +1987,8 @@
         return { ...settings };
       }
 
-      function ratesDifferFromSettings(entry) {
-        if (!entry) return false;
+      function ilanRatesDiffer(entry) {
+        if (!entry || entry.jobId !== ILAN_JOB_ID) return false;
         if (entry.type === 'global') {
           return entry.workedHours !== settings.globalHours ||
                  entry.hourlyRate !== settings.globalHourlyRate ||
@@ -2229,56 +1999,93 @@
                entry.travelRateSnapshot !== settings.travelAmount;
       }
 
-      /* =========================
-         10. Editor State & Calculations
-         ========================= */
-      function loadEditorForDate(dateKey) {
+      function loadEditorForDate(dateKey, preferredMode) {
         selectedDateKey = dateKey;
-        const existing = entries[dateKey];
-        editorState.confirmDelete = false;
+        const dayShifts = getEntriesForDate(dateKey);
+        editorState.editingId = null;
+        editorState.confirmDeleteId = null;
         editorState.travelManuallyChanged = false;
         editorState.useCurrentRates = false;
+        editorState.inlineRenameInEditor = false;
 
-        if (existing) {
-          editorState.mode = 'view';
-          editorState.type = existing.type;
-          editorState.inputMode = existing.inputMode || 'range';
-          editorState.startTime = existing.startTime || '09:00';
-          editorState.endTime = existing.endTime || '15:00';
-          editorState.totalHours = existing.type === 'hourly' ? formatHours(existing.workedHours) : '';
-          editorState.includeTravel = Boolean(existing.includeTravel);
+        if (preferredMode) {
+          editorState.mode = preferredMode;
         } else {
-          editorState.mode = 'new';
-          editorState.type = null;
-          editorState.inputMode = 'range';
-          editorState.startTime = '09:00';
-          editorState.endTime = '15:00';
-          editorState.totalHours = '';
-          editorState.includeTravel = false;
+          editorState.mode = dayShifts.length > 0 ? 'list' : 'new';
         }
+
+        if (editorState.mode === 'new') {
+          resetNewShiftForm();
+        }
+      }
+
+      function resetNewShiftForm() {
+        const casual = getCasualJobs();
+        const defaultCasualId = casual.length > 0 ? casual[0].id : null;
+        editorState.editingId = null;
+        editorState.type = null;
+        editorState.jobId = defaultCasualId;
+        editorState.inputMode = 'range';
+        editorState.startTime = '09:00';
+        editorState.endTime = '15:00';
+        editorState.overnight = false;
+        editorState.totalHours = '';
+        editorState.customHourlyRate = defaultCasualId && getJobById(defaultCasualId)?.lastHourlyRate != null
+          ? String(getJobById(defaultCasualId).lastHourlyRate)
+          : '';
+        editorState.includeTravel = false;
+        editorState.customTravelAmount = '';
+        editorState.travelManuallyChanged = false;
+        editorState.note = '';
+        editorState.useCurrentRates = false;
+        editorState.inlineRenameInEditor = false;
+      }
+
+      function loadShiftIntoEditor(entry) {
+        selectedDateKey = entry.date;
+        editorState.mode = 'edit';
+        editorState.editingId = entry.id;
+        editorState.confirmDeleteId = null;
+        editorState.type = entry.type;
+        editorState.jobId = entry.jobId;
+        editorState.inputMode = entry.inputMode || 'range';
+        editorState.startTime = entry.startTime || '09:00';
+        editorState.endTime = entry.endTime || '15:00';
+        editorState.overnight = Boolean(entry.overnight);
+        editorState.totalHours = entry.type !== 'global' ? formatHours(entry.workedHours) : '';
+        editorState.customHourlyRate = entry.type === 'regular' ? String(entry.hourlyRate) : '';
+        editorState.includeTravel = Boolean(entry.includeTravel);
+        editorState.customTravelAmount = entry.type === 'regular' && entry.includeTravel ? String(entry.travelAmount) : '';
+        editorState.travelManuallyChanged = true;
+        editorState.note = entry.note || '';
+        editorState.useCurrentRates = false;
+        editorState.inlineRenameInEditor = false;
       }
 
       function computeDraftCalculation() {
         if (!editorState.type) return { valid: false, error: null, calc: null };
-        const rates = getEffectiveRatesForEditor();
-        const travelSnapshot = round2(rates.travelAmount);
 
+        // ILAN: GLOBAL
         if (editorState.type === 'global') {
+          const rates = getEffectiveIlanRates();
           const workedHours = round2(rates.globalHours);
           const bonusHours = 0;
           const payableHours = workedHours;
           const hourlyRate = round2(rates.globalHourlyRate);
           const basePay = round2(payableHours * hourlyRate);
+          const travelSnapshot = round2(rates.travelAmount);
           const travelAmount = editorState.includeTravel ? travelSnapshot : 0;
           const totalPay = round2(basePay + travelAmount);
           return {
             valid: true,
             error: null,
             calc: {
+              jobId: ILAN_JOB_ID,
               type: 'global',
               inputMode: null,
               startTime: null,
               endTime: null,
+              overnight: false,
               workedHours,
               bonusHours,
               payableHours,
@@ -2287,27 +2094,36 @@
               includeTravel: editorState.includeTravel,
               travelRateSnapshot: travelSnapshot,
               travelAmount,
+              note: (editorState.note || '').trim(),
               totalPay
             }
           };
         }
 
+        // Compute hours for both hourly (Ilan) and regular (Casual)
         let workedHours = 0;
         let startTime = null;
         let endTime = null;
+        let overnight = false;
 
         if (editorState.inputMode === 'range') {
           startTime = editorState.startTime;
           endTime = editorState.endTime;
+          overnight = Boolean(editorState.overnight && editorState.type === 'regular');
           const sMin = parseTimeToMinutes(startTime);
           const eMin = parseTimeToMinutes(endTime);
           if (sMin === null || eMin === null) {
             return { valid: false, error: 'יש להזין שעת כניסה ושעת יציאה תקינות.', calc: null };
           }
-          if (eMin <= sMin) {
-            return { valid: false, error: 'שעת היציאה חייבת להיות מאוחרת משעת הכניסה.', calc: null };
+          let diff = eMin - sMin;
+          if (diff <= 0) {
+            if (overnight) {
+              diff += 24 * 60;
+            } else {
+              return { valid: false, error: 'שעת היציאה חייבת להיות מאוחרת משעת הכניסה (או סמן "משמרת שעוברת חצות").', calc: null };
+            }
           }
-          workedHours = round2((eMin - sMin) / 60);
+          workedHours = round2(diff / 60);
         } else {
           const parsed = Number(editorState.totalHours);
           if (!editorState.totalHours || !Number.isFinite(parsed) || parsed <= 0 || parsed > 24) {
@@ -2316,66 +2132,273 @@
           workedHours = round2(parsed);
         }
 
-        const bonusHours = round2(rates.hourlyBonusHours);
-        const payableHours = round2(workedHours + bonusHours);
-        const hourlyRate = round2(rates.hourlyRate);
-        const basePay = round2(payableHours * hourlyRate);
-        const travelAmount = editorState.includeTravel ? travelSnapshot : 0;
+        // ILAN: HOURLY
+        if (editorState.type === 'hourly') {
+          const rates = getEffectiveIlanRates();
+          const bonusHours = round2(rates.hourlyBonusHours);
+          const payableHours = round2(workedHours + bonusHours);
+          const hourlyRate = round2(rates.hourlyRate);
+          const basePay = round2(payableHours * hourlyRate);
+          const travelSnapshot = round2(rates.travelAmount);
+          const travelAmount = editorState.includeTravel ? travelSnapshot : 0;
+          const totalPay = round2(basePay + travelAmount);
+          return {
+            valid: true,
+            error: null,
+            calc: {
+              jobId: ILAN_JOB_ID,
+              type: 'hourly',
+              inputMode: editorState.inputMode,
+              startTime,
+              endTime,
+              overnight: false,
+              workedHours,
+              bonusHours,
+              payableHours,
+              hourlyRate,
+              basePay,
+              includeTravel: editorState.includeTravel,
+              travelRateSnapshot: travelSnapshot,
+              travelAmount,
+              note: (editorState.note || '').trim(),
+              totalPay
+            }
+          };
+        }
+
+        // REGULAR / CASUAL DYNAMIC JOB
+        if (!editorState.jobId || !getJobById(editorState.jobId)) {
+          return { valid: false, error: 'יש לבחור עבודה / סיווג.', calc: null };
+        }
+        const rateNum = Number(editorState.customHourlyRate);
+        if (editorState.customHourlyRate === '' || !Number.isFinite(rateNum) || rateNum < 0) {
+          return { valid: false, error: 'יש להזין תעריף לשעה (₪).', calc: null };
+        }
+
+        let travelAmount = 0;
+        if (editorState.includeTravel) {
+          const trNum = Number(editorState.customTravelAmount);
+          if (editorState.customTravelAmount !== '' && (!Number.isFinite(trNum) || trNum < 0)) {
+            return { valid: false, error: 'סכום הנסיעות אינו תקין.', calc: null };
+          }
+          travelAmount = editorState.customTravelAmount === '' ? 0 : round2(trNum);
+        }
+
+        const hourlyRate = round2(rateNum);
+        const basePay = round2(workedHours * hourlyRate);
         const totalPay = round2(basePay + travelAmount);
 
         return {
           valid: true,
           error: null,
           calc: {
-            type: 'hourly',
+            jobId: editorState.jobId,
+            type: 'regular',
             inputMode: editorState.inputMode,
             startTime,
             endTime,
+            overnight,
             workedHours,
-            bonusHours,
-            payableHours,
+            bonusHours: 0,
+            payableHours: workedHours,
             hourlyRate,
             basePay,
             includeTravel: editorState.includeTravel,
-            travelRateSnapshot: travelSnapshot,
+            travelRateSnapshot: travelAmount,
             travelAmount,
+            note: (editorState.note || '').trim(),
             totalPay
           }
         };
       }
 
       /* =========================
-         11. Render Functions
+         10. Render Functions
          ========================= */
       function renderKPIs() {
-        const list = getMonthEntries(viewYear, viewMonth);
+        const list = getMonthEntries(viewYear, viewMonth, true);
         let totalPay = 0;
         let globalCount = 0;
         let hourlyCount = 0;
+        let regularCount = 0;
         let totalPayableHours = 0;
         let totalBonusHours = 0;
         let totalTravel = 0;
-        let travelDays = 0;
+        let travelCount = 0;
+        const uniqueDays = new Set();
 
         for (const e of list) {
+          uniqueDays.add(e.date);
           totalPay += Number(e.totalPay) || 0;
           if (e.type === 'global') globalCount++;
-          else hourlyCount++;
+          else if (e.type === 'hourly') hourlyCount++;
+          else regularCount++;
           totalPayableHours += Number(e.payableHours) || 0;
           totalBonusHours += Number(e.bonusHours) || 0;
           totalTravel += Number(e.travelAmount) || 0;
-          if (e.includeTravel && e.travelAmount > 0) travelDays++;
+          if (e.includeTravel && e.travelAmount > 0) travelCount++;
+        }
+
+        const filterTag = document.getElementById('kpiFilterTag');
+        if (activeFilterJobId !== 'all') {
+          filterTag.style.display = 'inline-flex';
+          filterTag.textContent = getJobName(activeFilterJobId);
+        } else {
+          filterTag.style.display = 'none';
         }
 
         document.getElementById('kpiTotal').innerHTML = `<span class="ltr">${formatCurrency(totalPay)}</span>`;
-        document.getElementById('kpiTotalSub').textContent = list.length > 0 ? 'שכר + נסיעות' : 'אין ימים שמורים';
+        document.getElementById('kpiTotalSub').textContent = list.length > 0 ? 'שכר + נסיעות' : 'אין משמרות';
         document.getElementById('kpiDays').textContent = String(list.length);
-        document.getElementById('kpiDaysSub').textContent = `${globalCount} גלובלי · ${hourlyCount} שעתי`;
+        document.getElementById('kpiDaysSub').textContent =
+          `${uniqueDays.size} ימים · ${globalCount + hourlyCount} אילן · ${regularCount} רגילה`;
         document.getElementById('kpiHours').textContent = formatHours(totalPayableHours);
         document.getElementById('kpiHoursSub').textContent =
           totalBonusHours > 0 ? `כולל ${formatHours(totalBonusHours)} ש׳ תוספת` : 'שעות לתשלום';
         document.getElementById('kpiTravel').innerHTML = `<span class="ltr">${formatCurrency(totalTravel)}</span>`;
-        document.getElementById('kpiTravelSub').textContent = `${travelDays} ימי נסיעה`;
+        document.getElementById('kpiTravelSub').textContent = `${travelCount} משמרות עם נסיעה`;
+      }
+
+      function renderJobsSummary() {
+        const allMonth = getMonthEntries(viewYear, viewMonth, false);
+        const monthGrandTotal = allMonth.reduce((acc, e) => acc + (Number(e.totalPay) || 0), 0);
+
+        // Active filter banner
+        const activeBanner = document.getElementById('activeFilterBanner');
+        const activeText = document.getElementById('activeFilterText');
+        if (activeFilterJobId !== 'all') {
+          activeBanner.style.display = 'inline-flex';
+          activeText.textContent = `מסונן לפי: ${getJobName(activeFilterJobId)}`;
+        } else {
+          activeBanner.style.display = 'none';
+        }
+
+        // Filter pills
+        const pillBar = document.getElementById('filterPillBar');
+        let pillsHtml = `<button type="button" class="filter-pill ${activeFilterJobId === 'all' ? 'active' : ''}" data-filter="all">הכל (${allMonth.length})</button>`;
+        jobs.forEach(j => {
+          const count = allMonth.filter(e => e.jobId === j.id).length;
+          const isAct = activeFilterJobId === j.id;
+          const actClass = isAct ? (j.builtIn ? 'active-ilan' : 'active-regular') : '';
+          pillsHtml += `<button type="button" class="filter-pill ${actClass}" data-filter="${escapeHtml(j.id)}">${escapeHtml(j.name)} (${count})</button>`;
+        });
+        pillBar.innerHTML = pillsHtml;
+        pillBar.querySelectorAll('[data-filter]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            activeFilterJobId = btn.dataset.filter;
+            renderAll();
+          });
+        });
+
+        // Summary cards
+        const grid = document.getElementById('jobsSummaryGrid');
+        grid.innerHTML = jobs.map(j => {
+          const jobEntries = allMonth.filter(e => e.jobId === j.id);
+          const sumPay = jobEntries.reduce((a, e) => a + (Number(e.totalPay) || 0), 0);
+          const sumHours = jobEntries.reduce((a, e) => a + (Number(e.payableHours) || 0), 0);
+          const sumTravel = jobEntries.reduce((a, e) => a + (Number(e.travelAmount) || 0), 0);
+          const pct = monthGrandTotal > 0 ? Math.min(100, Math.round((sumPay / monthGrandTotal) * 100)) : 0;
+          const isIlan = j.builtIn;
+          const isActive = activeFilterJobId === j.id;
+
+          if (renamingJobId === j.id) {
+            return `
+              <div class="job-summary-card ${isIlan ? 'is-ilan' : 'is-regular'}" data-job-card="${escapeHtml(j.id)}">
+                <div class="inline-rename-row">
+                  <input type="text" class="inline-rename-input" id="renameInput_${escapeHtml(j.id)}" value="${escapeHtml(j.name)}" placeholder="שם העבודה" />
+                  <button type="button" class="btn btn-primary btn-sm" style="flex:0;" data-save-rename="${escapeHtml(j.id)}">שמור</button>
+                  <button type="button" class="btn btn-secondary btn-sm" data-cancel-rename="1">ביטול</button>
+                </div>
+              </div>
+            `;
+          }
+
+          return `
+            <div class="job-summary-card ${isIlan ? 'is-ilan' : 'is-regular'} ${isActive ? 'is-active' : ''}" data-job-card="${escapeHtml(j.id)}">
+              <div class="job-card-top">
+                <div class="job-card-name-wrap">
+                  <span class="job-card-name">${escapeHtml(j.name)}</span>
+                  ${!isIlan ? `
+                  <button type="button" class="job-rename-btn" data-start-rename="${escapeHtml(j.id)}" title="שנה שם עבודה" aria-label="שנה שם עבודה">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+                  </button>` : ''}
+                </div>
+                <span class="chip ${isIlan ? 'chip-hourly' : 'chip-regular'}" style="font-size:0.68rem;">${isIlan ? 'גלובלי + שעתי' : 'עבודה רגילה'}</span>
+              </div>
+              <div class="job-card-amount tabular ltr">${formatCurrency(sumPay)}</div>
+              <div class="job-card-meta tabular">
+                ${jobEntries.length} משמרות · ${formatHours(sumHours)} ש׳ · נסיעות ${formatCurrency(sumTravel)}
+              </div>
+              <div class="job-progress-track">
+                <div class="job-progress-fill ${isIlan ? 'ilan' : 'regular'}" style="width:${pct}%;"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        // Bind card clicks and inline rename
+        grid.querySelectorAll('[data-job-card]').forEach(card => {
+          card.addEventListener('click', ev => {
+            if (ev.target.closest('button') || ev.target.closest('input')) return;
+            const jid = card.dataset.jobCard;
+            activeFilterJobId = activeFilterJobId === jid ? 'all' : jid;
+            renderAll();
+          });
+        });
+
+        grid.querySelectorAll('[data-start-rename]').forEach(btn => {
+          btn.addEventListener('click', ev => {
+            ev.stopPropagation();
+            renamingJobId = btn.dataset.startRename;
+            renderJobsSummary();
+            const inp = document.getElementById(`renameInput_${renamingJobId}`);
+            if (inp) { inp.focus(); inp.select(); }
+          });
+        });
+
+        grid.querySelectorAll('[data-save-rename]').forEach(btn => {
+          btn.addEventListener('click', ev => {
+            ev.stopPropagation();
+            const jid = btn.dataset.saveRename;
+            const inp = document.getElementById(`renameInput_${jid}`);
+            if (inp && renameJob(jid, inp.value)) {
+              renamingJobId = null;
+              renderAll();
+              showToast('שם העבודה עודכן!', 'success');
+            }
+          });
+        });
+
+        grid.querySelectorAll('.inline-rename-input').forEach(inp => {
+          inp.addEventListener('keydown', ev => {
+            if (ev.key === 'Enter') {
+              ev.preventDefault();
+              const jid = inp.id.replace('renameInput_', '');
+              if (renameJob(jid, inp.value)) {
+                renamingJobId = null;
+                renderAll();
+                showToast('שם העבודה עודכן!', 'success');
+              }
+            } else if (ev.key === 'Escape') {
+              renamingJobId = null;
+              renderJobsSummary();
+            }
+          });
+        });
+
+        grid.querySelectorAll('[data-cancel-rename]').forEach(btn => {
+          btn.addEventListener('click', ev => {
+            ev.stopPropagation();
+            renamingJobId = null;
+            renderJobsSummary();
+          });
+        });
+      }
+
+      function getTypeColorVar(type) {
+        if (type === 'global') return 'var(--global)';
+        if (type === 'hourly') return 'var(--hourly)';
+        return 'var(--regular)';
       }
 
       function renderCalendar() {
@@ -2399,26 +2422,52 @@
           const isThu = d.getDay() === 4;
           const isToday = key === todayKey;
           const isSelected = key === selectedDateKey;
-          const entry = entries[key];
+
+          const allShifts = getEntriesForDate(key);
+          const filteredShifts = activeFilterJobId === 'all'
+            ? allShifts
+            : allShifts.filter(s => s.jobId === activeFilterJobId);
 
           const cell = document.createElement('button');
           cell.type = 'button';
           cell.className = 'day-cell';
-          if (entry) cell.classList.add(entry.type === 'global' ? 'type-global' : 'type-hourly');
           if (isToday) cell.classList.add('is-today');
           if (isSelected) cell.classList.add('is-selected');
-
-          let html = `<div class="day-num-wrap"><span class="day-num tabular">${day}</span></div>`;
-          if (entry) {
-            if (entry.includeTravel && entry.travelAmount > 0) {
-              html += `<span class="travel-dot" title="כולל נסיעות"></span>`;
-            }
-            html += `<span class="day-amount tabular ltr">${formatCompactCurrency(entry.totalPay)}</span>`;
-          } else if (isThu) {
-            html += `<span class="thu-dot" title="יום חמישי"></span>`;
+          if (activeFilterJobId !== 'all' && allShifts.length > 0 && filteredShifts.length === 0) {
+            cell.classList.add('is-dimmed');
           }
 
-          cell.innerHTML = html;
+          let barHtml = '';
+          let bodyHtml = `<div class="day-num-wrap"><span class="day-num tabular">${day}</span></div>`;
+
+          if (filteredShifts.length > 0) {
+            const sumPay = filteredShifts.reduce((a, s) => a + (Number(s.totalPay) || 0), 0);
+            const hasTravel = filteredShifts.some(s => s.includeTravel && s.travelAmount > 0);
+            const uniqueTypes = [...new Set(filteredShifts.map(s => s.type))];
+
+            if (uniqueTypes.length === 1) {
+              cell.classList.add(`type-${uniqueTypes[0]}`);
+              barHtml = `<span class="day-bar" style="background:${getTypeColorVar(uniqueTypes[0])};"></span>`;
+            } else {
+              cell.classList.add('type-multi');
+              const stops = uniqueTypes.map((t, idx) => {
+                const start = Math.round((idx / uniqueTypes.length) * 100);
+                const end = Math.round(((idx + 1) / uniqueTypes.length) * 100);
+                return `${getTypeColorVar(t)} ${start}%, ${getTypeColorVar(t)} ${end}%`;
+              }).join(', ');
+              barHtml = `<span class="day-bar" style="background:linear-gradient(90deg, ${stops});"></span>`;
+            }
+
+            if (hasTravel) bodyHtml += `<span class="travel-dot" title="כולל נסיעות"></span>`;
+            if (filteredShifts.length > 1) {
+              bodyHtml += `<span class="shift-count-badge tabular" title="${filteredShifts.length} משמרות">${filteredShifts.length}</span>`;
+            }
+            bodyHtml += `<span class="day-amount tabular ltr">${formatCompactCurrency(sumPay)}</span>`;
+          } else if (isThu) {
+            bodyHtml += `<span class="thu-dot" title="יום חמישי"></span>`;
+          }
+
+          cell.innerHTML = bodyHtml + barHtml;
           cell.addEventListener('click', () => {
             loadEditorForDate(key);
             renderCalendar();
@@ -2441,16 +2490,26 @@
           return `
             <div class="breakdown-box">
               <div class="breakdown-title">פירוט החישוב</div>
-              <div style="font-size:0.84rem;color:var(--text-muted);">השלם את נתוני השעות כדי לראות את החישוב.</div>
+              <div style="font-size:0.84rem;color:var(--text-muted);">השלם את נתוני השעות והתעריף כדי לראות את החישוב.</div>
             </div>
           `;
         }
-        const workLabel = calc.type === 'global'
-          ? `שכר עבודה (${formatHours(calc.workedHours)} ש׳ × ${formatCurrency(calc.hourlyRate)})`
-          : `שכר עבודה ((${formatHours(calc.workedHours)} + ${formatHours(calc.bonusHours)}) ש׳ × ${formatCurrency(calc.hourlyRate)})`;
+        const jobLabel = getJobName(calc.jobId);
+        let workLabel = '';
+        if (calc.type === 'global') {
+          workLabel = `שכר עבודה (${formatHours(calc.workedHours)} ש׳ × ${formatCurrency(calc.hourlyRate)})`;
+        } else if (calc.type === 'hourly') {
+          workLabel = `שכר עבודה ((${formatHours(calc.workedHours)} + ${formatHours(calc.bonusHours)}) ש׳ × ${formatCurrency(calc.hourlyRate)})`;
+        } else {
+          workLabel = `שכר עבודה (${formatHours(calc.workedHours)} ש׳ × ${formatCurrency(calc.hourlyRate)})`;
+        }
+
         return `
           <div class="breakdown-box">
-            <div class="breakdown-title">פירוט החישוב</div>
+            <div class="breakdown-title">
+              <span>פירוט החישוב</span>
+              <span class="chip chip-job">${escapeHtml(jobLabel)}</span>
+            </div>
             <div class="breakdown-line">
               <span>${workLabel}</span>
               <strong class="tabular ltr">${formatCurrency(calc.basePay)}</strong>
@@ -2461,7 +2520,7 @@
             </div>
             <div class="breakdown-divider"></div>
             <div class="breakdown-total">
-              <span>סה״כ לתשלום</span>
+              <span>סה״כ למשמרת</span>
               <span class="tabular ltr">${formatCurrency(calc.totalPay)}</span>
             </div>
           </div>
@@ -2493,112 +2552,201 @@
         document.getElementById('editorDateTitle').textContent = formatFullHebrewDate(selectedDateKey);
         document.getElementById('editorTodayChip').style.display = selectedDateKey === todayKey ? 'inline-flex' : 'none';
         const body = document.getElementById('editorBody');
-        const existing = entries[selectedDateKey];
+        const dayShifts = getEntriesForDate(selectedDateKey);
 
-        if (editorState.mode === 'view' && existing) {
-          const isGlobal = existing.type === 'global';
-          const badgeClass = isGlobal ? 'chip-global' : 'chip-hourly';
-          const typeLabel = isGlobal ? 'יום גלובלי' : 'יום שעתי';
-          const formulaText = isGlobal
-            ? `${formatHours(existing.workedHours)} ש׳ × ${formatCurrency(existing.hourlyRate)}`
-            : `(${formatHours(existing.workedHours)} + ${formatHours(existing.bonusHours)}) ש׳ × ${formatCurrency(existing.hourlyRate)}`;
-          const differs = ratesDifferFromSettings(existing);
+        // MODE: LIST (multiple shifts saved on selected date)
+        if (editorState.mode === 'list' && dayShifts.length > 0) {
+          const dayTotal = dayShifts.reduce((a, s) => a + (Number(s.totalPay) || 0), 0);
+          let html = '';
 
-          body.innerHTML = `
-            <div class="saved-summary ${isGlobal ? 'type-global' : 'type-hourly'}">
-              <div class="saved-top">
-                <span class="chip ${badgeClass}">${typeLabel}</span>
-                <span class="saved-total tabular ltr">${formatCurrency(existing.totalPay)}</span>
+          if (dayShifts.length > 1) {
+            html += `
+              <div class="day-total-bar">
+                <span>סה״כ ליום זה (${dayShifts.length} משמרות)</span>
+                <span class="tabular ltr">${formatCurrency(dayTotal)}</span>
               </div>
-              <div class="saved-details">
-                <div class="saved-detail-row">
-                  <span>חישוב שכר</span>
-                  <strong class="tabular"><span class="ltr">${formulaText}</span> = <span class="ltr">${formatCurrency(existing.basePay)}</span></strong>
+            `;
+          }
+
+          html += `<div class="shifts-list">` + dayShifts.map(s => {
+            const jobName = getJobName(s.jobId);
+            const chipCls = getTypeChipClass(s.type);
+            const typeLbl = getTypeLabel(s.type);
+            const formula = s.type === 'hourly'
+              ? `(${formatHours(s.workedHours)} + ${formatHours(s.bonusHours)}) ש׳ × ${formatCurrency(s.hourlyRate)}`
+              : `${formatHours(s.workedHours)} ש׳ × ${formatCurrency(s.hourlyRate)}`;
+            const isConfirming = editorState.confirmDeleteId === s.id;
+
+            return `
+              <div class="saved-summary type-${s.type}">
+                <div class="saved-top">
+                  <div class="saved-badges">
+                    <span class="chip chip-job">${escapeHtml(jobName)}</span>
+                    <span class="chip ${chipCls}">${typeLbl}</span>
+                  </div>
+                  <span class="saved-total tabular ltr">${formatCurrency(s.totalPay)}</span>
                 </div>
-                ${existing.inputMode === 'range' && existing.startTime && existing.endTime ? `
-                <div class="saved-detail-row">
-                  <span>כניסה ויציאה</span>
-                  <strong class="tabular ltr">${escapeHtml(existing.startTime)}–${escapeHtml(existing.endTime)}</strong>
+                <div class="saved-details">
+                  <div class="saved-detail-row">
+                    <span>שכר</span>
+                    <strong class="tabular"><span class="ltr">${formula}</span> = <span class="ltr">${formatCurrency(s.basePay)}</span></strong>
+                  </div>
+                  ${s.inputMode === 'range' && s.startTime && s.endTime ? `
+                  <div class="saved-detail-row">
+                    <span>שעות</span>
+                    <strong class="tabular ltr">${escapeHtml(s.startTime)}–${escapeHtml(s.endTime)}${s.overnight ? ' (+1)' : ''}</strong>
+                  </div>` : ''}
+                  <div class="saved-detail-row">
+                    <span>נסיעות</span>
+                    <strong class="tabular">${s.includeTravel ? `<span class="ltr">${formatCurrency(s.travelAmount)}</span>` : 'ללא'}</strong>
+                  </div>
+                  ${s.note ? `
+                  <div class="saved-detail-row">
+                    <span>הערה</span>
+                    <strong>${escapeHtml(s.note)}</strong>
+                  </div>` : ''}
+                </div>
+                <div class="btn-row">
+                  <button type="button" class="btn btn-secondary btn-sm" style="flex:1;" data-edit-shift="${escapeHtml(s.id)}">עריכה</button>
+                  <button type="button" class="btn btn-danger btn-sm" data-del-shift="${escapeHtml(s.id)}">מחיקה</button>
+                </div>
+                ${isConfirming ? `
+                <div class="inline-confirm">
+                  <span class="inline-confirm-text">למחוק את המשמרת?</span>
+                  <div class="btn-row">
+                    <button type="button" class="btn btn-danger-solid btn-sm" data-confirm-del="${escapeHtml(s.id)}">אישור מחיקה</button>
+                    <button type="button" class="btn btn-secondary btn-sm" data-cancel-del="1">ביטול</button>
+                  </div>
                 </div>` : ''}
-                <div class="saved-detail-row">
-                  <span>שעות לתשלום</span>
-                  <strong class="tabular">${formatHours(existing.payableHours)} ש׳${existing.bonusHours > 0 ? ` (${formatHours(existing.workedHours)} + ${formatHours(existing.bonusHours)})` : ''}</strong>
-                </div>
-                <div class="saved-detail-row">
-                  <span>נסיעות</span>
-                  <strong class="tabular">${existing.includeTravel ? `<span class="ltr">${formatCurrency(existing.travelAmount)}</span>` : 'ללא נסיעות'}</strong>
-                </div>
               </div>
-            </div>
-            ${differs ? `<div class="rate-notice"><span>נשמר לפי התעריף שהיה בתוקף בעת השמירה</span></div>` : ''}
-            <div class="btn-row">
-              <button type="button" id="editDayBtn" class="btn btn-primary">עריכה</button>
-              <button type="button" id="deleteDayBtn" class="btn btn-danger">מחיקה</button>
-            </div>
-            ${editorState.confirmDelete ? `
-            <div class="inline-confirm">
-              <span class="inline-confirm-text">למחוק את היום?</span>
-              <div class="btn-row">
-                <button type="button" id="confirmDeleteBtn" class="btn btn-danger-solid btn-sm">אישור מחיקה</button>
-                <button type="button" id="cancelDeleteBtn" class="btn btn-secondary btn-sm">ביטול</button>
-              </div>
-            </div>` : ''}
+            `;
+          }).join('') + `</div>`;
+
+          html += `
+            <button type="button" id="addAnotherShiftBtn" class="btn btn-primary" style="width:100%;">
+              + הוסף משמרת נוספת ליום זה
+            </button>
           `;
 
-          document.getElementById('editDayBtn').addEventListener('click', () => {
-            editorState.mode = 'edit';
-            editorState.confirmDelete = false;
-            editorState.useCurrentRates = false;
-            renderEditor();
+          body.innerHTML = html;
+
+          body.querySelectorAll('[data-edit-shift]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const s = entries.find(x => x.id === btn.dataset.editShift);
+              if (s) { loadShiftIntoEditor(s); renderEditor(); }
+            });
           });
-          document.getElementById('deleteDayBtn').addEventListener('click', () => {
-            editorState.confirmDelete = true;
-            renderEditor();
+          body.querySelectorAll('[data-del-shift]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              editorState.confirmDeleteId = btn.dataset.delShift;
+              renderEditor();
+            });
           });
-          if (editorState.confirmDelete) {
-            document.getElementById('confirmDeleteBtn').addEventListener('click', async () => {
-              delete entries[selectedDateKey];
+          body.querySelectorAll('[data-confirm-del]').forEach(btn => {
+            btn.addEventListener('click', async () => {
+              entries = entries.filter(x => x.id !== btn.dataset.confirmDel);
               await saveDual(STORAGE_KEYS.entries, entries);
               loadEditorForDate(selectedDateKey);
               renderAll();
-              showToast('היום נמחק בהצלחה.', 'success');
+              showToast('המשמרת נמחקה.', 'success');
             });
-            document.getElementById('cancelDeleteBtn').addEventListener('click', () => {
-              editorState.confirmDelete = false;
+          });
+          body.querySelectorAll('[data-cancel-del]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              editorState.confirmDeleteId = null;
               renderEditor();
             });
-          }
+          });
+          document.getElementById('addAnotherShiftBtn').addEventListener('click', () => {
+            editorState.mode = 'new';
+            resetNewShiftForm();
+            renderEditor();
+          });
           return;
         }
 
-        const rates = getEffectiveRatesForEditor();
-        const isEditing = editorState.mode === 'edit' && Boolean(existing);
-        const differs = isEditing && ratesDifferFromSettings(existing);
+        // MODE: NEW or EDIT FORM
+        const isEditing = editorState.mode === 'edit' && Boolean(getEditingEntry());
+        const existing = getEditingEntry();
+        const ilanRates = getEffectiveIlanRates();
+        const differs = isEditing && existing && ilanRatesDiffer(existing);
         const draft = computeDraftCalculation();
-        const globalTotalPreview = round2(rates.globalHours * rates.globalHourlyRate);
+        const globalTotalPreview = round2(ilanRates.globalHours * ilanRates.globalHourlyRate);
+        const casualJobs = getCasualJobs();
 
         let html = `
-          <div class="question-heading">איך עובדים היום?</div>
+          <div class="question-heading">
+            <span>${isEditing ? 'עריכת משמרת' : 'איך עובדים היום?'}</span>
+            ${dayShifts.length > 0 && !isEditing ? `<button type="button" id="backToDayListBtn" class="btn btn-secondary btn-sm">חזרה לרשימה (${dayShifts.length})</button>` : ''}
+          </div>
           ${differs ? `
           <label class="rate-notice" style="cursor:pointer;">
-            <span>היום נשמר לפי תעריף קודם. להחיל את התעריף העדכני מהגדרות?</span>
+            <span>המשמרת נשמרה לפי תעריף קודם. להחיל תעריף עדכני?</span>
             <input type="checkbox" id="useCurrentRatesChk" ${editorState.useCurrentRates ? 'checked' : ''} />
           </label>` : ''}
           <div class="type-grid">
             <button type="button" id="chooseGlobalBtn" class="type-card ${editorState.type === 'global' ? 'selected-global' : ''}">
               <span class="type-card-title">גלובלי</span>
               <span class="type-card-sub">מהבית / הרופא לא מגיע</span>
-              <span class="type-card-rate tabular"><span class="ltr">${formatHours(rates.globalHours)} × ${formatCurrency(rates.globalHourlyRate)} = ${formatCurrency(globalTotalPreview)}</span></span>
+              <span class="type-card-rate tabular"><span class="ltr">${formatCurrency(globalTotalPreview)}</span> · אילן</span>
             </button>
             <button type="button" id="chooseHourlyBtn" class="type-card ${editorState.type === 'hourly' ? 'selected-hourly' : ''}">
               <span class="type-card-title">שעתי</span>
-              <span class="type-card-sub">הרופא מגיע</span>
-              <span class="type-card-rate tabular"><span class="ltr">(שעות + ${formatHours(rates.hourlyBonusHours)}) × ${formatCurrency(rates.hourlyRate)}</span></span>
+              <span class="type-card-sub">הרופא מגיע (+${formatHours(ilanRates.hourlyBonusHours)} ש׳)</span>
+              <span class="type-card-rate tabular"><span class="ltr">${formatCurrency(ilanRates.hourlyRate)}/ש׳</span> · אילן</span>
+            </button>
+            <button type="button" id="chooseRegularBtn" class="type-card span-2 ${editorState.type === 'regular' ? 'selected-regular' : ''}">
+              <span class="type-card-title">עבודה רגילה</span>
+              <span class="type-card-sub">מזדמנת / תעריף ושעות חופשיים</span>
+              <span class="type-card-rate">ללא תוספת שעות · בחירת עבודה</span>
             </button>
           </div>
         `;
 
-        if (editorState.type === 'hourly') {
+        // Job Classification Notice / Picker
+        if (editorState.type === 'global' || editorState.type === 'hourly') {
+          html += `
+            <div class="auto-ilan-banner">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M20 6L9 17l-5-5"></path></svg>
+              <span>סיווג אוטומטי: <strong>אילן</strong></span>
+            </div>
+          `;
+        } else if (editorState.type === 'regular') {
+          const selectedJobObj = getJobById(editorState.jobId);
+          html += `
+            <div class="job-picker-box">
+              <label for="jobSelect" style="font-size:0.82rem;font-weight:800;color:var(--regular-strong);">בחר עבודה / סיווג</label>
+              ${editorState.inlineRenameInEditor && selectedJobObj ? `
+                <div class="inline-rename-row" style="margin-top:6px;">
+                  <input type="text" id="editorRenameInput" class="inline-rename-input" value="${escapeHtml(selectedJobObj.name)}" placeholder="שם העבודה" />
+                  <button type="button" id="editorSaveRenameBtn" class="btn btn-primary btn-sm" style="flex:0;">שמור</button>
+                  <button type="button" id="editorCancelRenameBtn" class="btn btn-secondary btn-sm">ביטול</button>
+                </div>
+              ` : `
+                <div class="job-picker-row">
+                  <select id="jobSelect" class="select" style="flex:1;">
+                    ${casualJobs.map(j => `<option value="${escapeHtml(j.id)}" ${j.id === editorState.jobId ? 'selected' : ''}>${escapeHtml(j.name)}</option>`).join('')}
+                  </select>
+                  <button type="button" id="editorRenameJobBtn" class="btn btn-secondary btn-icon-sq" title="שנה שם עבודה" aria-label="שנה שם עבודה">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+                  </button>
+                  <button type="button" id="editorAddJobBtn" class="btn btn-secondary btn-sm" style="white-space:nowrap;">+ עבודה חדשה</button>
+                </div>
+              `}
+            </div>
+          `;
+
+          // Dynamic Hourly Rate for Regular Job
+          html += `
+            <div class="field">
+              <label for="customRateInput">תעריף לשעה (₪) — חופשי ודינמי</label>
+              <input id="customRateInput" class="input tabular" type="number" step="0.5" min="0" inputmode="decimal" placeholder="לדוגמה: 55" value="${escapeHtml(editorState.customHourlyRate)}" />
+            </div>
+          `;
+        }
+
+        // Hours input for Hourly & Regular
+        if (editorState.type === 'hourly' || editorState.type === 'regular') {
           html += `
             <div class="segmented" role="tablist">
               <button type="button" id="segRangeBtn" class="seg-btn ${editorState.inputMode === 'range' ? 'active' : ''}">שעת כניסה ויציאה</button>
@@ -2609,16 +2757,21 @@
           if (editorState.inputMode === 'range') {
             html += `
               <div class="field-row">
-                <div class="field" style="margin-bottom:4px;">
-                  <label for="startTimeInput">שעת כניסה</label>
+                <div class="field" style="margin-bottom:2px;">
+                  <label for="startTimeInput">שעת התחלה</label>
                   <input id="startTimeInput" class="input tabular" type="time" value="${escapeHtml(editorState.startTime)}" />
                 </div>
-                <div class="field" style="margin-bottom:4px;">
-                  <label for="endTimeInput">שעת יציאה</label>
+                <div class="field" style="margin-bottom:2px;">
+                  <label for="endTimeInput">שעת סיום</label>
                   <input id="endTimeInput" class="input tabular" type="time" value="${escapeHtml(editorState.endTime)}" />
                 </div>
               </div>
-              <div id="liveWorkedReadout" class="live-readout tabular">
+              ${editorState.type === 'regular' ? `
+              <label class="overnight-row">
+                <input type="checkbox" id="overnightChk" ${editorState.overnight ? 'checked' : ''} />
+                <span>משמרת שעוברת חצות (מסתיימת למחרת)</span>
+              </label>` : ''}
+              <div id="liveWorkedReadout" class="live-readout ${editorState.type === 'regular' ? 'is-regular' : ''} tabular">
                 ${draft.valid ? `שעות שעבדתי: ${formatHours(draft.calc.workedHours)} ש׳` : ''}
               </div>
             `;
@@ -2635,93 +2788,211 @@
           }
         }
 
+        // Travel + Note + Breakdown + Save
         if (editorState.type) {
-          html += `
-            <label class="toggle-row" for="travelToggle">
-              <div class="toggle-info">
-                <span class="toggle-title">נסיעות <span class="tabular ltr" style="color:var(--accent);">(${formatCurrency(rates.travelAmount)})</span></span>
-                <span class="toggle-sub">${editorState.type === 'hourly' && !isEditing && !editorState.travelManuallyChanged ? 'מסומן אוטומטית ביום שעתי' : 'מוסיף סכום נסיעות ליום שבו הגעת לעבודה'}</span>
+          if (editorState.type === 'regular') {
+            html += `
+              <div class="travel-box">
+                <label class="toggle-row" for="travelToggle">
+                  <div class="toggle-info">
+                    <span class="toggle-title">הוסף נסיעות</span>
+                    <span class="toggle-sub">בחר סכום נסיעות דינמי למשמרת זו</span>
+                  </div>
+                  <span class="switch">
+                    <input type="checkbox" id="travelToggle" ${editorState.includeTravel ? 'checked' : ''} />
+                    <span class="switch-slider"></span>
+                  </span>
+                </label>
+                ${editorState.includeTravel ? `
+                <div class="travel-dynamic-body">
+                  <div class="field" style="margin-bottom:6px;">
+                    <label for="customTravelInput">סכום נסיעות (₪)</label>
+                    <input id="customTravelInput" class="input tabular" type="number" step="1" min="0" inputmode="decimal" placeholder="הזן סכום" value="${escapeHtml(editorState.customTravelAmount)}" />
+                  </div>
+                  <div class="preset-pills">
+                    ${TRAVEL_PRESETS.map(p => `<button type="button" class="preset-pill travel-pill tabular ${Number(editorState.customTravelAmount) === p ? 'active' : ''}" data-travel-preset="${p}">${p} ₪</button>`).join('')}
+                  </div>
+                </div>` : ''}
               </div>
-              <span class="switch">
-                <input type="checkbox" id="travelToggle" ${editorState.includeTravel ? 'checked' : ''} />
-                <span class="switch-slider"></span>
-              </span>
-            </label>
+            `;
+          } else {
+            html += `
+              <div class="travel-box">
+                <label class="toggle-row" for="travelToggle">
+                  <div class="toggle-info">
+                    <span class="toggle-title">נסיעות <span class="tabular ltr" style="color:var(--accent);">(${formatCurrency(ilanRates.travelAmount)})</span></span>
+                    <span class="toggle-sub">${editorState.type === 'hourly' && !isEditing && !editorState.travelManuallyChanged ? 'מסומן אוטומטית ביום שעתי' : 'מוסיף סכום נסיעות קבוע של אילן'}</span>
+                  </div>
+                  <span class="switch">
+                    <input type="checkbox" id="travelToggle" ${editorState.includeTravel ? 'checked' : ''} />
+                    <span class="switch-slider"></span>
+                  </span>
+                </label>
+              </div>
+            `;
+          }
+
+          html += `
+            <div class="field">
+              <label for="noteInput">הערה (אופציונלי)</label>
+              <input id="noteInput" class="input" type="text" placeholder="תיאור קצר / מיקום..." value="${escapeHtml(editorState.note)}" />
+            </div>
           `;
 
           html += `<div id="editorErrorSlot">${draft.error ? `<div class="inline-error">${escapeHtml(draft.error)}</div>` : ''}</div>`;
           html += `<div id="editorBreakdownSlot">${renderBreakdownBoxHTML(draft.calc)}</div>`;
-
           html += `
             <div class="btn-row">
-              <button type="button" id="saveDayBtn" class="btn btn-primary" ${draft.valid ? '' : 'disabled'}>${isEditing ? 'עדכן יום' : 'שמור יום'}</button>
-              ${isEditing ? `<button type="button" id="cancelEditBtn" class="btn btn-secondary">ביטול</button>` : ''}
+              <button type="button" id="saveDayBtn" class="btn btn-primary" ${draft.valid ? '' : 'disabled'}>${isEditing ? 'עדכן משמרת' : 'שמור משמרת'}</button>
+              ${(isEditing || dayShifts.length > 0) ? `<button type="button" id="cancelEditBtn" class="btn btn-secondary">ביטול</button>` : ''}
             </div>
           `;
         }
 
         body.innerHTML = html;
 
+        // Bind Form Events
+        const backBtn = document.getElementById('backToDayListBtn');
+        if (backBtn) backBtn.addEventListener('click', () => { loadEditorForDate(selectedDateKey, 'list'); renderEditor(); });
+
         const useCurrentChk = document.getElementById('useCurrentRatesChk');
-        if (useCurrentChk) {
-          useCurrentChk.addEventListener('change', e => {
-            editorState.useCurrentRates = e.target.checked;
+        if (useCurrentChk) useCurrentChk.addEventListener('change', e => { editorState.useCurrentRates = e.target.checked; renderEditor(); });
+
+        document.getElementById('chooseGlobalBtn').addEventListener('click', () => {
+          editorState.type = 'global';
+          if (!isEditing && !editorState.travelManuallyChanged) editorState.includeTravel = false;
+          renderEditor();
+        });
+        document.getElementById('chooseHourlyBtn').addEventListener('click', () => {
+          editorState.type = 'hourly';
+          if (!isEditing && !editorState.travelManuallyChanged) editorState.includeTravel = true;
+          renderEditor();
+        });
+        document.getElementById('chooseRegularBtn').addEventListener('click', () => {
+          editorState.type = 'regular';
+          const casual = getCasualJobs();
+          if (casual.length === 0) {
+            const nj = createNewCasualJob();
+            editorState.jobId = nj.id;
+          } else if (!editorState.jobId || !casual.some(j => j.id === editorState.jobId)) {
+            editorState.jobId = casual[0].id;
+          }
+          if (!isEditing && !editorState.travelManuallyChanged) editorState.includeTravel = false;
+          const jobObj = getJobById(editorState.jobId);
+          if (editorState.customHourlyRate === '' && jobObj && jobObj.lastHourlyRate != null) {
+            editorState.customHourlyRate = String(jobObj.lastHourlyRate);
+          }
+          renderJobsSummary();
+          renderEditor();
+        });
+
+        // Job picker & inline rename in editor
+        const jobSelect = document.getElementById('jobSelect');
+        if (jobSelect) {
+          jobSelect.addEventListener('change', () => {
+            editorState.jobId = jobSelect.value;
+            const jobObj = getJobById(editorState.jobId);
+            if (!isEditing && jobObj && jobObj.lastHourlyRate != null) {
+              editorState.customHourlyRate = String(jobObj.lastHourlyRate);
+              const rInp = document.getElementById('customRateInput');
+              if (rInp) rInp.value = editorState.customHourlyRate;
+            }
+            updateLiveCalcOnly();
+          });
+        }
+
+        const edRenameBtn = document.getElementById('editorRenameJobBtn');
+        if (edRenameBtn) {
+          edRenameBtn.addEventListener('click', () => {
+            editorState.inlineRenameInEditor = true;
+            renderEditor();
+            const inp = document.getElementById('editorRenameInput');
+            if (inp) { inp.focus(); inp.select(); }
+          });
+        }
+        const edSaveRename = document.getElementById('editorSaveRenameBtn');
+        if (edSaveRename) {
+          edSaveRename.addEventListener('click', () => {
+            const inp = document.getElementById('editorRenameInput');
+            if (inp && renameJob(editorState.jobId, inp.value)) {
+              editorState.inlineRenameInEditor = false;
+              renderAll();
+              showToast('שם העבודה עודכן!', 'success');
+            }
+          });
+        }
+        const edCancelRename = document.getElementById('editorCancelRenameBtn');
+        if (edCancelRename) {
+          edCancelRename.addEventListener('click', () => {
+            editorState.inlineRenameInEditor = false;
             renderEditor();
           });
         }
 
-        document.getElementById('chooseGlobalBtn').addEventListener('click', () => {
-          editorState.type = 'global';
-          if (!isEditing && !editorState.travelManuallyChanged) {
-            editorState.includeTravel = false;
-          }
-          renderEditor();
-        });
-
-        document.getElementById('chooseHourlyBtn').addEventListener('click', () => {
-          editorState.type = 'hourly';
-          if (!isEditing && !editorState.travelManuallyChanged) {
-            editorState.includeTravel = true;
-          }
-          renderEditor();
-        });
-
-        if (editorState.type === 'hourly') {
-          document.getElementById('segRangeBtn').addEventListener('click', () => {
-            editorState.inputMode = 'range';
+        const edAddJobBtn = document.getElementById('editorAddJobBtn');
+        if (edAddJobBtn) {
+          edAddJobBtn.addEventListener('click', () => {
+            const nj = createNewCasualJob();
+            editorState.jobId = nj.id;
+            editorState.customHourlyRate = '';
+            editorState.inlineRenameInEditor = true;
+            renderJobsSummary();
             renderEditor();
+            const inp = document.getElementById('editorRenameInput');
+            if (inp) { inp.focus(); inp.select(); }
+          });
+        }
+
+        const customRateInput = document.getElementById('customRateInput');
+        if (customRateInput) {
+          customRateInput.addEventListener('input', () => {
+            editorState.customHourlyRate = customRateInput.value;
+            updateLiveCalcOnly();
+          });
+        }
+
+        if (editorState.type === 'hourly' || editorState.type === 'regular') {
+          document.getElementById('segRangeBtn').addEventListener('click', () => {
+            editorState.inputMode = 'range'; renderEditor();
           });
           document.getElementById('segTotalBtn').addEventListener('click', () => {
-            editorState.inputMode = 'total';
-            renderEditor();
+            editorState.inputMode = 'total'; renderEditor();
           });
 
           const startInput = document.getElementById('startTimeInput');
           const endInput = document.getElementById('endTimeInput');
           if (startInput && endInput) {
-            const onTimeChange = () => {
+            const onTime = () => {
               editorState.startTime = startInput.value;
               editorState.endTime = endInput.value;
               updateLiveCalcOnly();
             };
-            startInput.addEventListener('input', onTimeChange);
-            endInput.addEventListener('input', onTimeChange);
+            startInput.addEventListener('input', onTime);
+            endInput.addEventListener('input', onTime);
+          }
+
+          const overnightChk = document.getElementById('overnightChk');
+          if (overnightChk) {
+            overnightChk.addEventListener('change', () => {
+              editorState.overnight = overnightChk.checked;
+              updateLiveCalcOnly();
+            });
           }
 
           const totalInput = document.getElementById('totalHoursInput');
           if (totalInput) {
             totalInput.addEventListener('input', () => {
               editorState.totalHours = totalInput.value;
-              document.querySelectorAll('.preset-pill').forEach(p => {
+              document.querySelectorAll('[data-preset]').forEach(p => {
                 p.classList.toggle('active', Number(editorState.totalHours) === Number(p.dataset.preset));
               });
               updateLiveCalcOnly();
             });
-            document.querySelectorAll('.preset-pill').forEach(btn => {
+            document.querySelectorAll('[data-preset]').forEach(btn => {
               btn.addEventListener('click', () => {
                 editorState.totalHours = btn.dataset.preset;
                 totalInput.value = btn.dataset.preset;
-                document.querySelectorAll('.preset-pill').forEach(p => p.classList.remove('active'));
+                document.querySelectorAll('[data-preset]').forEach(p => p.classList.remove('active'));
                 btn.classList.add('active');
                 updateLiveCalcOnly();
               });
@@ -2734,8 +3005,37 @@
           travelToggle.addEventListener('change', () => {
             editorState.includeTravel = travelToggle.checked;
             editorState.travelManuallyChanged = true;
+            if (editorState.type === 'regular') {
+              renderEditor();
+            } else {
+              updateLiveCalcOnly();
+            }
+          });
+        }
+
+        const customTravelInput = document.getElementById('customTravelInput');
+        if (customTravelInput) {
+          customTravelInput.addEventListener('input', () => {
+            editorState.customTravelAmount = customTravelInput.value;
+            document.querySelectorAll('[data-travel-preset]').forEach(p => {
+              p.classList.toggle('active', Number(editorState.customTravelAmount) === Number(p.dataset.travelPreset));
+            });
             updateLiveCalcOnly();
           });
+          document.querySelectorAll('[data-travel-preset]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              editorState.customTravelAmount = btn.dataset.travelPreset;
+              customTravelInput.value = btn.dataset.travelPreset;
+              document.querySelectorAll('[data-travel-preset]').forEach(p => p.classList.remove('active'));
+              btn.classList.add('active');
+              updateLiveCalcOnly();
+            });
+          });
+        }
+
+        const noteInput = document.getElementById('noteInput');
+        if (noteInput) {
+          noteInput.addEventListener('input', () => { editorState.note = noteInput.value; });
         }
 
         const saveBtn = document.getElementById('saveDayBtn');
@@ -2743,40 +3043,66 @@
           saveBtn.addEventListener('click', async () => {
             const res = computeDraftCalculation();
             if (!res.valid) return;
-            entries[selectedDateKey] = {
-              date: selectedDateKey,
-              ...res.calc,
-              savedAt: new Date().toISOString()
-            };
-            const ok = await saveDual(STORAGE_KEYS.entries, entries);
-            loadEditorForDate(selectedDateKey);
+
+            // Remember last hourly rate on casual job
+            if (res.calc.type === 'regular') {
+              const jobObj = getJobById(res.calc.jobId);
+              if (jobObj && !jobObj.builtIn) {
+                jobObj.lastHourlyRate = res.calc.hourlyRate;
+                saveDual(STORAGE_KEYS.jobs, jobs);
+              }
+            }
+
+            if (isEditing && editorState.editingId) {
+              const idx = entries.findIndex(x => x.id === editorState.editingId);
+              if (idx !== -1) {
+                entries[idx] = {
+                  ...entries[idx],
+                  ...res.calc,
+                  date: selectedDateKey,
+                  savedAt: entries[idx].savedAt || new Date().toISOString()
+                };
+              }
+            } else {
+              entries.push({
+                id: uid('sh'),
+                date: selectedDateKey,
+                ...res.calc,
+                savedAt: new Date().toISOString()
+              });
+            }
+
+            await saveDual(STORAGE_KEYS.entries, entries);
+            loadEditorForDate(selectedDateKey, 'list');
             renderAll();
-            if (ok) showToast(isEditing ? 'היום עודכן בהצלחה!' : 'היום נשמר בהצלחה!', 'success');
+            showToast(isEditing ? 'המשמרת עודכנה בהצלחה!' : 'המשמרת נשמרה בהצלחה!', 'success');
           });
         }
 
         const cancelBtn = document.getElementById('cancelEditBtn');
         if (cancelBtn) {
           cancelBtn.addEventListener('click', () => {
-            loadEditorForDate(selectedDateKey);
+            loadEditorForDate(selectedDateKey, 'list');
             renderEditor();
           });
         }
       }
 
       function renderBreakdown() {
-        const list = getMonthEntries(viewYear, viewMonth);
+        const list = getMonthEntries(viewYear, viewMonth, true);
         document.getElementById('breakdownCount').textContent = String(list.length);
-        const container = document.getElementById('breakdownContent');
+        const copyLabel = document.getElementById('copyReportBtnLabel');
+        copyLabel.textContent = activeFilterJobId === 'all'
+          ? 'העתק פירוט'
+          : `העתק פירוט (${getJobName(activeFilterJobId)})`;
 
+        const container = document.getElementById('breakdownContent');
         if (list.length === 0) {
-          container.innerHTML = `<div class="empty-state">עדיין לא הוזנו ימי עבודה בחודש זה. לחץ על תאריך בלוח כדי להתחיל.</div>`;
+          container.innerHTML = `<div class="empty-state">${activeFilterJobId === 'all' ? 'עדיין לא הוזנו משמרות בחודש זה. לחץ על תאריך בלוח כדי להתחיל.' : 'אין משמרות עבור העבודה המסוננת בחודש זה.'}</div>`;
           return;
         }
 
-        let sumHours = 0;
-        let sumTravel = 0;
-        let sumTotal = 0;
+        let sumHours = 0, sumTravel = 0, sumTotal = 0;
 
         const tableRows = list.map(e => {
           sumHours += Number(e.payableHours) || 0;
@@ -2785,20 +3111,23 @@
 
           const d = parseDateKey(e.date);
           const dateLabel = `${d.getDate()}/${d.getMonth() + 1} (${HE_WEEKDAYS_SHORT[d.getDay()]})`;
-          const typeChip = e.type === 'global'
-            ? `<span class="chip chip-global">גלובלי</span>`
-            : `<span class="chip chip-hourly">שעתי</span>`;
+          const jobName = getJobName(e.jobId);
+          const typeChip = `<span class="chip ${getTypeChipClass(e.type)}">${getTypeLabel(e.type)}</span>`;
           const hoursText = e.type === 'hourly'
             ? `${formatHours(e.workedHours)}+${formatHours(e.bonusHours)}=${formatHours(e.payableHours)} ש׳`
             : `${formatHours(e.payableHours)} ש׳`;
           const rangeText = e.inputMode === 'range' && e.startTime && e.endTime
-            ? `<span class="ltr">${escapeHtml(e.startTime)}–${escapeHtml(e.endTime)}</span>`
+            ? `<span class="ltr">${escapeHtml(e.startTime)}–${escapeHtml(e.endTime)}${e.overnight ? ' (+1)' : ''}</span>`
             : '—';
           const travelText = e.includeTravel ? `<span class="ltr">${formatCurrency(e.travelAmount)}</span>` : 'ללא';
 
           return `
-            <tr data-date="${e.date}" class="${e.date === selectedDateKey ? 'is-selected' : ''}">
+            <tr data-shift-id="${escapeHtml(e.id)}" data-date="${escapeHtml(e.date)}" class="${e.date === selectedDateKey ? 'is-selected' : ''}">
               <td class="tabular" style="font-weight:700;white-space:nowrap;">${dateLabel}</td>
+              <td>
+                <span class="chip chip-job">${escapeHtml(jobName)}</span>
+                ${e.note ? `<span class="note-preview" title="${escapeHtml(e.note)}">${escapeHtml(e.note)}</span>` : ''}
+              </td>
               <td>${typeChip}</td>
               <td class="tabular">${hoursText}</td>
               <td class="tabular">${rangeText}</td>
@@ -2806,10 +3135,10 @@
               <td class="tabular" style="font-weight:800;"><span class="ltr">${formatCurrency(e.totalPay)}</span></td>
               <td>
                 <div class="row-actions">
-                  <button type="button" class="tbl-icon-btn" data-action="edit" data-date="${e.date}" aria-label="ערוך יום">
+                  <button type="button" class="tbl-icon-btn" data-action="edit" data-shift-id="${escapeHtml(e.id)}" aria-label="ערוך משמרת">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
                   </button>
-                  <button type="button" class="tbl-icon-btn delete" data-action="delete" data-date="${e.date}" aria-label="מחק יום">
+                  <button type="button" class="tbl-icon-btn delete" data-action="delete" data-shift-id="${escapeHtml(e.id)}" aria-label="מחק משמרת">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14H6L5 6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path></svg>
                   </button>
                 </div>
@@ -2821,35 +3150,37 @@
         const mobileCards = list.map(e => {
           const d = parseDateKey(e.date);
           const dateLabel = `${HE_WEEKDAYS_FULL[d.getDay()]}, ${d.getDate()}/${d.getMonth() + 1}`;
-          const typeChip = e.type === 'global'
-            ? `<span class="chip chip-global">גלובלי</span>`
-            : `<span class="chip chip-hourly">שעתי</span>`;
+          const jobName = getJobName(e.jobId);
           const hoursText = e.type === 'hourly'
             ? `${formatHours(e.workedHours)}+${formatHours(e.bonusHours)}=${formatHours(e.payableHours)} ש׳`
             : `${formatHours(e.payableHours)} ש׳`;
           const rangeText = e.inputMode === 'range' && e.startTime && e.endTime
-            ? `<span class="ltr">${escapeHtml(e.startTime)}–${escapeHtml(e.endTime)}</span>`
+            ? `<span class="ltr">${escapeHtml(e.startTime)}–${escapeHtml(e.endTime)}${e.overnight ? ' (+1)' : ''}</span>`
             : '—';
 
           return `
-            <div class="mobile-entry-card ${e.date === selectedDateKey ? 'is-selected' : ''}" data-date="${e.date}">
+            <div class="mobile-entry-card ${e.date === selectedDateKey ? 'is-selected' : ''}" data-shift-id="${escapeHtml(e.id)}" data-date="${escapeHtml(e.date)}">
               <div class="mobile-card-top">
                 <span class="mobile-card-date">${dateLabel}</span>
-                ${typeChip}
+                <div class="saved-badges">
+                  <span class="chip chip-job">${escapeHtml(jobName)}</span>
+                  <span class="chip ${getTypeChipClass(e.type)}">${getTypeLabel(e.type)}</span>
+                </div>
               </div>
               <div class="mobile-card-grid">
                 <div><span class="mc-label">שעות לתשלום</span><span class="mc-val tabular">${hoursText}</span></div>
-                <div><span class="mc-label">כניסה ויציאה</span><span class="mc-val tabular">${rangeText}</span></div>
-                <div><span class="mc-label">נסיעות</span><span class="mc-val tabular">${e.includeTravel ? `<span class="ltr">${formatCurrency(e.travelAmount)}</span>` : 'ללא נסיעות'}</span></div>
+                <div><span class="mc-label">שעות עבודה</span><span class="mc-val tabular">${rangeText}</span></div>
+                <div><span class="mc-label">נסיעות</span><span class="mc-val tabular">${e.includeTravel ? `<span class="ltr">${formatCurrency(e.travelAmount)}</span>` : 'ללא'}</span></div>
                 <div><span class="mc-label">שכר עבודה</span><span class="mc-val tabular"><span class="ltr">${formatCurrency(e.basePay)}</span></span></div>
               </div>
+              ${e.note ? `<div style="font-size:0.78rem;color:var(--text-muted);">הערה: ${escapeHtml(e.note)}</div>` : ''}
               <div class="mobile-card-footer">
                 <span class="mobile-card-total tabular ltr">${formatCurrency(e.totalPay)}</span>
                 <div class="row-actions">
-                  <button type="button" class="tbl-icon-btn" data-action="edit" data-date="${e.date}" aria-label="ערוך יום">
+                  <button type="button" class="tbl-icon-btn" data-action="edit" data-shift-id="${escapeHtml(e.id)}" aria-label="ערוך משמרת">
                     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
                   </button>
-                  <button type="button" class="tbl-icon-btn delete" data-action="delete" data-date="${e.date}" aria-label="מחק יום">
+                  <button type="button" class="tbl-icon-btn delete" data-action="delete" data-shift-id="${escapeHtml(e.id)}" aria-label="מחק משמרת">
                     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14H6L5 6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path></svg>
                   </button>
                 </div>
@@ -2864,6 +3195,7 @@
               <thead>
                 <tr>
                   <th>תאריך</th>
+                  <th>עבודה / סיווג</th>
                   <th>סוג</th>
                   <th>שעות</th>
                   <th>כניסה ויציאה</th>
@@ -2875,7 +3207,7 @@
               <tbody>${tableRows}</tbody>
               <tfoot>
                 <tr>
-                  <td colspan="2">סה״כ חודשי</td>
+                  <td colspan="3">סה״כ ${activeFilterJobId === 'all' ? 'חודשי' : escapeHtml(getJobName(activeFilterJobId))}</td>
                   <td class="tabular">${formatHours(sumHours)} ש׳</td>
                   <td></td>
                   <td class="tabular"><span class="ltr">${formatCurrency(sumTravel)}</span></td>
@@ -2888,25 +3220,27 @@
           <div class="mobile-list">${mobileCards}</div>
         `;
 
-        container.querySelectorAll('[data-date]').forEach(el => {
+        container.querySelectorAll('[data-shift-id]').forEach(el => {
           el.addEventListener('click', ev => {
             const actionBtn = ev.target.closest('[data-action]');
-            const dateKey = el.dataset.date;
+            const shiftId = el.dataset.shiftId;
+            const shift = entries.find(x => x.id === shiftId);
+            if (!shift) return;
+
             if (actionBtn) {
               ev.stopPropagation();
-              loadEditorForDate(dateKey);
               if (actionBtn.dataset.action === 'edit') {
-                editorState.mode = 'edit';
+                loadShiftIntoEditor(shift);
               } else if (actionBtn.dataset.action === 'delete') {
-                editorState.mode = 'view';
-                editorState.confirmDelete = true;
+                loadEditorForDate(shift.date, 'list');
+                editorState.confirmDeleteId = shift.id;
               }
               renderAll();
               document.getElementById('editorCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
               return;
             }
             if (el.tagName === 'TR' || el.classList.contains('mobile-entry-card')) {
-              loadEditorForDate(dateKey);
+              loadEditorForDate(shift.date, 'list');
               renderCalendar();
               renderEditor();
               renderBreakdown();
@@ -2917,46 +3251,60 @@
 
       function renderAll() {
         renderKPIs();
+        renderJobsSummary();
         renderCalendar();
         renderEditor();
         renderBreakdown();
       }
 
       /* =========================
-         12. Copy Monthly Report (iOS Compatible)
+         11. Copy Monthly Report
          ========================= */
       function buildMonthlyReportText() {
-        const list = getMonthEntries(viewYear, viewMonth);
-        const lines = [`פירוט משכורת - ${HE_MONTHS[viewMonth]} ${viewYear}`, ''];
-        let totalHours = 0;
-        let totalTravel = 0;
-        let totalPay = 0;
+        const list = getMonthEntries(viewYear, viewMonth, true);
+        const header = activeFilterJobId === 'all'
+          ? `פירוט משכורת - ${HE_MONTHS[viewMonth]} ${viewYear}`
+          : `פירוט משכורת (${getJobName(activeFilterJobId)}) - ${HE_MONTHS[viewMonth]} ${viewYear}`;
+        const lines = [header, ''];
+        let totalHours = 0, totalTravel = 0, totalPay = 0;
+        const totalsByJob = {};
 
         for (const e of list) {
           const d = parseDateKey(e.date);
           const dateStr = `${pad2(d.getDate())}/${pad2(d.getMonth() + 1)} (${HE_WEEKDAYS_SHORT[d.getDay()]})`;
-          const typeStr = e.type === 'global' ? 'גלובלי' : 'שעתי';
+          const jobName = getJobName(e.jobId);
+          const typeStr = getTypeLabel(e.type);
           const hoursStr = e.type === 'hourly'
             ? `${formatHours(e.workedHours)}+${formatHours(e.bonusHours)}=${formatHours(e.payableHours)} ש׳`
             : `${formatHours(e.payableHours)} ש׳`;
           const rangeStr = e.inputMode === 'range' && e.startTime && e.endTime ? `${e.startTime}-${e.endTime}` : '-';
           const travelStr = e.includeTravel ? `נסיעות ${formatCurrency(e.travelAmount)}` : 'ללא נסיעות';
-          lines.push(`${dateStr} | ${typeStr} | ${hoursStr} | ${rangeStr} | ${travelStr} | ${formatCurrency(e.totalPay)}`);
+          const noteStr = e.note ? ` | הערה: ${e.note}` : '';
+          lines.push(`${dateStr} | ${jobName} (${typeStr}) | ${hoursStr} | ${rangeStr} | ${travelStr} | ${formatCurrency(e.totalPay)}${noteStr}`);
           totalHours += Number(e.payableHours) || 0;
           totalTravel += Number(e.travelAmount) || 0;
           totalPay += Number(e.totalPay) || 0;
+          totalsByJob[jobName] = (totalsByJob[jobName] || 0) + (Number(e.totalPay) || 0);
+        }
+
+        if (activeFilterJobId === 'all') {
+          lines.push('');
+          lines.push('סיכום לפי עבודות:');
+          Object.keys(totalsByJob).forEach(name => {
+            lines.push(`- ${name}: ${formatCurrency(totalsByJob[name])}`);
+          });
         }
 
         lines.push('');
-        lines.push(`סה״כ ימי עבודה: ${list.length}`);
+        lines.push(`סה״כ משמרות: ${list.length}`);
         lines.push(`סה״כ שעות לתשלום: ${formatHours(totalHours)} ש׳`);
         lines.push(`סה״כ נסיעות: ${formatCurrency(totalTravel)}`);
-        lines.push(`סה״כ החודש: ${formatCurrency(totalPay)}`);
+        lines.push(`סה״כ לתשלום: ${formatCurrency(totalPay)}`);
         return lines.join('\n');
       }
 
       function copyMonthlyReport() {
-        const list = getMonthEntries(viewYear, viewMonth);
+        const list = getMonthEntries(viewYear, viewMonth, true);
         if (list.length === 0) {
           showToast('אין נתונים להעתקה בחודש זה.', 'error');
           return;
@@ -2976,11 +3324,7 @@
         ta.setSelectionRange(0, text.length);
 
         let copied = false;
-        try {
-          copied = document.execCommand('copy');
-        } catch (err) {
-          copied = false;
-        }
+        try { copied = document.execCommand('copy'); } catch (err) { copied = false; }
         document.body.removeChild(ta);
 
         if (copied) {
@@ -2995,8 +3339,119 @@
       }
 
       /* =========================
-         13. Settings Modal & Events
+         12. Settings Modal & Jobs Management
          ========================= */
+      function renderSettingsJobs() {
+        const container = document.getElementById('settingsJobsList');
+        const confirmBox = document.getElementById('settingsDeleteJobConfirm');
+        confirmBox.style.display = 'none';
+
+        const casual = getCasualJobs();
+        if (casual.length === 0) {
+          container.innerHTML = `<div style="font-size:0.84rem;color:var(--text-muted);padding:6px 0;">אין עבודות מזדמנות נוספות. לחץ על "+ הוסף עבודה" כדי ליצור.</div>`;
+          return;
+        }
+
+        container.innerHTML = casual.map(j => {
+          const shiftCount = entries.filter(e => e.jobId === j.id).length;
+          return `
+            <div class="manage-job-row">
+              <input type="text" class="input" data-sjob-name="${escapeHtml(j.id)}" value="${escapeHtml(j.name)}" placeholder="שם עבודה" />
+              <input type="number" step="0.5" min="0" inputmode="decimal" class="input tabular" data-sjob-rate="${escapeHtml(j.id)}" value="${j.lastHourlyRate != null ? escapeHtml(j.lastHourlyRate) : ''}" placeholder="₪/ש׳" title="תעריף ברירת מחדל (אופציונלי)" />
+              <button type="button" class="tbl-icon-btn delete" data-sjob-del="${escapeHtml(j.id)}" title="מחק עבודה (${shiftCount} משמרות)">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14H6L5 6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path></svg>
+              </button>
+            </div>
+          `;
+        }).join('');
+
+        container.querySelectorAll('[data-sjob-name]').forEach(inp => {
+          inp.addEventListener('change', () => {
+            if (renameJob(inp.dataset.sjobName, inp.value)) renderAll();
+          });
+        });
+
+        container.querySelectorAll('[data-sjob-rate]').forEach(inp => {
+          inp.addEventListener('change', () => {
+            const j = getJobById(inp.dataset.sjobRate);
+            if (!j) return;
+            const v = inp.value.trim();
+            j.lastHourlyRate = v === '' ? null : (Number.isFinite(Number(v)) && Number(v) >= 0 ? round2(Number(v)) : j.lastHourlyRate);
+            saveDual(STORAGE_KEYS.jobs, jobs);
+          });
+        });
+
+        container.querySelectorAll('[data-sjob-del]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const jid = btn.dataset.sjobDel;
+            const j = getJobById(jid);
+            if (!j || j.builtIn) return;
+            const shiftCount = entries.filter(e => e.jobId === jid).length;
+            pendingDeleteJobId = jid;
+
+            const otherJobs = jobs.filter(x => x.id !== jid);
+            confirmBox.style.display = 'flex';
+            if (shiftCount === 0) {
+              confirmBox.innerHTML = `
+                <span class="inline-confirm-text">למחוק את "${escapeHtml(j.name)}"?</span>
+                <div class="btn-row">
+                  <button type="button" class="btn btn-danger-solid btn-sm" id="confirmDelJobOnlyBtn">מחק</button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="cancelDelJobBtn">ביטול</button>
+                </div>
+              `;
+              document.getElementById('confirmDelJobOnlyBtn').addEventListener('click', async () => {
+                jobs = jobs.filter(x => x.id !== jid);
+                if (activeFilterJobId === jid) activeFilterJobId = 'all';
+                await saveDual(STORAGE_KEYS.jobs, jobs);
+                renderSettingsJobs();
+                renderAll();
+                showToast('העבודה נמחקה.', 'success');
+              });
+            } else {
+              confirmBox.innerHTML = `
+                <div style="width:100%;">
+                  <div class="inline-confirm-text" style="margin-bottom:6px;">לעבודה "${escapeHtml(j.name)}" יש ${shiftCount} משמרות שמורות. מה לעשות?</div>
+                  <div class="btn-row" style="align-items:center;">
+                    <select id="moveTargetJobSelect" class="select" style="min-height:36px;font-size:14px;width:auto;flex:1;">
+                      ${otherJobs.map(o => `<option value="${escapeHtml(o.id)}">העבר ל-${escapeHtml(o.name)}</option>`).join('')}
+                    </select>
+                    <button type="button" class="btn btn-primary btn-sm" style="flex:0;" id="moveAndDelJobBtn">העבר ומחק</button>
+                    <button type="button" class="btn btn-danger-solid btn-sm" id="delJobWithShiftsBtn">מחק הכל</button>
+                    <button type="button" class="btn btn-secondary btn-sm" id="cancelDelJobBtn">ביטול</button>
+                  </div>
+                </div>
+              `;
+              document.getElementById('moveAndDelJobBtn').addEventListener('click', async () => {
+                const targetId = document.getElementById('moveTargetJobSelect').value;
+                entries.forEach(e => { if (e.jobId === jid) e.jobId = targetId; });
+                jobs = jobs.filter(x => x.id !== jid);
+                if (activeFilterJobId === jid) activeFilterJobId = 'all';
+                await saveDual(STORAGE_KEYS.entries, entries);
+                await saveDual(STORAGE_KEYS.jobs, jobs);
+                renderSettingsJobs();
+                renderAll();
+                showToast('המשמרות הועברו והעבודה נמחקה.', 'success');
+              });
+              document.getElementById('delJobWithShiftsBtn').addEventListener('click', async () => {
+                entries = entries.filter(e => e.jobId !== jid);
+                jobs = jobs.filter(x => x.id !== jid);
+                if (activeFilterJobId === jid) activeFilterJobId = 'all';
+                await saveDual(STORAGE_KEYS.entries, entries);
+                await saveDual(STORAGE_KEYS.jobs, jobs);
+                renderSettingsJobs();
+                loadEditorForDate(selectedDateKey);
+                renderAll();
+                showToast('העבודה והמשמרות שלה נמחקו.', 'success');
+              });
+            }
+            document.getElementById('cancelDelJobBtn').addEventListener('click', () => {
+              pendingDeleteJobId = null;
+              confirmBox.style.display = 'none';
+            });
+          });
+        });
+      }
+
       function openSettings() {
         document.getElementById('setGlobalHours').value = settings.globalHours;
         document.getElementById('setGlobalRate').value = settings.globalHourlyRate;
@@ -3007,6 +3462,7 @@
         document.getElementById('resetDefaultsConfirm').style.display = 'none';
         document.getElementById('importConfirm').style.display = 'none';
         document.getElementById('wipeConfirm').style.display = 'none';
+        renderSettingsJobs();
         updateSettingsPreview();
         document.getElementById('settingsModal').classList.add('open');
       }
@@ -3020,27 +3476,51 @@
         const gr = Number(document.getElementById('setGlobalRate').value) || 0;
         const hr = Number(document.getElementById('setHourlyRate').value) || 0;
         const hb = Number(document.getElementById('setHourlyBonus').value) || 0;
-
         document.getElementById('globalPreview').textContent =
           `סה״כ ליום גלובלי: ${formatHours(gh)} × ${formatCurrency(gr)} = ${formatCurrency(gh * gr)}`;
         document.getElementById('hourlyPreview').textContent =
           `דוגמה ל-6 שעות: (6 + ${formatHours(hb)}) × ${formatCurrency(hr)} = ${formatCurrency((6 + hb) * hr)}`;
       }
 
+      /* =========================
+         13. Events
+         ========================= */
       function initEvents() {
         document.getElementById('themeToggleBtn').addEventListener('click', toggleTheme);
         document.getElementById('openSettingsBtn').addEventListener('click', openSettings);
         document.getElementById('closeSettingsBtn').addEventListener('click', closeSettings);
         document.getElementById('cancelSettingsBtn').addEventListener('click', closeSettings);
-
         document.getElementById('settingsModal').addEventListener('click', e => {
           if (e.target.id === 'settingsModal') closeSettings();
+        });
+
+        document.getElementById('addJobTopBtn').addEventListener('click', () => {
+          const nj = createNewCasualJob();
+          renamingJobId = nj.id;
+          renderJobsSummary();
+          renderEditor();
+          const inp = document.getElementById(`renameInput_${nj.id}`);
+          if (inp) { inp.focus(); inp.select(); }
+          showToast(`נוצרה "${nj.name}" — ניתן לערוך את השם`, 'success');
+        });
+
+        document.getElementById('settingsAddJobBtn').addEventListener('click', () => {
+          const nj = createNewCasualJob();
+          renderSettingsJobs();
+          renderAll();
+          showToast(`נוצרה "${nj.name}"`, 'success');
+        });
+
+        document.getElementById('clearFilterBtn').addEventListener('click', () => {
+          activeFilterJobId = 'all';
+          renderAll();
         });
 
         document.getElementById('prevMonthBtn').addEventListener('click', () => {
           viewMonth--;
           if (viewMonth < 0) { viewMonth = 11; viewYear--; }
           renderKPIs();
+          renderJobsSummary();
           renderCalendar();
           renderBreakdown();
         });
@@ -3049,6 +3529,7 @@
           viewMonth++;
           if (viewMonth > 11) { viewMonth = 0; viewYear++; }
           renderKPIs();
+          renderJobsSummary();
           renderCalendar();
           renderBreakdown();
         });
@@ -3098,10 +3579,10 @@
             hourlyBonusHours: round2(hb),
             travelAmount: round2(tr)
           };
-          const ok = await saveDual(STORAGE_KEYS.settings, settings);
+          await saveDual(STORAGE_KEYS.settings, settings);
           closeSettings();
           renderEditor();
-          if (ok) showToast('ההגדרות נשמרו בהצלחה!', 'success');
+          showToast('ההגדרות נשמרו בהצלחה!', 'success');
         });
 
         document.getElementById('resetDefaultsBtn').addEventListener('click', () => {
@@ -3121,14 +3602,14 @@
           showToast('הערכים הוחזרו לברירת מחדל. לחץ "שמור הגדרות" לאישור.', 'info');
         });
 
-        // Backup export
+        // Backup Export (v2)
         document.getElementById('exportBackupBtn').addEventListener('click', () => {
-          const payload = { version: 1, exportedAt: new Date().toISOString(), settings, entries };
+          const payload = { version: 2, exportedAt: new Date().toISOString(), settings, jobs, entries };
           const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
           const url = URL.createObjectURL(blob);
           const a = document.createElement('a');
           a.href = url;
-          a.download = `salary-backup-${todayKey}.json`;
+          a.download = `salary-backup-v2-${todayKey}.json`;
           document.body.appendChild(a);
           a.click();
           document.body.removeChild(a);
@@ -3136,7 +3617,7 @@
           showToast('קובץ הגיבוי הורד בהצלחה!', 'success');
         });
 
-        // Backup import
+        // Backup Import (v1 & v2)
         document.getElementById('importBackupBtn').addEventListener('click', () => {
           document.getElementById('importFileInput').click();
         });
@@ -3147,12 +3628,14 @@
           reader.onload = () => {
             try {
               const parsed = JSON.parse(String(reader.result));
-              if (!parsed || typeof parsed !== 'object' || typeof parsed.entries !== 'object') {
-                throw new Error('Invalid format');
-              }
+              if (!parsed || typeof parsed !== 'object' || !parsed.entries) throw new Error('Invalid format');
               pendingImportData = parsed;
+              const count = Array.isArray(parsed.entries)
+                ? parsed.entries.length
+                : Object.keys(parsed.entries).length;
+              const ver = Array.isArray(parsed.entries) ? 'v2' : 'v1';
               document.getElementById('importConfirmText').textContent =
-                `נמצאו ${Object.keys(parsed.entries).length} ימים בגיבוי. לשחזר ולדרוס את הנתונים הקיימים?`;
+                `נמצאו ${count} משמרות בגיבוי (${ver}). לשחזר ולדרוס את הקיים?`;
               document.getElementById('importConfirm').style.display = 'flex';
             } catch (err) {
               showToast('קובץ הגיבוי אינו תקין.', 'error');
@@ -3167,13 +3650,24 @@
         });
         document.getElementById('confirmImportBtn').addEventListener('click', async () => {
           if (!pendingImportData) return;
-          entries = pendingImportData.entries || {};
+          if (Array.isArray(pendingImportData.entries)) {
+            entries = pendingImportData.entries;
+            jobs = Array.isArray(pendingImportData.jobs) && pendingImportData.jobs.length > 0
+              ? pendingImportData.jobs
+              : DEFAULT_JOBS.map(j => ({ ...j }));
+            ensureIlanJob();
+          } else {
+            entries = convertV1EntriesObjectToArray(pendingImportData.entries);
+            jobs = DEFAULT_JOBS.map(j => ({ ...j }));
+          }
           if (pendingImportData.settings) {
             settings = { ...DEFAULT_SETTINGS, ...pendingImportData.settings };
           }
           await saveDual(STORAGE_KEYS.entries, entries);
+          await saveDual(STORAGE_KEYS.jobs, jobs);
           await saveDual(STORAGE_KEYS.settings, settings);
           pendingImportData = null;
+          activeFilterJobId = 'all';
           document.getElementById('importConfirm').style.display = 'none';
           closeSettings();
           loadEditorForDate(selectedDateKey);
@@ -3181,7 +3675,7 @@
           showToast('הנתונים שוחזרו בהצלחה!', 'success');
         });
 
-        // Wipe all
+        // Wipe All
         document.getElementById('wipeAllBtn').addEventListener('click', () => {
           document.getElementById('wipeConfirm').style.display = 'flex';
         });
@@ -3189,27 +3683,35 @@
           document.getElementById('wipeConfirm').style.display = 'none';
         });
         document.getElementById('confirmWipeBtn').addEventListener('click', async () => {
-          entries = {};
+          entries = [];
           await saveDual(STORAGE_KEYS.entries, entries);
           document.getElementById('wipeConfirm').style.display = 'none';
           closeSettings();
           loadEditorForDate(selectedDateKey);
           renderAll();
-          showToast('כל ימי העבודה נמחקו.', 'success');
+          showToast('כל המשמרות נמחקו.', 'success');
         });
       }
 
       /* =========================
-         14. Bootstrap
+         14. Bootstrap (Never crashes)
          ========================= */
-      async function boot() {
+      function boot() {
         setupIOSIconAndManifest();
         initThemeFast();
         initInstallBanner();
         initEvents();
-        await initStorageAndLoad();
         loadEditorForDate(todayKey);
         renderAll();
+
+        initStorageAndLoad()
+          .then(() => {
+            loadEditorForDate(selectedDateKey);
+            renderAll();
+          })
+          .catch(() => {
+            // Keep running smoothly with in-memory state
+          });
       }
 
       boot();
